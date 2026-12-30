@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- charset MUST stay first: these guides are opened over file://, where a
+     missing charset renders every em dash as "â€”". -->
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Sync screencasts</title>
+
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E">
+<style>
+/* MUON-DOC-STYLE:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical stylesheet
+   Source of truth. Inline this file into every generated guide's <style>
+   block; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Visual system: system font stacks (no web-font request; works offline);
+   code in the locally installed Nordwand Mono, falling back to Cascadia Code / Consolas
+   Colour: the MUON brand, "Spark and Night" (final logo direction). Spark: ink
+   #0A0A0A and blue #2F5BFF on white. Night: white and cyan #4FD1FF on navy
+   #0B1026. Every text and code-token colour clears 4.5:1 on its own ground in
+   light, dark and print. --logo-mark is the bar-M mark in the theme's colours.
+   ========================================================================== */
+
+:root {
+  /* ground + ink — Spark */
+  --ground:#FFFFFF;
+  --surface:#F7F8FC;
+  --surface-2:#EEF1F8;
+  --code-bg:#F3F5FA;
+  --ink:#0A0A0A;
+  --ink-2:#3A3A3A;
+  --muted:#5B6070;
+  --rule:#D8DCE6;
+  --rule-soft:#E8EBF2;
+
+  /* brand — Spark blue; semantic colours stay distinct from it */
+  --accent:#2F5BFF;
+  --accent-deep:#2443D6;    --accent-soft:rgba(47,91,255,.09);
+  --info:#00708F;      --info-soft:rgba(0,112,143,.09);
+  --warn:#8A5A00;      --warn-soft:rgba(138,90,0,.11);
+  --danger:#B3261E;    --danger-soft:rgba(179,38,30,.09);
+  --ok:#1E7A46;        --ok-soft:rgba(30,122,70,.10);
+
+  /* code tokens — stored by `make docs-style` (bin/docs-highlight.mjs) or emitted by
+     doc-behavior.js. Every one clears 4.5:1 on --code-bg: tightest light 4.9 (str), dark 6.8 (comment), print 7.1. */
+  --tok-comment:#5B6070;  --tok-punct:#5B6070;
+  --tok-str:#1E7A46;      --tok-num:#B3401E;
+  --tok-key:#2443D6;      --tok-fn:#00708F;
+  --tok-cls:#6A3FC8;      --tok-tag:#2443D6;
+  --tok-attr:#8A5A00;     --tok-opt:#8A5A00;
+  --tok-var:#A3326E;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Nordwand Mono",ui-monospace,SFMono-Regular,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+
+  /* tells the UA to theme its own chrome: focus rings, scrollbars, selection */
+  color-scheme:light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0B1026;
+    --surface:#111836;
+    --surface-2:#18204A;
+    --code-bg:#070B1C;
+    --ink:#F4F6FC;
+    --ink-2:#C9CEE6;
+    --muted:#9AA2C6;
+    --rule:#2A3360;
+    --rule-soft:#1C2448;
+    --accent:#4FD1FF;
+    --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+    --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+    --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+    --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+    --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+    --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+    --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+    --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+    --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+    --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+    --tok-var:#FF8FC8;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:#0B1026;
+  --surface:#111836;
+  --surface-2:#18204A;
+  --code-bg:#070B1C;
+  --ink:#F4F6FC;
+  --ink-2:#C9CEE6;
+  --muted:#9AA2C6;
+  --rule:#2A3360;
+  --rule-soft:#1C2448;
+  --accent:#4FD1FF;
+  --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+  --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+  --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+  --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+  --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+  --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+  --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+  --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+  --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+  --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+  --tok-var:#FF8FC8;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* --- page ---------------------------------------------------------------- */
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:clamp(2.25rem,5vw,4rem) clamp(1.1rem,4vw,2.5rem) 5rem;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* One column, one left edge. Code, tables, diagrams and figures fill it (up to
+   1280px on a wide screen); prose keeps the reading measure (p/ul 90ch, lede
+   75ch, callouts 94ch), so lines stay readable while wide blocks stop scrolling. */
+main, .wrap { max-width:1280px; margin:0 auto; }
+
+/* --- headings ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family:var(--display);
+  color:var(--ink);
+  text-wrap:balance;
+  margin:0;
+}
+h1 { font-weight:700; font-size:clamp(2rem,5vw,2.9rem); line-height:1.05; letter-spacing:-.028em; }
+h2 {
+  font-weight:700; font-size:1.42rem; line-height:1.2; letter-spacing:-.016em;
+  margin:3rem 0 .9rem; padding-top:1.3rem; border-top:1px solid var(--rule);
+}
+h3 { font-weight:600; font-size:1.08rem; letter-spacing:-.006em; margin:2rem 0 .55rem; }
+/* the masthead already closes with a rule — don't stack a second one under it */
+.hero + h2, h2:first-child { border-top:0; padding-top:0; margin-top:2.25rem; }
+h4 { font-weight:600; font-size:.95rem; letter-spacing:-.002em; margin:1.5rem 0 .4rem; }
+
+/* --- masthead ------------------------------------------------------------ */
+
+.eyebrow, .crumb {
+  font-family:var(--mono);
+  font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  margin:0 0 .55rem;
+}
+.crumb a { color:var(--muted); }
+/* MUON bar-M mark before the masthead eyebrow, in the theme's colours (--logo-mark).
+   Pure CSS: no markup to author, no script, and empty content is not announced. */
+.hero .eyebrow::before {
+  content:""; display:inline-block;
+  width:20px; height:20px; margin-right:.55rem; vertical-align:-6px;
+  background:var(--logo-mark) center / contain no-repeat;
+}
+.hero {
+  display:flow-root;   /* contains the .theme-switch float */
+  padding-bottom:1.6rem; border-bottom:1px solid var(--ink); margin-bottom:2.25rem;
+}
+.lede, .lead {
+  font-size:1.14rem; color:var(--ink-2);
+  max-width:75ch; margin:1rem 0 0;
+}
+.sub { font-size:.95rem; color:var(--muted); margin:.35rem 0 0; }
+
+/* --- theme switch ---------------------------------------------------------
+   Built by doc-behavior.js, never authored into a guide — so it exists only
+   when JS ran, and a reader with JS off gets no dead control instead of a
+   button that does nothing. Floats top-right of the masthead; the eyebrow
+   flows alongside it, and long headings wrap around rather than collide.   */
+
+.theme-switch {
+  float:right;
+  display:flex;
+  margin:0 0 .6rem 1.25rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.theme-switch button {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  /* all-small-caps, never text-transform — the latter rewrites the accessible
+     name, so these would announce as "LIGHT"/"SYSTEM"/"DARK" (see rule 6). */
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  background:none;
+  border:0; border-left:1px solid var(--rule);
+  padding:.36em .72em .3em;
+  line-height:1.4;
+  cursor:pointer;
+}
+.theme-switch button:first-child { border-left:0; }
+.theme-switch button:hover { color:var(--ink); }
+.theme-switch button[aria-pressed="true"] { color:var(--accent); background:var(--accent-soft); }
+.theme-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* --- prose --------------------------------------------------------------- */
+
+/* Reading measure: 90ch (lede 75ch, callouts 94ch) in the 1280px column. */
+/* No word may push the page wide (WCAG 1.4.10 reflow at 320px): a long module
+   name in a link or heading breaks only when it cannot fit on a line. */
+main { overflow-wrap:break-word; }
+/* Images never wider than the column, figure or not. */
+main img { max-width:100%; height:auto; }
+p { margin:1rem 0; max-width:90ch; }
+ul, ol { margin:1rem 0; padding-left:1.4rem; max-width:90ch; }
+li { margin:.35em 0; color:var(--ink-2); }
+li::marker { color:var(--muted); }
+p, li { color:var(--ink-2); }
+strong { font-weight:600; color:var(--ink); }
+hr, .rule { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* Scroll containers take keyboard focus (Chrome does it for free, other engines
+   need tabindex="0"). The UA ring is ~1:1 on the dark ground, so paint our own. */
+pre:focus-visible, .scroll:focus-visible, .table-wrap:focus-visible,
+.figbox:focus-visible, .mermaid:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+.steps { counter-reset:step; list-style:none; padding-left:0; }
+.steps > li {
+  counter-increment:step; position:relative;
+  padding-left:2.1rem; margin:.85em 0;
+}
+.steps > li::before {
+  content:counter(step);
+  position:absolute; left:0; top:.12em;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  color:var(--accent);
+  border:1px solid var(--accent); border-radius:2px;
+  min-width:1.45rem; padding:.1em 0;
+  text-align:center;
+}
+
+.toc, .links { list-style:none; padding-left:0; }
+.toc li, .links li { margin:.3em 0; }
+
+/* --- code ---------------------------------------------------------------- */
+
+code {
+  font-family:var(--mono); font-size:.82em; font-weight:400;
+  background:var(--surface-2); color:var(--ink);
+  padding:.1em .34em; border-radius:2px;
+  /* A long identifier must break rather than push the page wide (WCAG 1.4.10).
+     break-word, not anywhere: it moves a name to the next line whole and splits
+     it only when it cannot fit on a line at all (anywhere, or word-break:
+     break-word, split names mid-word where they would have fitted, and
+     squeezed table columns). */
+  overflow-wrap:break-word;
+}
+pre {
+  background:var(--code-bg);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1rem 1.1rem;
+  margin:1.3rem 0;
+  overflow-x:auto;
+  font-family:var(--mono); font-size:.82rem; line-height:1.6;
+  color:var(--ink);
+}
+/* inside a <pre> the block scrolls instead — never break the listing */
+pre code { background:none; padding:0; font-size:inherit; color:inherit;
+           overflow-wrap:normal; word-break:normal; }
+kbd {
+  font-family:var(--mono); font-size:.76em;
+  border:1px solid var(--rule); border-bottom-width:2px; border-radius:3px;
+  padding:.1em .4em; background:var(--surface);
+}
+
+/* Syntax colour is opt-in per block — <pre><code class="lang-xml"> — and
+   doc-behavior.js leaves a listing with no lang-* class completely alone.
+   Colour is decorative here: it never carries meaning the code doesn't
+   already state, so a reader who can't see it loses nothing (WCAG 1.4.1). */
+.tok-comment { color:var(--tok-comment); font-style:italic; }
+.tok-punct   { color:var(--tok-punct); }
+.tok-str     { color:var(--tok-str); }
+.tok-num     { color:var(--tok-num); }
+.tok-key     { color:var(--tok-key); font-weight:500; }
+.tok-fn      { color:var(--tok-fn); }
+.tok-cls     { color:var(--tok-cls); }
+.tok-tag     { color:var(--tok-tag); }
+.tok-attr    { color:var(--tok-attr); }
+.tok-opt     { color:var(--tok-opt); }
+.tok-var     { color:var(--tok-var); }
+
+/* Micro-labels (eyebrow, captions, Contents, callout labels, badges, buttons)
+   are 12px minimum (.75rem) with at most .04em tracking: readable small caps. */
+
+/* --- tables -------------------------------------------------------------- */
+
+.scroll, .table-wrap { overflow-x:auto; margin:1.3rem 0; }
+table {
+  border-collapse:collapse; width:100%; min-width:520px;
+  font-size:.94rem; font-variant-numeric:tabular-nums;
+  margin:1.3rem 0;
+}
+.scroll table, .table-wrap table { margin:0; }
+caption {
+  caption-side:top; text-align:left;
+  font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.04em; font-variant-caps:all-small-caps; color:var(--muted);
+  padding-bottom:.65rem;
+}
+th {
+  text-align:left; vertical-align:bottom;
+  font-family:var(--display); font-weight:600;
+  font-size:.78rem; letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  padding:0 1rem .5rem 0;
+  border-bottom:1px solid var(--ink);
+}
+td {
+  padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top; color:var(--ink-2);
+}
+td:first-child { color:var(--ink); }
+th:last-child, td:last-child { padding-right:0; }
+/* A row header (<th scope="row"> leading a body row) is content, not a column
+   label: body size and case, the row's own thin rule, bold to mark the row. */
+tbody th[scope="row"] {
+  font-family:inherit; font-size:inherit; letter-spacing:normal;
+  font-variant-caps:normal; font-weight:600; color:var(--ink);
+  vertical-align:top; padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+/* Header row: a full-width rule above as well as below. On every cell of the
+   header row (thead, or a leading all-th row), never a lone th, so the line
+   always spans the table. */
+thead > tr:first-child > th,
+table > tbody:first-child > tr:first-child:not(:has(> td)) > th {
+  border-top:1px solid var(--ink); padding-top:.5rem;
+}
+
+/* --- callouts ------------------------------------------------------------
+   Base first, colour modifiers after, so `class="note warn"` resolves to warn
+   on source order without a specificity war.                                */
+
+.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout {
+  margin:1.4rem 0;
+  padding:.95rem 1.1rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--ink-2);
+  max-width:94ch;
+}
+.note > :first-child, .warn > :first-child, .danger > :first-child,
+.ok > :first-child, .bad > :first-child, .callout > :first-child { margin-top:0; }
+.note > :last-child, .warn > :last-child, .danger > :last-child,
+.ok > :last-child, .bad > :last-child, .callout > :last-child { margin-bottom:0; }
+
+/* Links and menu paths on a tinted callout use --accent-deep: the brand blue reaches only
+   4.4:1 on the light warn/danger tints (needs 4.5). Same as --accent in dark. */
+:is(.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout) :is(a, .path) { color:var(--accent-deep); }
+.note { border-color:var(--info); background:var(--info-soft); }
+.note strong, .note .callout__label { color:var(--info); }
+
+.ok, .good, .callout--good { border-color:var(--ok); background:var(--ok-soft); }
+.ok strong, .good strong, .callout--good strong,
+.ok .callout__label, .good .callout__label { color:var(--ok); }
+
+.warn, .callout--warn { border-color:var(--warn); background:var(--warn-soft); }
+.warn strong, .callout--warn strong,
+.warn .callout__label, .callout--warn .callout__label { color:var(--warn); }
+
+.danger, .stop, .crit, .bad, .callout--stop {
+  border-color:var(--danger); background:var(--danger-soft);
+}
+.danger strong, .stop strong, .crit strong, .bad strong, .callout--stop strong,
+.danger .callout__label, .callout--stop .callout__label { color:var(--danger); }
+
+.callout__label {
+  display:block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  margin-bottom:.4rem;
+}
+
+/* --- cards + grids ------------------------------------------------------- */
+
+.card, .sheet, .shell {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.15rem 1.25rem;
+}
+.card > :first-child, .sheet > :first-child { margin-top:0; }
+.card > :last-child, .sheet > :last-child { margin-bottom:0; }
+
+.cards, .grid, .grid2, .cols, .compare {
+  display:grid; gap:1rem; margin:1.4rem 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.grid2, .compare { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.column { min-width:0; }
+
+/* --- inline marks -------------------------------------------------------- */
+
+.path, .mono {
+  font-family:var(--mono); font-size:.82em;
+  color:var(--accent);
+  /* long Magento paths must reflow at 320px (WCAG 1.4.10), not push the page
+     wide; split only when a path cannot fit on a line (see code) */
+  overflow-wrap:break-word;
+}
+.mono { color:var(--ink); }
+.muted { color:var(--muted); }
+.mark { background:var(--accent-soft); padding:.05em .25em; border-radius:2px; }
+
+/* :not(pre *): a browser-side highlighter (Prism emits class="token tag") must
+   never turn code into badges. */
+:is(.chip, .tag, .pill, .badge):not(pre *) {
+  display:inline-block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  padding:.22em .5em .18em;
+  border:1px solid var(--rule); border-radius:2px;
+  color:var(--muted); white-space:nowrap; vertical-align:.08em;
+}
+.chip-os, .chip-ok { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.chip-ee, .chip-warn { color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+.chip-bad { color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+
+.num { font-family:var(--mono); font-size:.82em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.v { font-family:var(--mono); font-size:.82em; color:var(--ok); }
+.v-hit { color:var(--ok); }
+.v-none, .v-miss { color:var(--muted); }
+.v-bad { color:var(--danger); }
+
+/* --- media --------------------------------------------------------------- */
+
+figure { margin:1.7rem 0; display:flex; flex-direction:column; gap:.75rem; }
+figure img, .shot, .mock {
+  max-width:100%; height:auto; display:block;
+  border:1px solid var(--rule); border-radius:3px;
+  background:var(--surface);
+}
+figcaption { font-size:.9rem; color:var(--muted); max-width:80ch; margin:0; }
+svg { max-width:100%; height:auto; }
+.mermaid { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:1rem; overflow-x:auto; }
+
+/* --- diagrams -------------------------------------------------------------
+   Hand-authored inline SVG. Neutral marks use currentColor so they follow the
+   theme; --accent is reserved for the one element carrying the claim.
+   Marker ids must be unique per page.                                        */
+
+.figbox {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.5rem 1.25rem;
+  overflow-x:auto;
+}
+.dgm { display:block; width:100%; max-width:720px; height:auto; margin:0 auto; color:var(--ink-2); }
+.dgm .box       { fill:var(--surface-2); stroke:currentColor; stroke-opacity:.32; stroke-width:1; }
+.dgm .box-hl    { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+.dgm .box-ghost { fill:none; stroke:var(--accent); stroke-width:1.2; stroke-dasharray:5 4; }
+.dgm .t         { font-family:var(--display); font-size:13px; font-weight:600; fill:var(--ink); }
+.dgm .t-a       { fill:var(--accent); }
+.dgm .s         { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .edge      { stroke:currentColor; stroke-opacity:.5; stroke-width:1.2; fill:none; }
+.dgm .edge-a    { stroke:var(--accent); stroke-width:1.4; stroke-dasharray:5 4; fill:none; }
+.dgm .lbl       { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .lbl-a     { fill:var(--accent); }
+.dgm .head-n    { fill:currentColor; fill-opacity:.5; }
+.dgm .head-a    { fill:var(--accent); }
+
+/* --- copy buttons -------------------------------------------------------------
+   Built by doc-behavior.js around each listing (.codebox > pre + .copy-btn);
+   absent without script. Sits in the listing's top-right corner and does not
+   scroll with a wide listing. The wrapper carries the listing's vertical margin
+   and the pre has none: a pre margin would collapse through .codebox (no border
+   or padding), so an offset based on it put the button 1.3rem too low. */
+.codebox { position:relative; margin:1.3rem 0; }
+.codebox > pre { margin:0; }
+.copy-btn {
+  position:absolute; top:.45rem; right:.45rem;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); background:var(--surface);
+  border:1px solid var(--rule); border-radius:3px;
+  padding:.2em .6em .15em; line-height:1.5; cursor:pointer;
+  opacity:.85;
+}
+.copy-btn:hover, .copy-btn:focus-visible { opacity:1; color:var(--accent); border-color:var(--accent); }
+.copy-btn[data-state="ok"] { color:var(--ok); border-color:var(--ok); opacity:1; }
+.copy-btn[data-state="fail"] { color:var(--danger); border-color:var(--danger); opacity:1; }
+/* keep the first line of code clear of the button */
+.codebox > pre { padding-right:5.5rem; }
+.copy-status {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+/* --- contents sidebar ---------------------------------------------------------
+   <nav class="toc-side"> is generated by bin/docs-style.sh from the h2/h3
+   headings. Narrow screens: an inline list under the masthead. From 1180px: a
+   sticky sidebar left of the column, always on screen. CSS only, no script.
+   The nav keeps zero height in the flow (its list overflows into main's left
+   padding), so sticky holds it for the whole page without pushing content. */
+:root { --side:15rem; --side-gap:2.5rem; }
+.toc-side { margin:0 0 2rem; font-family:var(--display); }
+.toc-title {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); margin:0 0 .5rem; max-width:none;
+}
+.toc-side ul { list-style:none; margin:0; padding:0; max-width:none; }
+.toc-side li { margin:0; }
+.toc-side ul ul { padding-left:.9rem; border-left:1px solid var(--rule-soft); margin:.1rem 0 .35rem .15rem; }
+.toc-side a {
+  display:block; padding:.22rem .5rem; border-radius:3px;
+  font-size:.9rem; line-height:1.35; color:var(--ink-2); text-decoration:none;
+}
+.toc-side ul ul a { font-size:.84rem; color:var(--muted); }
+.toc-side a:hover { color:var(--accent); background:var(--accent-soft); }
+.toc-side a[aria-current="true"] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+@media (min-width:1180px) {
+  main:has(> .toc-side) {
+    box-sizing:border-box;
+    max-width:calc(1280px + var(--side) + var(--side-gap));
+    padding-left:calc(var(--side) + var(--side-gap));
+  }
+  main > .toc-side {
+    position:sticky; top:1.5rem; z-index:1;
+    height:0; margin:0 0 0 calc(-1 * (var(--side) + var(--side-gap)));
+    width:var(--side);
+  }
+  main > .toc-side > ul {
+    max-height:calc(100vh - 5rem); overflow-y:auto; overscroll-behavior:contain;
+  }
+  /* headings scrolled to from the sidebar land below the top edge */
+  main h2[id], main h3[id] { scroll-margin-top:1.5rem; }
+}
+
+/* --- footer -------------------------------------------------------------- */
+
+.meta, footer {
+  margin-top:3.5rem; padding-top:1.1rem;
+  border-top:1px solid var(--rule);
+  font-size:.85rem; color:var(--muted);
+}
+.meta p, footer p { color:var(--muted); }
+
+/* --- print --------------------------------------------------------------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2:var(--ink);
+    --muted:#40444F;
+    --rule:#7C8296; --rule-soft:#7C8296;
+  }
+  a { text-decoration-thickness:2px; }
+  a:focus-visible { outline-width:3px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0;
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] { --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0; }
+}
+
+@media print {
+  /* a dark-mode OS otherwise prints dark-theme ink onto this white ground */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --ground:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F1F1;
+    --code-bg:#F5F5F5;
+    --ink:#000000;
+    --ink-2:#1A1A1A;
+    --muted:#4A4A4A;
+    --rule:#B0B0B0;
+    --rule-soft:#D4D4D4;
+    --accent:#1F3FCC;
+    --accent-deep:#1F3FCC;    --accent-soft:rgba(31,63,204,.09);
+    --info:#005A73;      --info-soft:rgba(0,90,115,.09);
+    --warn:#6E4800;      --warn-soft:rgba(110,72,0,.11);
+    --danger:#8F1E18;    --danger-soft:rgba(143,30,24,.09);
+    --ok:#175F37;        --ok-soft:rgba(23,95,55,.10);
+    --tok-comment:#4A4A4A;  --tok-punct:#4A4A4A;
+    --tok-str:#175F37;      --tok-num:#8F3318;
+    --tok-key:#1F3FCC;      --tok-fn:#005A73;
+    --tok-cls:#5530A6;      --tok-tag:#1F3FCC;
+    --tok-attr:#6E4800;     --tok-opt:#6E4800;
+    --tok-var:#842858;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+    color-scheme:light;
+  }
+  .theme-switch, .toc-side, .copy-btn { display:none; }
+  body { background:#fff; color:#000; padding:0; font-size:11pt; }
+  h2 { break-after:avoid; }
+  pre, table, figure, .note, .warn, .danger, .ok, .card { break-inside:avoid; }
+  a { color:#000; text-decoration:underline; }
+  a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.75em; color:#555; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition:text-decoration-color .15s ease; }
+  a:hover { text-decoration-color:currentColor; }
+}
+/* MUON-DOC-STYLE:END */
+</style>
+<script>
+/* MUON-DOC-JS:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical behaviour
+   Source of truth. Inlined into every generated guide's <script> block in
+   <head>; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Two features, both progressive enhancements — a guide with JS disabled
+   renders exactly as it did before this file existed:
+
+     1. Theme switcher — a Light/System/Dark control driving :root[data-theme],
+        which .docs/assets/doc-style.css already implements as three states.
+     2. Opt-in syntax highlighting for <pre><code class="lang-*"> blocks, and a
+        Copy button on every listing
+        (bash, php, xml/html, json, css/less, js, graphql, yaml, sql, http, diff, ini).
+
+   Inlined rather than <script src>: a relative src resolves over file:// only
+   while a guide sits at exactly .docs/<Module>/guides/, and breaks the moment
+   one is moved or sent to someone on its own. Guides must stay self-contained.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* --- theme --------------------------------------------------------------
+     Three states, matching the stylesheet exactly:
+       "light"  -> :root[data-theme="light"]
+       "dark"   -> :root[data-theme="dark"]
+       "system" -> no attribute; @media (prefers-color-scheme) decides
+     localStorage is wrapped throughout: Chrome throws SecurityError for it on
+     file://, and a guide must still render there.                          */
+
+  var KEY = "muon-doc-theme";
+  /* Also loaded by bin/docs-highlight.mjs under Node (no DOM): there it only
+     exports the tokenizer, so `make docs-style` colours listings at build time
+     with exactly these rules. */
+  var HAS_DOM = typeof document !== "undefined";
+  var root = HAS_DOM ? document.documentElement : null;
+
+  function readTheme() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function writeTheme(value) {
+    try {
+      if (value === "system") { localStorage.removeItem(KEY); }
+      else { localStorage.setItem(KEY, value); }
+    } catch (e) { /* private mode, file://, storage disabled — non-fatal */ }
+  }
+  function applyTheme(value) {
+    if (value === "light" || value === "dark") { root.setAttribute("data-theme", value); }
+    else { root.removeAttribute("data-theme"); }
+  }
+
+  /* Runs at parse time, before first paint: a stored dark preference must not
+     flash the light ground first. This is why the block sits in <head>. */
+  if (HAS_DOM) { applyTheme(readTheme()); }
+
+  var THEMES = [
+    ["light",  "Light"],
+    ["system", "System"],
+    ["dark",   "Dark"]
+  ];
+
+  function buildSwitch() {
+    /* The control is built here rather than authored into each guide, so the
+       markup has exactly one definition and no-JS never sees a dead button. */
+    if (document.querySelector(".theme-switch")) { return; }
+
+    var current = readTheme();
+    if (current !== "light" && current !== "dark") { current = "system"; }
+
+    var group = document.createElement("div");
+    group.className = "theme-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Colour theme");
+
+    var buttons = THEMES.map(function (spec) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = spec[1];
+      button.setAttribute("data-theme-set", spec[0]);
+      button.setAttribute("aria-pressed", String(spec[0] === current));
+      group.appendChild(button);
+      return button;
+    });
+
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-theme-set]");
+      if (!button) { return; }
+      var chosen = button.getAttribute("data-theme-set");
+      applyTheme(chosen);
+      writeTheme(chosen);
+      buttons.forEach(function (other) {
+        other.setAttribute(
+          "aria-pressed",
+          String(other.getAttribute("data-theme-set") === chosen)
+        );
+      });
+    });
+
+    /* Floats at the top-right of the masthead; .hero is display:flow-root so
+       it contains the float, and the eyebrow flows alongside it. */
+    var hero = document.querySelector(".hero");
+    if (hero) { hero.insertBefore(group, hero.firstChild); return; }
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(group, main.firstChild);
+  }
+
+  /* --- syntax highlighting -------------------------------------------------
+     Opt in per block: <pre><code class="lang-xml">. A bare <pre><code> is left
+     alone, so every listing written before this file keeps rendering as-is.
+     `make docs-style` (bin/docs-highlight.mjs) runs this same tokenizer at build
+     time and stores the spans in the guide; at runtime such blocks are skipped.
+
+     One ordered alternation per language, tokenized in a single left-to-right
+     pass. Deliberately NOT a chain of .replace() calls — the second call would
+     match inside the markup the first emitted and corrupt the listing.
+
+     Two rules for the patterns below:
+       - No capturing groups inside a pattern; use (?:...). build() wraps each
+         rule in exactly one group and identifies the match by group index.
+       - A rule may swallow the whitespace before its token — (?:^|\s) is how a
+         shell flag or keyword anchors to a word boundary without lookbehind.
+         Leading whitespace inside a coloured span is invisible, so this is
+         safe; leading punctuation would not be, hence \s and never [\s;|&].  */
+
+  var LANGS = {
+    bash: [
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["comment", /#[^\n]*/],
+      ["punct",   /^\$(?= )/],
+      ["var",     /\$(?:\{[^}]*\}|[A-Za-z_]\w*|[0-9@*?$!#])/],
+      ["key",     /(?:^|[ \t])(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|exit|break|continue|local|readonly|export|source|set|unset|echo|cd|shift|trap|eval)\b/],
+      ["opt",     /(?:^|[ \t])--?[A-Za-z][\w-]*/],
+      ["num",     /\b\d+\b/],
+      ["punct",   /[|&;<>]+/]
+    ],
+    php: [
+      ["comment", /\/\/[^\n]*|#(?!\[)[^\n]*|\/\*[\s\S]*?\*\//],
+      ["attr",    /#\[[^\]\n]*\]/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["tag",     /<\?(?:php)?|\?>/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["key",     /\b(?:abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|empty|enum|extends|final|finally|fn|for|foreach|function|global|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|yield|null|true|false|void|never|mixed|iterable|object|self|parent|int|float|string|bool)\b/],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /->|=>|::|[{}()[\];,]/]
+    ],
+    xml: [
+      ["comment", /<!--[\s\S]*?-->/],
+      ["str",     /<!\[CDATA\[[\s\S]*?\]\]>/],
+      ["tag",     /<[?!\/]?[A-Za-z_][\w.:-]*|\/?>|\?>/],
+      ["attr",    /\b[A-Za-z_][\w.:-]*(?=\s*=)/],
+      ["str",     /"[^"]*"|'[^']*'/],
+      ["var",     /&[\w#]+;/]
+    ],
+    json: [
+      ["attr",    /"(?:[^"\\]|\\[\s\S])*"(?=\s*:)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:true|false|null)\b/],
+      ["num",     /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    css: [
+      ["comment", /\/\*[\s\S]*?\*\/|(?:^|[ \t])\/\/[^\n]*/],
+      ["str",     /\burl\([^)\n]*\)|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["var",     /--[\w-]+/],
+      ["key",     /@[\w-]+/],
+      ["num",     /#[0-9a-fA-F]{3,8}\b/],
+      ["fn",      /[.#][A-Za-z_][\w-]*|&[\w-]*|\b[a-z-]+(?=\()/],
+      ["attr",    /\b[a-z-]+(?=\s*:)/],
+      ["num",     /\b\d*\.?\d+(?:px|rem|em|%|s|ms|vw|vh|ch|fr|deg)?\b/],
+      ["punct",   /[{};:,]/]
+    ],
+    js: [
+      ["comment", /\/\/[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`/],
+      ["key",     /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|get|if|import|in|instanceof|let|new|of|return|set|static|switch|this|throw|try|typeof|var|void|while|yield|null|undefined|true|false)\b/],
+      ["fn",      /\b[A-Za-z_$][\w$]*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /=>|\.\.\.|[{}()[\];,]/]
+    ],
+    graphql: [
+      ["comment", /#[^\n]*/],
+      ["str",     /"""[\s\S]*?"""|"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:query|mutation|subscription|fragment|on|type|input|interface|union|enum|scalar|schema|extend|implements|directive|true|false|null)\b/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["attr",    /@[A-Za-z_]\w*/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["fn",      /\b[a-z_]\w*(?=\s*[(:{])/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}()[\]:!=|,]|\.\.\./]
+    ],
+    yaml: [
+      ["comment", /(?:^|[ \t])#[^\n]*/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'/],
+      ["attr",    /^[ \t]*-?[ \t]*[A-Za-z_][\w.\/-]*(?=[ \t]*:(?:[ \t]|$))/],
+      ["key",     /\b(?:true|false|null|yes|no|on|off)\b|~/],
+      ["var",     /[&*][\w-]+|![\w!\/-]+/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /^---|^\.\.\.|[:\-|>[\]{},]/]
+    ],
+    sql: [
+      ["comment", /--[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /'(?:[^']|'')*'|`[^`]*`/],
+      ["key",     /\b(?:SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|DISTINCT|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS|COUNT|SUM|MIN|MAX|AVG|ASC|DESC|TRUE|FALSE)\b/i],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[(),;=<>*.]/]
+    ],
+    http: [
+      ["comment", /^(?:#|\/\/)[^\n]*/],
+      ["key",     /^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b|^HTTP\/[\d.]+/],
+      ["attr",    /^[A-Za-z][\w-]*(?=:[ \t])/],
+      ["var",     /\{\{[^}\n]*\}\}/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["num",     /\b\d{3}\b|\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    diff: [
+      ["comment", /^(?:diff |index |@@)[^\n]*/],
+      ["attr",    /^(?:\+\+\+|---)[^\n]*/],
+      ["str",     /^\+[^\n]*/],
+      ["key",     /^-[^\n]*/]
+    ],
+    ini: [
+      ["comment", /^[ \t]*[;#][^\n]*/],
+      ["tag",     /^[ \t]*\[[^\]\n]+\]/],
+      ["attr",    /^[ \t]*[A-Za-z_][\w.-]*(?=[ \t]*=)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /=/]
+    ]
+  };
+
+  var ALIAS = {
+    sh: "bash", shell: "bash", console: "bash", terminal: "bash",
+    html: "xml", xhtml: "xml", svg: "xml",
+    less: "css", scss: "css", sass: "css",
+    jsonc: "json",
+    javascript: "js", ts: "js", typescript: "js", mjs: "js",
+    phtml: "php", gql: "graphql", graphqls: "graphql", yml: "yaml", mysql: "sql", mariadb: "sql",
+    rest: "http", patch: "diff", env: "ini", conf: "ini", toml: "ini", neon: "yaml",
+    php: "php", bash: "bash", xml: "xml", json: "json", css: "css", js: "js",
+    graphql: "graphql", yaml: "yaml", sql: "sql", http: "http", diff: "diff", ini: "ini"
+  };
+
+  var compiled = {};
+
+  function compile(lang) {
+    if (compiled[lang]) { return compiled[lang]; }
+    var rules = LANGS[lang];
+    var source = rules.map(function (rule) { return "(" + rule[1].source + ")"; }).join("|");
+    compiled[lang] = {
+      re: new RegExp(source, "gm"),
+      classes: rules.map(function (rule) { return rule[0]; })
+    };
+    return compiled[lang];
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlight(code, lang) {
+    var spec = compile(lang);
+    var re = spec.re;
+    var out = "";
+    var last = 0;
+    var match;
+
+    re.lastIndex = 0;
+    while ((match = re.exec(code)) !== null) {
+      if (match[0] === "") { re.lastIndex++; continue; }
+      if (match.index > last) { out += escapeHtml(code.slice(last, match.index)); }
+      var cls = spec.classes[0];
+      for (var i = 1; i < match.length; i++) {
+        if (match[i] !== undefined) { cls = spec.classes[i - 1]; break; }
+      }
+      out += '<span class="tok-' + cls + '">' + escapeHtml(match[0]) + "</span>";
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(code.slice(last));
+  }
+
+  function highlightAll() {
+    var blocks = document.querySelectorAll("pre > code[class]");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var declared = /(?:^|\s)(?:lang|language)-([\w+-]+)/.exec(block.className);
+      if (!declared) { return; }
+      var lang = ALIAS[declared[1].toLowerCase()];
+      if (!lang || !LANGS[lang]) { return; }
+      /* Already coloured by `make docs-style` (build time): leave it, so a
+         viewer that runs no script shows the same colours as one that does. */
+      if (block.querySelector("[class^='tok-']")) {
+        block.parentNode.setAttribute("data-lang", lang);
+        return;
+      }
+      /* textContent, not innerHTML: the source is HTML-escaped, and the DOM has
+         already decoded it — tokenizing the raw entities would match &lt; as a
+         tag opener and re-escaping on emit keeps the listing verbatim. */
+      block.innerHTML = highlight(block.textContent, lang);
+      block.parentNode.setAttribute("data-lang", lang);
+    });
+  }
+
+  function ready(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else { fn(); }
+  }
+
+  if (!HAS_DOM) {
+    if (typeof module === "object" && module.exports) {
+      module.exports = {
+        highlight: highlight,
+        resolve: function (name) {
+          var lang = ALIAS[String(name).toLowerCase()];
+          return lang && LANGS[lang] ? lang : null;
+        }
+      };
+    }
+    return;
+  }
+
+  /* --- contents sidebar: mark the section being read ----------------------
+     Progressive enhancement over the generated <nav class="toc-side">: the
+     link of the last heading above the top third of the viewport gets
+     aria-current="true". Without script the sidebar still works, unmarked. */
+  function trackSections() {
+    var nav = document.querySelector(".toc-side");
+    if (!nav || !("IntersectionObserver" in window)) { return; }
+    var links = {};
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      links[decodeURIComponent(a.getAttribute("href").slice(1))] = a;
+    });
+    var heads = Array.prototype.filter.call(
+      document.querySelectorAll("main h2[id], main h3[id]"),
+      function (h) { return links[h.id]; }
+    );
+    if (!heads.length) { return; }
+    var current = null;
+    function mark() {
+      var line = window.innerHeight / 3, active = heads[0];
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= line) { active = heads[i]; } else { break; }
+      }
+      if (active === current) { return; }
+      if (current) { links[current.id].removeAttribute("aria-current"); }
+      current = active;
+      links[current.id].setAttribute("aria-current", "true");
+    }
+    var observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66% 0px" });
+    heads.forEach(function (h) { observer.observe(h); });
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
+  /* --- copy buttons --------------------------------------------------------
+     A "Copy" button on every code listing (not Mermaid sources). Built here,
+     so without script there is no dead button and guides need no markup. The
+     listing is wrapped in .codebox so the button stays put while a long
+     listing scrolls sideways. Copies the plain text (no colour markup).
+     navigator.clipboard works over file:// in Chrome (a secure context); the
+     execCommand fallback covers browsers that refuse it. One polite live
+     region announces the result to screen readers. */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed"; area.style.opacity = "0"; area.style.top = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) { resolve(); } else { reject(new Error("copy refused")); }
+    });
+  }
+
+  function addCopyButtons() {
+    var blocks = document.querySelectorAll("pre:not(.mermaid) > code");
+    if (!blocks.length) { return; }
+    var status = document.createElement("span");
+    status.className = "copy-status";
+    status.setAttribute("aria-live", "polite");
+    document.body.appendChild(status);
+
+    Array.prototype.forEach.call(blocks, function (code) {
+      var pre = code.parentNode;
+      if (pre.parentNode.classList && pre.parentNode.classList.contains("codebox")) { return; }
+      var box = document.createElement("div");
+      box.className = "codebox";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-btn";
+      button.textContent = "Copy";
+      var lang = pre.getAttribute("data-lang");
+      button.setAttribute("aria-label", lang ? "Copy " + lang + " code" : "Copy code");
+      box.appendChild(button);
+
+      var timer = null;
+      button.addEventListener("click", function () {
+        copyText(code.textContent.replace(/\n$/, "")).then(function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-state", "ok");
+          status.textContent = "Code copied to the clipboard";
+        }, function () {
+          button.textContent = "Press Ctrl+C";
+          button.setAttribute("data-state", "fail");
+          status.textContent = "Copy failed; the code is selected, press Ctrl+C";
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = "Copy";
+          button.removeAttribute("data-state");
+          status.textContent = "";
+        }, 1800);
+      });
+    });
+  }
+
+  ready(function () {
+    buildSwitch();
+    highlightAll();
+    trackSections();
+    addCopyButtons();
+  });
+})();
+/* MUON-DOC-JS:END */
+</script>
+</head>
+<body>
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Muon Accounting Sync · 1.0.0 · screencasts</div>
+    <h1>Accounting Sync screencasts</h1>
+    <p class="lede">The most useful tasks, each in one to two minutes. The videos have captions and no sound. All steps are also written below each video.</p>
+  </div>
+<!-- MUON-DOC-TOC:BEGIN -->
+<nav class="toc-side" aria-label="Contents">
+<p class="toc-title">Contents</p>
+<ul class="toc">
+<li><a href="#all-screencasts">All screencasts</a></li>
+<li><a href="#every-day">Every day</a><ul>
+<li><a href="#daily-check">The daily check</a></li>
+<li><a href="#order-to-quickbooks">From an order to QuickBooks</a></li>
+<li><a href="#fix-an-issue">Solve an issue</a></li>
+<li><a href="#partial-refund">Refund a part of an order</a></li>
+</ul></li>
+<li><a href="#accounting">Accounting</a><ul>
+<li><a href="#import-a-payout">Import and post a payout</a></li>
+<li><a href="#reconcile-a-day">Reconcile a day</a></li>
+<li><a href="#daily-summary">Daily summaries</a></li>
+</ul></li>
+<li><a href="#setup-and-older-sales">Setup and older sales</a><ul>
+<li><a href="#first-setup">Connect a company</a></li>
+<li><a href="#backfill">Post older sales (backfill)</a></li>
+</ul></li>
+</ul>
+</nav>
+<!-- MUON-DOC-TOC:END -->
+
+  <h2 id="all-screencasts">All screencasts</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-all">
+    <table>
+      <caption id="cap-all">Screencasts and their length</caption>
+      <thead><tr><th scope="col">Screencast</th><th scope="col">What it shows</th><th scope="col">Length</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#daily-check">The daily check</a></th><td>Five minutes a day: see that every sale is in the books and nothing waits for you.</td><td>0:59</td></tr>
+        <tr><th scope="row"><a href="#order-to-quickbooks">From an order to QuickBooks</a></th><td>Create the invoice of a paid order and follow it until it is in the books.</td><td>1:02</td></tr>
+        <tr><th scope="row"><a href="#fix-an-issue">Solve an issue</a></th><td>A sale is not posted because an account choice is missing. Find the cause, fix it, and send the sale again.</td><td>1:44</td></tr>
+        <tr><th scope="row"><a href="#partial-refund">Refund a part of an order</a></th><td>One of three candlesticks comes back. The refund goes into the books by itself.</td><td>1:01</td></tr>
+        <tr><th scope="row"><a href="#import-a-payout">Import and post a payout</a></th><td>The payment provider pays out several sales at once, minus its fees. Match the amount on the bank statement.</td><td>1:27</td></tr>
+        <tr><th scope="row"><a href="#reconcile-a-day">Reconcile a day</a></th><td>Compare a day of the store with the books, document by document.</td><td>0:58</td></tr>
+        <tr><th scope="row"><a href="#daily-summary">Daily summaries</a></th><td>Many small sales: post one document per day instead of one per order.</td><td>0:54</td></tr>
+        <tr><th scope="row"><a href="#first-setup">Connect a company</a></th><td>The setup guide in six steps, from the keys to a test document.</td><td>1:14</td></tr>
+        <tr><th scope="row"><a href="#backfill">Post older sales (backfill)</a></th><td>Bring sales from before the start, or from a pause, into the books.</td><td>0:59</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><p><strong>Good to know</strong> — names and amounts are invented. Waiting for pages is cut out, so your store looks slower than the video. The sign-in at Intuit and QuickBooks itself are not shown. Back to <a href="index.html">all guides</a>.</p></div>
+
+  <h2 id="every-day">Every day</h2>
+  <h3 id="daily-check">The daily check</h3>
+  <p>Five minutes a day: see that every sale is in the books and nothing waits for you.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/daily-check.jpg" aria-label="Screencast: The daily check">
+      <source src="screencasts/daily-check.webm" type="video/webm">
+      <a href="screencasts/daily-check.webm">Open the video</a>
+    </video>
+    <figcaption>0:59 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Open Accounting Sync → Daily Work → Dashboard and choose the company. The first line says how it is. <span class="path">0:04</span></li>
+    <li>Zero open issues: nobody has to do anything. <span class="path">0:12</span></li>
+    <li>A few waiting documents are normal. They are sent within minutes. <span class="path">0:15</span></li>
+    <li>Here you see for each day if the store and the books agree. <span class="path">0:19</span></li>
+    <li>Look at the oldest due entry. It must not be hours old. <span class="path">0:25</span></li>
+    <li>Daily Work → Issues: everything here is resolved. If a row says Open, press View and follow the advice. <span class="path">0:36</span></li>
+    <li>Synchronization → Log shows each call to QuickBooks. You need it only when you look for a cause. <span class="path">0:51</span></li>
+  </ol>
+  <p>More about it: <a href="daily-operations-guide.html#routine">Daily routine</a>.</p>
+  <h3 id="order-to-quickbooks">From an order to QuickBooks</h3>
+  <p>Create the invoice of a paid order and follow it until it is in the books.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/order-to-quickbooks.jpg" aria-label="Screencast: From an order to QuickBooks">
+      <source src="screencasts/order-to-quickbooks.webm" type="video/webm">
+      <a href="screencasts/order-to-quickbooks.webm">Open the video</a>
+    </video>
+    <figcaption>1:02 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Open Sales → Orders and search for the order. <span class="path">0:04</span></li>
+    <li>This order is paid, but it has no invoice in the store yet. So it is not in QuickBooks. <span class="path">0:13</span></li>
+    <li>Press Invoice. The invoice says: this order is paid. <span class="path">0:22</span></li>
+    <li>With the invoice, the sale goes on the waiting list, the outbox. <span class="path">0:27</span></li>
+    <li>The section Accounting Sync on the order shows the state of the document. <span class="path">0:32</span></li>
+    <li>The store sends it in the background, normally within a minute or two. <span class="path">0:37</span></li>
+    <li>Now it is posted. You see the document in QuickBooks and its number. <span class="path">0:42</span></li>
+    <li>Synchronization → Outbox lists every document, with the time and the result. <span class="path">0:56</span></li>
+  </ol>
+  <p>More about it: <a href="daily-operations-guide.html#panels">The Accounting Sync panel</a>.</p>
+  <h3 id="fix-an-issue">Solve an issue</h3>
+  <p>A sale is not posted because an account choice is missing. Find the cause, fix it, and send the sale again.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/fix-an-issue.jpg" aria-label="Screencast: Solve an issue">
+      <source src="screencasts/fix-an-issue.webm" type="video/webm">
+      <a href="screencasts/fix-an-issue.webm">Open the video</a>
+    </video>
+    <figcaption>1:44 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Start at Daily Work → Dashboard. <span class="path">0:04</span></li>
+    <li>One issue is open for this company. An issue is a problem that a person must solve. <span class="path">0:07</span></li>
+    <li>The page Issues shows what is wrong, newest first. <span class="path">0:21</span></li>
+    <li>This invoice is waiting. The message names what is missing: the shipping item. <span class="path">0:25</span></li>
+    <li>The page of the issue explains the cause and what you can do. <span class="path">0:31</span></li>
+    <li>Nothing wrong was sent to QuickBooks. The store never guesses an account. <span class="path">0:36</span></li>
+    <li>The cause is fixed under Mapping → Sales Mapping. <span class="path">0:48</span></li>
+    <li>Choose the item in QuickBooks that carries the shipping amount. <span class="path">0:54</span></li>
+    <li>Save the mapping. It is used for all sales from now on. <span class="path">0:59</span></li>
+    <li>Go back to the issue and press Retry. Do not press Ignore: then the sale would stay out of the books. <span class="path">1:13</span></li>
+    <li>The issue closes, and the sale is sent again in the background. <span class="path">1:24</span></li>
+    <li>Synchronization → Outbox: a minute later the invoice is Done. The sale is in QuickBooks. <span class="path">1:36</span></li>
+  </ol>
+  <p>More about it: <a href="daily-operations-guide.html#issues">Issues</a>.</p>
+  <h3 id="partial-refund">Refund a part of an order</h3>
+  <p>One of three candlesticks comes back. The refund goes into the books by itself.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/partial-refund.jpg" aria-label="Screencast: Refund a part of an order">
+      <source src="screencasts/partial-refund.webm" type="video/webm">
+      <a href="screencasts/partial-refund.webm">Open the video</a>
+    </video>
+    <figcaption>1:01 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Open Sales → Orders and search for the order. <span class="path">0:04</span></li>
+    <li>The order has an invoice, and the sale is already in QuickBooks. <span class="path">0:13</span></li>
+    <li>Press Credit Memo. Give back only what the customer returns. <span class="path">0:20</span></li>
+    <li>One short candlestick comes back. <span class="path">0:25</span></li>
+    <li>The tall candlestick stays with the customer, so its quantity is 0. <span class="path">0:29</span></li>
+    <li>The shipping cost is not refunded. <span class="path">0:35</span></li>
+    <li>Check the total with the tax. <span class="path">0:40</span></li>
+    <li>Press Refund. The credit memo is saved, and the refund goes on the waiting list. <span class="path">0:44</span></li>
+    <li>A minute later the credit memo shows the refund in QuickBooks, with its number. <span class="path">0:54</span></li>
+  </ol>
+  <p>More about it: <a href="setup-guide.html#refunds">Refunds and cancellations</a>.</p>
+  <h2 id="accounting">Accounting</h2>
+  <h3 id="import-a-payout">Import and post a payout</h3>
+  <p>The payment provider pays out several sales at once, minus its fees. Match the amount on the bank statement.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/import-a-payout.jpg" aria-label="Screencast: Import and post a payout">
+      <source src="screencasts/import-a-payout.webm" type="video/webm">
+      <a href="screencasts/import-a-payout.webm">Open the video</a>
+    </video>
+    <figcaption>1:27 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Once per provider: choose the accounts under Mapping → Payout Mapping. <span class="path">0:08</span></li>
+    <li>The bank account that receives the payout. <span class="path">0:14</span></li>
+    <li>The clearing account: here the sales wait for their payout. <span class="path">0:18</span></li>
+    <li>The expense account for the fees. <span class="path">0:24</span></li>
+    <li>Now the payout. Open Accounting → Payouts. <span class="path">0:32</span></li>
+    <li>Press Import Payouts and choose the company, the profile and the file of the provider. <span class="path">0:37</span></li>
+    <li>The preview shows what is in the file. Nothing is saved yet. <span class="path">0:49</span></li>
+    <li>Import the payout. <span class="path">0:56</span></li>
+    <li>Each line is matched with a sale of the store by its payment number. <span class="path">1:07</span></li>
+    <li>Gross amount, fees and net amount. The net amount must be on your bank statement. <span class="path">1:13</span></li>
+    <li>Posted: QuickBooks has one deposit with the net amount. Match it with the line of the bank. <span class="path">1:19</span></li>
+  </ol>
+  <p>The file of the example: <a href="screencasts/payout-example.csv">payout-example.csv</a>. The payment numbers in your file must be those of your own sales.</p>
+  <p>More about it: <a href="accountant-guide.html#payouts-and-bank-matching">Payouts and bank matching</a>.</p>
+  <h3 id="reconcile-a-day">Reconcile a day</h3>
+  <p>Compare a day of the store with the books, document by document.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/reconcile-a-day.jpg" aria-label="Screencast: Reconcile a day">
+      <source src="screencasts/reconcile-a-day.webm" type="video/webm">
+      <a href="screencasts/reconcile-a-day.webm">Open the video</a>
+    </video>
+    <figcaption>0:58 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Open Accounting → Reconciliation and choose the company. <span class="path">0:08</span></li>
+    <li>Choose the days. Several days at once are possible. <span class="path">0:15</span></li>
+    <li>Reconcile compares the store with its own list of posted documents. This is quick and free. <span class="path">0:20</span></li>
+    <li>The day page shows what the store sold and what was posted. Both columns must be equal. <span class="path">0:28</span></li>
+    <li>The result is Matched. Missing or different documents would be counted here, and listed below. <span class="path">0:35</span></li>
+    <li>This check reads the documents in QuickBooks itself. It uses a few metered calls. <span class="path">0:43</span></li>
+    <li>Do this check before you close a month: it also finds documents that somebody changed in QuickBooks. <span class="path">0:50</span></li>
+  </ol>
+  <p>More about it: <a href="accountant-guide.html#reconciliation">Reconciliation</a>.</p>
+  <h3 id="daily-summary">Daily summaries</h3>
+  <p>Many small sales: post one document per day instead of one per order.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/daily-summary.jpg" aria-label="Screencast: Daily summaries">
+      <source src="screencasts/daily-summary.webm" type="video/webm">
+      <a href="screencasts/daily-summary.webm">Open the video</a>
+    </video>
+    <figcaption>0:54 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Accounting → Daily Summaries. This company posts summaries. <span class="path">0:08</span></li>
+    <li>The page says which mode is used today. <span class="path">0:11</span></li>
+    <li>Preview a day: this is the document that the books will get. The preview sends nothing. <span class="path">0:19</span></li>
+    <li>Sales are added up by payment method and tax rate, so the tax report stays right. <span class="path">0:25</span></li>
+    <li>Change Posting Mode shows both ways and what a change means. <span class="path">0:40</span></li>
+    <li>A change starts on a day that you choose. Days already posted stay as they are. Talk to your accountant first. <span class="path">0:45</span></li>
+  </ol>
+  <p>More about it: <a href="accountant-guide.html#daily-summaries">Daily summaries</a>.</p>
+  <h2 id="setup-and-older-sales">Setup and older sales</h2>
+  <h3 id="first-setup">Connect a company</h3>
+  <p>The setup guide in six steps, from the keys to a test document.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/first-setup.jpg" aria-label="Screencast: Connect a company">
+      <source src="screencasts/first-setup.webm" type="video/webm">
+      <a href="screencasts/first-setup.webm">Open the video</a>
+    </video>
+    <figcaption>1:14 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Configuration → Setup leads you through six steps. Choose for which website the company is. <span class="path">0:08</span></li>
+    <li>Step 1: copy the redirect address into your app at Intuit, then enter the two keys of the app here. <span class="path">0:15</span></li>
+    <li>Step 2: press Connect, sign in at Intuit and choose your company. You come back to this page by yourself. <span class="path">0:24</span></li>
+    <li>Step 3 reads your company: country, currency, tax and what your plan can do. <span class="path">0:34</span></li>
+    <li>Step 4: accounts, items, payment methods and tax. A clear match is chosen for you. Your accountant should look at this page. <span class="path">0:40</span></li>
+    <li>Step 5: the start day. Choose the day after the last sale that you entered by hand. <span class="path">0:50</span></li>
+    <li>Step 6 posts a test sale and voids it, so your books stay clean. <span class="path">0:58</span></li>
+    <li>The connection works. From now on, new sales go to QuickBooks by themselves. <span class="path">1:08</span></li>
+  </ol>
+  <p>More about it: <a href="setup-guide.html#wizard">Set up the store with the Setup page</a>.</p>
+  <h3 id="backfill">Post older sales (backfill)</h3>
+  <p>Bring sales from before the start, or from a pause, into the books.</p>
+  <figure>
+    <video class="shot" controls preload="none" width="1280" height="720" poster="screencasts/backfill.jpg" aria-label="Screencast: Post older sales (backfill)">
+      <source src="screencasts/backfill.webm" type="video/webm">
+      <a href="screencasts/backfill.webm">Open the video</a>
+    </video>
+    <figcaption>0:59 minutes, without sound. The steps in words are below.</figcaption>
+  </figure>
+  <p><strong>The steps</strong></p>
+  <ol>
+    <li>Open Synchronization → Backfill. <span class="path">0:04</span></li>
+    <li>The company was not connected for two days in December. The sales of these days are not in the books yet. <span class="path">0:11</span></li>
+    <li>Enter the first and the last day. <span class="path">0:23</span></li>
+    <li>Estimate counts the documents. Nothing is sent yet. <span class="path">0:27</span></li>
+    <li>Check the number of documents. Did you enter some of them by hand? Then choose other days, or they are in the books twice. <span class="path">0:30</span></li>
+    <li>The backfill runs in the background. New sales go first, so it does not slow down the store. <span class="path">0:43</span></li>
+    <li>Completed. The list shows how many documents were posted. You can pause or cancel a long backfill here. <span class="path">0:50</span></li>
+  </ol>
+  <p>More about it: <a href="daily-operations-guide.html#backfill">Backfill: post older sales</a>.</p>
+
+</main>
+
+<footer class="meta">
+  <p>2026-12-23 · Muon Accounting Sync 1.0.0 · for QuickBooks Online</p>
+</footer>
+
+</body>
+</html>

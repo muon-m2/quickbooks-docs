@@ -1,0 +1,2134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Sync: daily operations guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E">
+<style>
+/* MUON-DOC-STYLE:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical stylesheet
+   Source of truth. Inline this file into every generated guide's <style>
+   block; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Visual system: system font stacks (no web-font request; works offline);
+   code in the locally installed Nordwand Mono, falling back to Cascadia Code / Consolas
+   Colour: the MUON brand, "Spark and Night" (final logo direction). Spark: ink
+   #0A0A0A and blue #2F5BFF on white. Night: white and cyan #4FD1FF on navy
+   #0B1026. Every text and code-token colour clears 4.5:1 on its own ground in
+   light, dark and print. --logo-mark is the bar-M mark in the theme's colours.
+   ========================================================================== */
+
+:root {
+  /* ground + ink — Spark */
+  --ground:#FFFFFF;
+  --surface:#F7F8FC;
+  --surface-2:#EEF1F8;
+  --code-bg:#F3F5FA;
+  --ink:#0A0A0A;
+  --ink-2:#3A3A3A;
+  --muted:#5B6070;
+  --rule:#D8DCE6;
+  --rule-soft:#E8EBF2;
+
+  /* brand — Spark blue; semantic colours stay distinct from it */
+  --accent:#2F5BFF;
+  --accent-deep:#2443D6;    --accent-soft:rgba(47,91,255,.09);
+  --info:#00708F;      --info-soft:rgba(0,112,143,.09);
+  --warn:#8A5A00;      --warn-soft:rgba(138,90,0,.11);
+  --danger:#B3261E;    --danger-soft:rgba(179,38,30,.09);
+  --ok:#1E7A46;        --ok-soft:rgba(30,122,70,.10);
+
+  /* code tokens — stored by `make docs-style` (bin/docs-highlight.mjs) or emitted by
+     doc-behavior.js. Every one clears 4.5:1 on --code-bg: tightest light 4.9 (str), dark 6.8 (comment), print 7.1. */
+  --tok-comment:#5B6070;  --tok-punct:#5B6070;
+  --tok-str:#1E7A46;      --tok-num:#B3401E;
+  --tok-key:#2443D6;      --tok-fn:#00708F;
+  --tok-cls:#6A3FC8;      --tok-tag:#2443D6;
+  --tok-attr:#8A5A00;     --tok-opt:#8A5A00;
+  --tok-var:#A3326E;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Nordwand Mono",ui-monospace,SFMono-Regular,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+
+  /* tells the UA to theme its own chrome: focus rings, scrollbars, selection */
+  color-scheme:light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0B1026;
+    --surface:#111836;
+    --surface-2:#18204A;
+    --code-bg:#070B1C;
+    --ink:#F4F6FC;
+    --ink-2:#C9CEE6;
+    --muted:#9AA2C6;
+    --rule:#2A3360;
+    --rule-soft:#1C2448;
+    --accent:#4FD1FF;
+    --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+    --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+    --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+    --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+    --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+    --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+    --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+    --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+    --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+    --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+    --tok-var:#FF8FC8;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:#0B1026;
+  --surface:#111836;
+  --surface-2:#18204A;
+  --code-bg:#070B1C;
+  --ink:#F4F6FC;
+  --ink-2:#C9CEE6;
+  --muted:#9AA2C6;
+  --rule:#2A3360;
+  --rule-soft:#1C2448;
+  --accent:#4FD1FF;
+  --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+  --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+  --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+  --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+  --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+  --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+  --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+  --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+  --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+  --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+  --tok-var:#FF8FC8;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* --- page ---------------------------------------------------------------- */
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:clamp(2.25rem,5vw,4rem) clamp(1.1rem,4vw,2.5rem) 5rem;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* One column, one left edge. Code, tables, diagrams and figures fill it (up to
+   1280px on a wide screen); prose keeps the reading measure (p/ul 90ch, lede
+   75ch, callouts 94ch), so lines stay readable while wide blocks stop scrolling. */
+main, .wrap { max-width:1280px; margin:0 auto; }
+
+/* --- headings ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family:var(--display);
+  color:var(--ink);
+  text-wrap:balance;
+  margin:0;
+}
+h1 { font-weight:700; font-size:clamp(2rem,5vw,2.9rem); line-height:1.05; letter-spacing:-.028em; }
+h2 {
+  font-weight:700; font-size:1.42rem; line-height:1.2; letter-spacing:-.016em;
+  margin:3rem 0 .9rem; padding-top:1.3rem; border-top:1px solid var(--rule);
+}
+h3 { font-weight:600; font-size:1.08rem; letter-spacing:-.006em; margin:2rem 0 .55rem; }
+/* the masthead already closes with a rule — don't stack a second one under it */
+.hero + h2, h2:first-child { border-top:0; padding-top:0; margin-top:2.25rem; }
+h4 { font-weight:600; font-size:.95rem; letter-spacing:-.002em; margin:1.5rem 0 .4rem; }
+
+/* --- masthead ------------------------------------------------------------ */
+
+.eyebrow, .crumb {
+  font-family:var(--mono);
+  font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  margin:0 0 .55rem;
+}
+.crumb a { color:var(--muted); }
+/* MUON bar-M mark before the masthead eyebrow, in the theme's colours (--logo-mark).
+   Pure CSS: no markup to author, no script, and empty content is not announced. */
+.hero .eyebrow::before {
+  content:""; display:inline-block;
+  width:20px; height:20px; margin-right:.55rem; vertical-align:-6px;
+  background:var(--logo-mark) center / contain no-repeat;
+}
+.hero {
+  display:flow-root;   /* contains the .theme-switch float */
+  padding-bottom:1.6rem; border-bottom:1px solid var(--ink); margin-bottom:2.25rem;
+}
+.lede, .lead {
+  font-size:1.14rem; color:var(--ink-2);
+  max-width:75ch; margin:1rem 0 0;
+}
+.sub { font-size:.95rem; color:var(--muted); margin:.35rem 0 0; }
+
+/* --- theme switch ---------------------------------------------------------
+   Built by doc-behavior.js, never authored into a guide — so it exists only
+   when JS ran, and a reader with JS off gets no dead control instead of a
+   button that does nothing. Floats top-right of the masthead; the eyebrow
+   flows alongside it, and long headings wrap around rather than collide.   */
+
+.theme-switch {
+  float:right;
+  display:flex;
+  margin:0 0 .6rem 1.25rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.theme-switch button {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  /* all-small-caps, never text-transform — the latter rewrites the accessible
+     name, so these would announce as "LIGHT"/"SYSTEM"/"DARK" (see rule 6). */
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  background:none;
+  border:0; border-left:1px solid var(--rule);
+  padding:.36em .72em .3em;
+  line-height:1.4;
+  cursor:pointer;
+}
+.theme-switch button:first-child { border-left:0; }
+.theme-switch button:hover { color:var(--ink); }
+.theme-switch button[aria-pressed="true"] { color:var(--accent); background:var(--accent-soft); }
+.theme-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* --- prose --------------------------------------------------------------- */
+
+/* Reading measure: 90ch (lede 75ch, callouts 94ch) in the 1280px column. */
+/* No word may push the page wide (WCAG 1.4.10 reflow at 320px): a long module
+   name in a link or heading breaks only when it cannot fit on a line. */
+main { overflow-wrap:break-word; }
+/* Images never wider than the column, figure or not. */
+main img { max-width:100%; height:auto; }
+p { margin:1rem 0; max-width:90ch; }
+ul, ol { margin:1rem 0; padding-left:1.4rem; max-width:90ch; }
+li { margin:.35em 0; color:var(--ink-2); }
+li::marker { color:var(--muted); }
+p, li { color:var(--ink-2); }
+strong { font-weight:600; color:var(--ink); }
+hr, .rule { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* Scroll containers take keyboard focus (Chrome does it for free, other engines
+   need tabindex="0"). The UA ring is ~1:1 on the dark ground, so paint our own. */
+pre:focus-visible, .scroll:focus-visible, .table-wrap:focus-visible,
+.figbox:focus-visible, .mermaid:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+.steps { counter-reset:step; list-style:none; padding-left:0; }
+.steps > li {
+  counter-increment:step; position:relative;
+  padding-left:2.1rem; margin:.85em 0;
+}
+.steps > li::before {
+  content:counter(step);
+  position:absolute; left:0; top:.12em;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  color:var(--accent);
+  border:1px solid var(--accent); border-radius:2px;
+  min-width:1.45rem; padding:.1em 0;
+  text-align:center;
+}
+
+.toc, .links { list-style:none; padding-left:0; }
+.toc li, .links li { margin:.3em 0; }
+
+/* --- code ---------------------------------------------------------------- */
+
+code {
+  font-family:var(--mono); font-size:.82em; font-weight:400;
+  background:var(--surface-2); color:var(--ink);
+  padding:.1em .34em; border-radius:2px;
+  /* A long identifier must break rather than push the page wide (WCAG 1.4.10).
+     break-word, not anywhere: it moves a name to the next line whole and splits
+     it only when it cannot fit on a line at all (anywhere, or word-break:
+     break-word, split names mid-word where they would have fitted, and
+     squeezed table columns). */
+  overflow-wrap:break-word;
+}
+pre {
+  background:var(--code-bg);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1rem 1.1rem;
+  margin:1.3rem 0;
+  overflow-x:auto;
+  font-family:var(--mono); font-size:.82rem; line-height:1.6;
+  color:var(--ink);
+}
+/* inside a <pre> the block scrolls instead — never break the listing */
+pre code { background:none; padding:0; font-size:inherit; color:inherit;
+           overflow-wrap:normal; word-break:normal; }
+kbd {
+  font-family:var(--mono); font-size:.76em;
+  border:1px solid var(--rule); border-bottom-width:2px; border-radius:3px;
+  padding:.1em .4em; background:var(--surface);
+}
+
+/* Syntax colour is opt-in per block — <pre><code class="lang-xml"> — and
+   doc-behavior.js leaves a listing with no lang-* class completely alone.
+   Colour is decorative here: it never carries meaning the code doesn't
+   already state, so a reader who can't see it loses nothing (WCAG 1.4.1). */
+.tok-comment { color:var(--tok-comment); font-style:italic; }
+.tok-punct   { color:var(--tok-punct); }
+.tok-str     { color:var(--tok-str); }
+.tok-num     { color:var(--tok-num); }
+.tok-key     { color:var(--tok-key); font-weight:500; }
+.tok-fn      { color:var(--tok-fn); }
+.tok-cls     { color:var(--tok-cls); }
+.tok-tag     { color:var(--tok-tag); }
+.tok-attr    { color:var(--tok-attr); }
+.tok-opt     { color:var(--tok-opt); }
+.tok-var     { color:var(--tok-var); }
+
+/* Micro-labels (eyebrow, captions, Contents, callout labels, badges, buttons)
+   are 12px minimum (.75rem) with at most .04em tracking: readable small caps. */
+
+/* --- tables -------------------------------------------------------------- */
+
+.scroll, .table-wrap { overflow-x:auto; margin:1.3rem 0; }
+table {
+  border-collapse:collapse; width:100%; min-width:520px;
+  font-size:.94rem; font-variant-numeric:tabular-nums;
+  margin:1.3rem 0;
+}
+.scroll table, .table-wrap table { margin:0; }
+caption {
+  caption-side:top; text-align:left;
+  font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.04em; font-variant-caps:all-small-caps; color:var(--muted);
+  padding-bottom:.65rem;
+}
+th {
+  text-align:left; vertical-align:bottom;
+  font-family:var(--display); font-weight:600;
+  font-size:.78rem; letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  padding:0 1rem .5rem 0;
+  border-bottom:1px solid var(--ink);
+}
+td {
+  padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top; color:var(--ink-2);
+}
+td:first-child { color:var(--ink); }
+th:last-child, td:last-child { padding-right:0; }
+/* A row header (<th scope="row"> leading a body row) is content, not a column
+   label: body size and case, the row's own thin rule, bold to mark the row. */
+tbody th[scope="row"] {
+  font-family:inherit; font-size:inherit; letter-spacing:normal;
+  font-variant-caps:normal; font-weight:600; color:var(--ink);
+  vertical-align:top; padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+/* Header row: a full-width rule above as well as below. On every cell of the
+   header row (thead, or a leading all-th row), never a lone th, so the line
+   always spans the table. */
+thead > tr:first-child > th,
+table > tbody:first-child > tr:first-child:not(:has(> td)) > th {
+  border-top:1px solid var(--ink); padding-top:.5rem;
+}
+
+/* --- callouts ------------------------------------------------------------
+   Base first, colour modifiers after, so `class="note warn"` resolves to warn
+   on source order without a specificity war.                                */
+
+.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout {
+  margin:1.4rem 0;
+  padding:.95rem 1.1rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--ink-2);
+  max-width:94ch;
+}
+.note > :first-child, .warn > :first-child, .danger > :first-child,
+.ok > :first-child, .bad > :first-child, .callout > :first-child { margin-top:0; }
+.note > :last-child, .warn > :last-child, .danger > :last-child,
+.ok > :last-child, .bad > :last-child, .callout > :last-child { margin-bottom:0; }
+
+/* Links and menu paths on a tinted callout use --accent-deep: the brand blue reaches only
+   4.4:1 on the light warn/danger tints (needs 4.5). Same as --accent in dark. */
+:is(.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout) :is(a, .path) { color:var(--accent-deep); }
+.note { border-color:var(--info); background:var(--info-soft); }
+.note strong, .note .callout__label { color:var(--info); }
+
+.ok, .good, .callout--good { border-color:var(--ok); background:var(--ok-soft); }
+.ok strong, .good strong, .callout--good strong,
+.ok .callout__label, .good .callout__label { color:var(--ok); }
+
+.warn, .callout--warn { border-color:var(--warn); background:var(--warn-soft); }
+.warn strong, .callout--warn strong,
+.warn .callout__label, .callout--warn .callout__label { color:var(--warn); }
+
+.danger, .stop, .crit, .bad, .callout--stop {
+  border-color:var(--danger); background:var(--danger-soft);
+}
+.danger strong, .stop strong, .crit strong, .bad strong, .callout--stop strong,
+.danger .callout__label, .callout--stop .callout__label { color:var(--danger); }
+
+.callout__label {
+  display:block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  margin-bottom:.4rem;
+}
+
+/* --- cards + grids ------------------------------------------------------- */
+
+.card, .sheet, .shell {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.15rem 1.25rem;
+}
+.card > :first-child, .sheet > :first-child { margin-top:0; }
+.card > :last-child, .sheet > :last-child { margin-bottom:0; }
+
+.cards, .grid, .grid2, .cols, .compare {
+  display:grid; gap:1rem; margin:1.4rem 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.grid2, .compare { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.column { min-width:0; }
+
+/* --- inline marks -------------------------------------------------------- */
+
+.path, .mono {
+  font-family:var(--mono); font-size:.82em;
+  color:var(--accent);
+  /* long Magento paths must reflow at 320px (WCAG 1.4.10), not push the page
+     wide; split only when a path cannot fit on a line (see code) */
+  overflow-wrap:break-word;
+}
+.mono { color:var(--ink); }
+.muted { color:var(--muted); }
+.mark { background:var(--accent-soft); padding:.05em .25em; border-radius:2px; }
+
+/* :not(pre *): a browser-side highlighter (Prism emits class="token tag") must
+   never turn code into badges. */
+:is(.chip, .tag, .pill, .badge):not(pre *) {
+  display:inline-block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  padding:.22em .5em .18em;
+  border:1px solid var(--rule); border-radius:2px;
+  color:var(--muted); white-space:nowrap; vertical-align:.08em;
+}
+.chip-os, .chip-ok { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.chip-ee, .chip-warn { color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+.chip-bad { color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+
+.num { font-family:var(--mono); font-size:.82em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.v { font-family:var(--mono); font-size:.82em; color:var(--ok); }
+.v-hit { color:var(--ok); }
+.v-none, .v-miss { color:var(--muted); }
+.v-bad { color:var(--danger); }
+
+/* --- media --------------------------------------------------------------- */
+
+figure { margin:1.7rem 0; display:flex; flex-direction:column; gap:.75rem; }
+figure img, .shot, .mock {
+  max-width:100%; height:auto; display:block;
+  border:1px solid var(--rule); border-radius:3px;
+  background:var(--surface);
+}
+figcaption { font-size:.9rem; color:var(--muted); max-width:80ch; margin:0; }
+svg { max-width:100%; height:auto; }
+.mermaid { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:1rem; overflow-x:auto; }
+
+/* --- diagrams -------------------------------------------------------------
+   Hand-authored inline SVG. Neutral marks use currentColor so they follow the
+   theme; --accent is reserved for the one element carrying the claim.
+   Marker ids must be unique per page.                                        */
+
+.figbox {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.5rem 1.25rem;
+  overflow-x:auto;
+}
+.dgm { display:block; width:100%; max-width:720px; height:auto; margin:0 auto; color:var(--ink-2); }
+.dgm .box       { fill:var(--surface-2); stroke:currentColor; stroke-opacity:.32; stroke-width:1; }
+.dgm .box-hl    { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+.dgm .box-ghost { fill:none; stroke:var(--accent); stroke-width:1.2; stroke-dasharray:5 4; }
+.dgm .t         { font-family:var(--display); font-size:13px; font-weight:600; fill:var(--ink); }
+.dgm .t-a       { fill:var(--accent); }
+.dgm .s         { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .edge      { stroke:currentColor; stroke-opacity:.5; stroke-width:1.2; fill:none; }
+.dgm .edge-a    { stroke:var(--accent); stroke-width:1.4; stroke-dasharray:5 4; fill:none; }
+.dgm .lbl       { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .lbl-a     { fill:var(--accent); }
+.dgm .head-n    { fill:currentColor; fill-opacity:.5; }
+.dgm .head-a    { fill:var(--accent); }
+
+/* --- copy buttons -------------------------------------------------------------
+   Built by doc-behavior.js around each listing (.codebox > pre + .copy-btn);
+   absent without script. Sits in the listing's top-right corner and does not
+   scroll with a wide listing. The wrapper carries the listing's vertical margin
+   and the pre has none: a pre margin would collapse through .codebox (no border
+   or padding), so an offset based on it put the button 1.3rem too low. */
+.codebox { position:relative; margin:1.3rem 0; }
+.codebox > pre { margin:0; }
+.copy-btn {
+  position:absolute; top:.45rem; right:.45rem;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); background:var(--surface);
+  border:1px solid var(--rule); border-radius:3px;
+  padding:.2em .6em .15em; line-height:1.5; cursor:pointer;
+  opacity:.85;
+}
+.copy-btn:hover, .copy-btn:focus-visible { opacity:1; color:var(--accent); border-color:var(--accent); }
+.copy-btn[data-state="ok"] { color:var(--ok); border-color:var(--ok); opacity:1; }
+.copy-btn[data-state="fail"] { color:var(--danger); border-color:var(--danger); opacity:1; }
+/* keep the first line of code clear of the button */
+.codebox > pre { padding-right:5.5rem; }
+.copy-status {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+/* --- contents sidebar ---------------------------------------------------------
+   <nav class="toc-side"> is generated by bin/docs-style.sh from the h2/h3
+   headings. Narrow screens: an inline list under the masthead. From 1180px: a
+   sticky sidebar left of the column, always on screen. CSS only, no script.
+   The nav keeps zero height in the flow (its list overflows into main's left
+   padding), so sticky holds it for the whole page without pushing content. */
+:root { --side:15rem; --side-gap:2.5rem; }
+.toc-side { margin:0 0 2rem; font-family:var(--display); }
+.toc-title {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); margin:0 0 .5rem; max-width:none;
+}
+.toc-side ul { list-style:none; margin:0; padding:0; max-width:none; }
+.toc-side li { margin:0; }
+.toc-side ul ul { padding-left:.9rem; border-left:1px solid var(--rule-soft); margin:.1rem 0 .35rem .15rem; }
+.toc-side a {
+  display:block; padding:.22rem .5rem; border-radius:3px;
+  font-size:.9rem; line-height:1.35; color:var(--ink-2); text-decoration:none;
+}
+.toc-side ul ul a { font-size:.84rem; color:var(--muted); }
+.toc-side a:hover { color:var(--accent); background:var(--accent-soft); }
+.toc-side a[aria-current="true"] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+@media (min-width:1180px) {
+  main:has(> .toc-side) {
+    box-sizing:border-box;
+    max-width:calc(1280px + var(--side) + var(--side-gap));
+    padding-left:calc(var(--side) + var(--side-gap));
+  }
+  main > .toc-side {
+    position:sticky; top:1.5rem; z-index:1;
+    height:0; margin:0 0 0 calc(-1 * (var(--side) + var(--side-gap)));
+    width:var(--side);
+  }
+  main > .toc-side > ul {
+    max-height:calc(100vh - 5rem); overflow-y:auto; overscroll-behavior:contain;
+  }
+  /* headings scrolled to from the sidebar land below the top edge */
+  main h2[id], main h3[id] { scroll-margin-top:1.5rem; }
+}
+
+/* --- footer -------------------------------------------------------------- */
+
+.meta, footer {
+  margin-top:3.5rem; padding-top:1.1rem;
+  border-top:1px solid var(--rule);
+  font-size:.85rem; color:var(--muted);
+}
+.meta p, footer p { color:var(--muted); }
+
+/* --- print --------------------------------------------------------------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2:var(--ink);
+    --muted:#40444F;
+    --rule:#7C8296; --rule-soft:#7C8296;
+  }
+  a { text-decoration-thickness:2px; }
+  a:focus-visible { outline-width:3px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0;
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] { --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0; }
+}
+
+@media print {
+  /* a dark-mode OS otherwise prints dark-theme ink onto this white ground */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --ground:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F1F1;
+    --code-bg:#F5F5F5;
+    --ink:#000000;
+    --ink-2:#1A1A1A;
+    --muted:#4A4A4A;
+    --rule:#B0B0B0;
+    --rule-soft:#D4D4D4;
+    --accent:#1F3FCC;
+    --accent-deep:#1F3FCC;    --accent-soft:rgba(31,63,204,.09);
+    --info:#005A73;      --info-soft:rgba(0,90,115,.09);
+    --warn:#6E4800;      --warn-soft:rgba(110,72,0,.11);
+    --danger:#8F1E18;    --danger-soft:rgba(143,30,24,.09);
+    --ok:#175F37;        --ok-soft:rgba(23,95,55,.10);
+    --tok-comment:#4A4A4A;  --tok-punct:#4A4A4A;
+    --tok-str:#175F37;      --tok-num:#8F3318;
+    --tok-key:#1F3FCC;      --tok-fn:#005A73;
+    --tok-cls:#5530A6;      --tok-tag:#1F3FCC;
+    --tok-attr:#6E4800;     --tok-opt:#6E4800;
+    --tok-var:#842858;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+    color-scheme:light;
+  }
+  .theme-switch, .toc-side, .copy-btn { display:none; }
+  body { background:#fff; color:#000; padding:0; font-size:11pt; }
+  h2 { break-after:avoid; }
+  pre, table, figure, .note, .warn, .danger, .ok, .card { break-inside:avoid; }
+  a { color:#000; text-decoration:underline; }
+  a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.75em; color:#555; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition:text-decoration-color .15s ease; }
+  a:hover { text-decoration-color:currentColor; }
+}
+/* MUON-DOC-STYLE:END */
+</style>
+<script>
+/* MUON-DOC-JS:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical behaviour
+   Source of truth. Inlined into every generated guide's <script> block in
+   <head>; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Two features, both progressive enhancements — a guide with JS disabled
+   renders exactly as it did before this file existed:
+
+     1. Theme switcher — a Light/System/Dark control driving :root[data-theme],
+        which .docs/assets/doc-style.css already implements as three states.
+     2. Opt-in syntax highlighting for <pre><code class="lang-*"> blocks, and a
+        Copy button on every listing
+        (bash, php, xml/html, json, css/less, js, graphql, yaml, sql, http, diff, ini).
+
+   Inlined rather than <script src>: a relative src resolves over file:// only
+   while a guide sits at exactly .docs/<Module>/guides/, and breaks the moment
+   one is moved or sent to someone on its own. Guides must stay self-contained.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* --- theme --------------------------------------------------------------
+     Three states, matching the stylesheet exactly:
+       "light"  -> :root[data-theme="light"]
+       "dark"   -> :root[data-theme="dark"]
+       "system" -> no attribute; @media (prefers-color-scheme) decides
+     localStorage is wrapped throughout: Chrome throws SecurityError for it on
+     file://, and a guide must still render there.                          */
+
+  var KEY = "muon-doc-theme";
+  /* Also loaded by bin/docs-highlight.mjs under Node (no DOM): there it only
+     exports the tokenizer, so `make docs-style` colours listings at build time
+     with exactly these rules. */
+  var HAS_DOM = typeof document !== "undefined";
+  var root = HAS_DOM ? document.documentElement : null;
+
+  function readTheme() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function writeTheme(value) {
+    try {
+      if (value === "system") { localStorage.removeItem(KEY); }
+      else { localStorage.setItem(KEY, value); }
+    } catch (e) { /* private mode, file://, storage disabled — non-fatal */ }
+  }
+  function applyTheme(value) {
+    if (value === "light" || value === "dark") { root.setAttribute("data-theme", value); }
+    else { root.removeAttribute("data-theme"); }
+  }
+
+  /* Runs at parse time, before first paint: a stored dark preference must not
+     flash the light ground first. This is why the block sits in <head>. */
+  if (HAS_DOM) { applyTheme(readTheme()); }
+
+  var THEMES = [
+    ["light",  "Light"],
+    ["system", "System"],
+    ["dark",   "Dark"]
+  ];
+
+  function buildSwitch() {
+    /* The control is built here rather than authored into each guide, so the
+       markup has exactly one definition and no-JS never sees a dead button. */
+    if (document.querySelector(".theme-switch")) { return; }
+
+    var current = readTheme();
+    if (current !== "light" && current !== "dark") { current = "system"; }
+
+    var group = document.createElement("div");
+    group.className = "theme-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Colour theme");
+
+    var buttons = THEMES.map(function (spec) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = spec[1];
+      button.setAttribute("data-theme-set", spec[0]);
+      button.setAttribute("aria-pressed", String(spec[0] === current));
+      group.appendChild(button);
+      return button;
+    });
+
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-theme-set]");
+      if (!button) { return; }
+      var chosen = button.getAttribute("data-theme-set");
+      applyTheme(chosen);
+      writeTheme(chosen);
+      buttons.forEach(function (other) {
+        other.setAttribute(
+          "aria-pressed",
+          String(other.getAttribute("data-theme-set") === chosen)
+        );
+      });
+    });
+
+    /* Floats at the top-right of the masthead; .hero is display:flow-root so
+       it contains the float, and the eyebrow flows alongside it. */
+    var hero = document.querySelector(".hero");
+    if (hero) { hero.insertBefore(group, hero.firstChild); return; }
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(group, main.firstChild);
+  }
+
+  /* --- syntax highlighting -------------------------------------------------
+     Opt in per block: <pre><code class="lang-xml">. A bare <pre><code> is left
+     alone, so every listing written before this file keeps rendering as-is.
+     `make docs-style` (bin/docs-highlight.mjs) runs this same tokenizer at build
+     time and stores the spans in the guide; at runtime such blocks are skipped.
+
+     One ordered alternation per language, tokenized in a single left-to-right
+     pass. Deliberately NOT a chain of .replace() calls — the second call would
+     match inside the markup the first emitted and corrupt the listing.
+
+     Two rules for the patterns below:
+       - No capturing groups inside a pattern; use (?:...). build() wraps each
+         rule in exactly one group and identifies the match by group index.
+       - A rule may swallow the whitespace before its token — (?:^|\s) is how a
+         shell flag or keyword anchors to a word boundary without lookbehind.
+         Leading whitespace inside a coloured span is invisible, so this is
+         safe; leading punctuation would not be, hence \s and never [\s;|&].  */
+
+  var LANGS = {
+    bash: [
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["comment", /#[^\n]*/],
+      ["punct",   /^\$(?= )/],
+      ["var",     /\$(?:\{[^}]*\}|[A-Za-z_]\w*|[0-9@*?$!#])/],
+      ["key",     /(?:^|[ \t])(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|exit|break|continue|local|readonly|export|source|set|unset|echo|cd|shift|trap|eval)\b/],
+      ["opt",     /(?:^|[ \t])--?[A-Za-z][\w-]*/],
+      ["num",     /\b\d+\b/],
+      ["punct",   /[|&;<>]+/]
+    ],
+    php: [
+      ["comment", /\/\/[^\n]*|#(?!\[)[^\n]*|\/\*[\s\S]*?\*\//],
+      ["attr",    /#\[[^\]\n]*\]/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["tag",     /<\?(?:php)?|\?>/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["key",     /\b(?:abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|empty|enum|extends|final|finally|fn|for|foreach|function|global|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|yield|null|true|false|void|never|mixed|iterable|object|self|parent|int|float|string|bool)\b/],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /->|=>|::|[{}()[\];,]/]
+    ],
+    xml: [
+      ["comment", /<!--[\s\S]*?-->/],
+      ["str",     /<!\[CDATA\[[\s\S]*?\]\]>/],
+      ["tag",     /<[?!\/]?[A-Za-z_][\w.:-]*|\/?>|\?>/],
+      ["attr",    /\b[A-Za-z_][\w.:-]*(?=\s*=)/],
+      ["str",     /"[^"]*"|'[^']*'/],
+      ["var",     /&[\w#]+;/]
+    ],
+    json: [
+      ["attr",    /"(?:[^"\\]|\\[\s\S])*"(?=\s*:)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:true|false|null)\b/],
+      ["num",     /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    css: [
+      ["comment", /\/\*[\s\S]*?\*\/|(?:^|[ \t])\/\/[^\n]*/],
+      ["str",     /\burl\([^)\n]*\)|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["var",     /--[\w-]+/],
+      ["key",     /@[\w-]+/],
+      ["num",     /#[0-9a-fA-F]{3,8}\b/],
+      ["fn",      /[.#][A-Za-z_][\w-]*|&[\w-]*|\b[a-z-]+(?=\()/],
+      ["attr",    /\b[a-z-]+(?=\s*:)/],
+      ["num",     /\b\d*\.?\d+(?:px|rem|em|%|s|ms|vw|vh|ch|fr|deg)?\b/],
+      ["punct",   /[{};:,]/]
+    ],
+    js: [
+      ["comment", /\/\/[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`/],
+      ["key",     /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|get|if|import|in|instanceof|let|new|of|return|set|static|switch|this|throw|try|typeof|var|void|while|yield|null|undefined|true|false)\b/],
+      ["fn",      /\b[A-Za-z_$][\w$]*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /=>|\.\.\.|[{}()[\];,]/]
+    ],
+    graphql: [
+      ["comment", /#[^\n]*/],
+      ["str",     /"""[\s\S]*?"""|"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:query|mutation|subscription|fragment|on|type|input|interface|union|enum|scalar|schema|extend|implements|directive|true|false|null)\b/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["attr",    /@[A-Za-z_]\w*/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["fn",      /\b[a-z_]\w*(?=\s*[(:{])/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}()[\]:!=|,]|\.\.\./]
+    ],
+    yaml: [
+      ["comment", /(?:^|[ \t])#[^\n]*/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'/],
+      ["attr",    /^[ \t]*-?[ \t]*[A-Za-z_][\w.\/-]*(?=[ \t]*:(?:[ \t]|$))/],
+      ["key",     /\b(?:true|false|null|yes|no|on|off)\b|~/],
+      ["var",     /[&*][\w-]+|![\w!\/-]+/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /^---|^\.\.\.|[:\-|>[\]{},]/]
+    ],
+    sql: [
+      ["comment", /--[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /'(?:[^']|'')*'|`[^`]*`/],
+      ["key",     /\b(?:SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|DISTINCT|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS|COUNT|SUM|MIN|MAX|AVG|ASC|DESC|TRUE|FALSE)\b/i],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[(),;=<>*.]/]
+    ],
+    http: [
+      ["comment", /^(?:#|\/\/)[^\n]*/],
+      ["key",     /^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b|^HTTP\/[\d.]+/],
+      ["attr",    /^[A-Za-z][\w-]*(?=:[ \t])/],
+      ["var",     /\{\{[^}\n]*\}\}/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["num",     /\b\d{3}\b|\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    diff: [
+      ["comment", /^(?:diff |index |@@)[^\n]*/],
+      ["attr",    /^(?:\+\+\+|---)[^\n]*/],
+      ["str",     /^\+[^\n]*/],
+      ["key",     /^-[^\n]*/]
+    ],
+    ini: [
+      ["comment", /^[ \t]*[;#][^\n]*/],
+      ["tag",     /^[ \t]*\[[^\]\n]+\]/],
+      ["attr",    /^[ \t]*[A-Za-z_][\w.-]*(?=[ \t]*=)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /=/]
+    ]
+  };
+
+  var ALIAS = {
+    sh: "bash", shell: "bash", console: "bash", terminal: "bash",
+    html: "xml", xhtml: "xml", svg: "xml",
+    less: "css", scss: "css", sass: "css",
+    jsonc: "json",
+    javascript: "js", ts: "js", typescript: "js", mjs: "js",
+    phtml: "php", gql: "graphql", graphqls: "graphql", yml: "yaml", mysql: "sql", mariadb: "sql",
+    rest: "http", patch: "diff", env: "ini", conf: "ini", toml: "ini", neon: "yaml",
+    php: "php", bash: "bash", xml: "xml", json: "json", css: "css", js: "js",
+    graphql: "graphql", yaml: "yaml", sql: "sql", http: "http", diff: "diff", ini: "ini"
+  };
+
+  var compiled = {};
+
+  function compile(lang) {
+    if (compiled[lang]) { return compiled[lang]; }
+    var rules = LANGS[lang];
+    var source = rules.map(function (rule) { return "(" + rule[1].source + ")"; }).join("|");
+    compiled[lang] = {
+      re: new RegExp(source, "gm"),
+      classes: rules.map(function (rule) { return rule[0]; })
+    };
+    return compiled[lang];
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlight(code, lang) {
+    var spec = compile(lang);
+    var re = spec.re;
+    var out = "";
+    var last = 0;
+    var match;
+
+    re.lastIndex = 0;
+    while ((match = re.exec(code)) !== null) {
+      if (match[0] === "") { re.lastIndex++; continue; }
+      if (match.index > last) { out += escapeHtml(code.slice(last, match.index)); }
+      var cls = spec.classes[0];
+      for (var i = 1; i < match.length; i++) {
+        if (match[i] !== undefined) { cls = spec.classes[i - 1]; break; }
+      }
+      out += '<span class="tok-' + cls + '">' + escapeHtml(match[0]) + "</span>";
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(code.slice(last));
+  }
+
+  function highlightAll() {
+    var blocks = document.querySelectorAll("pre > code[class]");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var declared = /(?:^|\s)(?:lang|language)-([\w+-]+)/.exec(block.className);
+      if (!declared) { return; }
+      var lang = ALIAS[declared[1].toLowerCase()];
+      if (!lang || !LANGS[lang]) { return; }
+      /* Already coloured by `make docs-style` (build time): leave it, so a
+         viewer that runs no script shows the same colours as one that does. */
+      if (block.querySelector("[class^='tok-']")) {
+        block.parentNode.setAttribute("data-lang", lang);
+        return;
+      }
+      /* textContent, not innerHTML: the source is HTML-escaped, and the DOM has
+         already decoded it — tokenizing the raw entities would match &lt; as a
+         tag opener and re-escaping on emit keeps the listing verbatim. */
+      block.innerHTML = highlight(block.textContent, lang);
+      block.parentNode.setAttribute("data-lang", lang);
+    });
+  }
+
+  function ready(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else { fn(); }
+  }
+
+  if (!HAS_DOM) {
+    if (typeof module === "object" && module.exports) {
+      module.exports = {
+        highlight: highlight,
+        resolve: function (name) {
+          var lang = ALIAS[String(name).toLowerCase()];
+          return lang && LANGS[lang] ? lang : null;
+        }
+      };
+    }
+    return;
+  }
+
+  /* --- contents sidebar: mark the section being read ----------------------
+     Progressive enhancement over the generated <nav class="toc-side">: the
+     link of the last heading above the top third of the viewport gets
+     aria-current="true". Without script the sidebar still works, unmarked. */
+  function trackSections() {
+    var nav = document.querySelector(".toc-side");
+    if (!nav || !("IntersectionObserver" in window)) { return; }
+    var links = {};
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      links[decodeURIComponent(a.getAttribute("href").slice(1))] = a;
+    });
+    var heads = Array.prototype.filter.call(
+      document.querySelectorAll("main h2[id], main h3[id]"),
+      function (h) { return links[h.id]; }
+    );
+    if (!heads.length) { return; }
+    var current = null;
+    function mark() {
+      var line = window.innerHeight / 3, active = heads[0];
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= line) { active = heads[i]; } else { break; }
+      }
+      if (active === current) { return; }
+      if (current) { links[current.id].removeAttribute("aria-current"); }
+      current = active;
+      links[current.id].setAttribute("aria-current", "true");
+    }
+    var observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66% 0px" });
+    heads.forEach(function (h) { observer.observe(h); });
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
+  /* --- copy buttons --------------------------------------------------------
+     A "Copy" button on every code listing (not Mermaid sources). Built here,
+     so without script there is no dead button and guides need no markup. The
+     listing is wrapped in .codebox so the button stays put while a long
+     listing scrolls sideways. Copies the plain text (no colour markup).
+     navigator.clipboard works over file:// in Chrome (a secure context); the
+     execCommand fallback covers browsers that refuse it. One polite live
+     region announces the result to screen readers. */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed"; area.style.opacity = "0"; area.style.top = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) { resolve(); } else { reject(new Error("copy refused")); }
+    });
+  }
+
+  function addCopyButtons() {
+    var blocks = document.querySelectorAll("pre:not(.mermaid) > code");
+    if (!blocks.length) { return; }
+    var status = document.createElement("span");
+    status.className = "copy-status";
+    status.setAttribute("aria-live", "polite");
+    document.body.appendChild(status);
+
+    Array.prototype.forEach.call(blocks, function (code) {
+      var pre = code.parentNode;
+      if (pre.parentNode.classList && pre.parentNode.classList.contains("codebox")) { return; }
+      var box = document.createElement("div");
+      box.className = "codebox";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-btn";
+      button.textContent = "Copy";
+      var lang = pre.getAttribute("data-lang");
+      button.setAttribute("aria-label", lang ? "Copy " + lang + " code" : "Copy code");
+      box.appendChild(button);
+
+      var timer = null;
+      button.addEventListener("click", function () {
+        copyText(code.textContent.replace(/\n$/, "")).then(function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-state", "ok");
+          status.textContent = "Code copied to the clipboard";
+        }, function () {
+          button.textContent = "Press Ctrl+C";
+          button.setAttribute("data-state", "fail");
+          status.textContent = "Copy failed; the code is selected, press Ctrl+C";
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = "Copy";
+          button.removeAttribute("data-state");
+          status.textContent = "";
+        }, 1800);
+      });
+    });
+  }
+
+  ready(function () {
+    buildSwitch();
+    highlightAll();
+    trackSections();
+    addCopyButtons();
+  });
+})();
+/* MUON-DOC-JS:END */
+</script>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Muon Accounting Sync · 1.0.0 · daily operations guide</div>
+    <h1>Watch and run the sync</h1>
+    <p class="lede">For the people who watch and run the sync: what to look at each day, what every status and issue means, and what to do about it.</p>
+  </div>
+<!-- MUON-DOC-TOC:BEGIN -->
+<nav class="toc-side" aria-label="Contents">
+<p class="toc-title">Contents</p>
+<ul class="toc">
+<li><a href="#short">The short version</a><ul>
+<li><a href="#flow">What moves from the store to QuickBooks</a></li>
+<li><a href="#who">Who does what</a></li>
+</ul></li>
+<li><a href="#routine">Daily routine</a></li>
+<li><a href="#dashboard">The Dashboard</a><ul>
+<li><a href="#alerts">Every alert, its cause and what to do</a></li>
+</ul></li>
+<li><a href="#companies">Several companies</a></li>
+<li><a href="#outbox">The Outbox</a><ul>
+<li><a href="#retries">Automatic retries</a></li>
+<li><a href="#outbox-actions">Actions</a></li>
+</ul></li>
+<li><a href="#issues">Issues</a><ul>
+<li><a href="#issue-steps">Work through an issue</a></li>
+<li><a href="#buttons">Retry, Resolve and Ignore</a></li>
+<li><a href="#send-issues">All classes: a document could not be sent</a></li>
+<li><a href="#posted-issues">All classes: posted, but something differs</a></li>
+<li><a href="#change-issues">All classes: changed in QuickBooks</a></li>
+<li><a href="#payout-issues">All classes: payouts and daily summaries</a></li>
+<li><a href="#conflict">Conflict</a></li>
+<li><a href="#closed">Closed period</a></li>
+<li><a href="#changed">Changed in the accounting system</a></li>
+<li><a href="#voided-order">Sale of a voided order</a></li>
+<li><a href="#removed">Sent to a removed company</a></li>
+</ul></li>
+<li><a href="#panels">The Accounting Sync panel</a><ul>
+<li><a href="#sale-status">Status of a sale or refund</a></li>
+<li><a href="#sync-now">Sync now</a></li>
+<li><a href="#grids">Columns and actions in the grids</a></li>
+</ul></li>
+<li><a href="#log">The Log</a></li>
+<li><a href="#backfill">Backfill: post older sales</a><ul>
+<li><a href="#estimate">Estimate</a></li>
+<li><a href="#start">Start and watch</a></li>
+<li><a href="#pause">Pause, resume, cancel</a></li>
+<li><a href="#after-run">After the run</a></li>
+</ul></li>
+<li><a href="#reconciliation">Reconciliation: is everything there?</a><ul>
+<li><a href="#kinds">Kinds of difference</a></li>
+<li><a href="#requeue">Re-queue, Re-post and Accept the loss</a></li>
+<li><a href="#clearing">Clearing accounts</a></li>
+</ul></li>
+<li><a href="#payouts">Payouts</a><ul>
+<li><a href="#import">Import a file</a></li>
+<li><a href="#matching">Matching</a></li>
+<li><a href="#held">Every reason for a hold</a></li>
+<li><a href="#payout-buttons">Buttons</a></li>
+</ul></li>
+<li><a href="#summaries">Daily Summaries</a><ul>
+<li><a href="#close">How a day is closed</a></li>
+<li><a href="#late">Sales that arrive late</a></li>
+<li><a href="#trace">Find an order in a summary</a></li>
+<li><a href="#lost">A summary that is lost in QuickBooks</a></li>
+<li><a href="#mode">Change the posting mode</a></li>
+</ul></li>
+<li><a href="#changes">Changes from the Accounting System</a><ul>
+<li><a href="#stock">Check now and sync stock</a></li>
+<li><a href="#not-applied">A payment that was not applied</a></li>
+</ul></li>
+<li><a href="#csv">CSV exports</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#troubleshooting">What do I do when ...</a></li>
+<li><a href="#help">When to call for help</a></li>
+<li><a href="#limits">Known limits</a></li>
+<li><a href="#more">More</a></li>
+</ul>
+</nav>
+<!-- MUON-DOC-TOC:END -->
+
+  <h2 id="short">The short version</h2>
+  <ul>
+    <li>The store sends sales, payments, refunds and payouts to QuickBooks Online in the background. You do not press anything for that.</li>
+    <li>What the store cannot send, or must not decide alone, becomes an <strong>issue</strong>. Issues are your main work.</li>
+    <li>Start each day on <strong>Accounting Sync → Daily Work → Dashboard</strong>. If the badge says Healthy and no payout is held, you are done.</li>
+    <li>When you are not sure, do nothing and ask. A waiting document costs little. A sale that is posted twice, or an issue that is ignored too early, costs the accountant time.</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-1">
+    <table>
+      <caption id="cap-1">Words used in this guide</caption>
+      <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Company</td><td>One QuickBooks Online company with its own books. Some messages say connection</td></tr>
+        <tr><td>Accounting system, ledger</td><td>QuickBooks Online</td></tr>
+        <tr><td>Outbox entry</td><td>One record that is sent, or waits to be sent</td></tr>
+        <tr><td>Worker</td><td>The background job that sends the entries, once a minute</td></tr>
+        <tr><td>On terms</td><td>The customer pays later. QuickBooks gets an open invoice first and the payment later</td></tr>
+        <tr><td>Void</td><td>The document stays in QuickBooks, but its amounts become 0</td></tr>
+        <tr><td>Clearing account</td><td>An account that holds money customers paid and the bank has not received yet</td></tr>
+        <tr><td>Metered call</td><td>A read request that Intuit, the maker of QuickBooks, counts for each month</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="flow">What moves from the store to QuickBooks</h3>
+  <pre class="mermaid">---
+config:
+  layout: elk
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: BRANDES_KOEPF
+---
+flowchart LR
+  A["Sale, payment, refund, payout"] --&gt; B["Outbox"]
+  B --&gt; C["Worker, every minute"]
+  C --&gt; D["Document in QuickBooks"]
+  C --&gt;|"cannot be sent"| E["Issue: you remove the cause, then Retry"]</pre>
+  <p>In words: each record goes into the outbox. The worker sends it to QuickBooks. After a temporary problem it tries again later. When a record cannot be sent, an issue opens. After you removed the cause, Retry puts the record back into the outbox.</p>
+
+  <h3 id="who">Who does what</h3>
+  <p>The tables name three people. In a small shop, one person can be all three. The <strong>operator</strong> (you) watches the pages, retries, handles payouts and closes solved issues. The <strong>administrator</strong> looks after the connection, mappings, settings, permissions and cron (the scheduled jobs of the server). The <strong>accountant</strong> decides about everything inside QuickBooks.</p>
+  <p>You see only the pages and buttons that your role allows. If one is missing, ask the administrator. The permissions are in the <a href="settings-reference.html">settings reference</a>.</p>
+
+  <h2 id="routine">Daily routine</h2>
+  <p>The normal day takes a few minutes.</p>
+  <ol class="steps">
+    <li>Open <strong>Daily Work → Dashboard</strong>. Read the messages at the top and the badge of each company.</li>
+    <li>If the badge is not Healthy, read the line below it. It gives the most important reason. See <a href="#alerts">alerts</a>.</li>
+    <li>Open <strong>Daily Work → Issues</strong> and filter on the status Open. Work through the list. Start with the class that has the most issues: they often have one common cause.</li>
+    <li>If you use payouts, open <strong>Accounting → Payouts</strong> and look for Held and Failed.</li>
+    <li>If you use daily summaries, open <strong>Accounting → Daily Summaries</strong>. Look at Open Days and at the status of the last days.</li>
+    <li>If changes from QuickBooks are switched on, open <strong>Synchronization → Changes from the Accounting System</strong> and look for Held for review and Failed.</li>
+    <li>Back on the Dashboard, look at yesterday under Reconciliation of the Last 7 Days. "No differences" means that every document of that day was posted with the right amounts.</li>
+  </ol>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-2">
+    <table>
+      <caption id="cap-2">Less frequent work</caption>
+      <thead><tr><th scope="col">When</th><th scope="col">What</th></tr></thead>
+      <tbody>
+        <tr><td>Each week</td><td>Look at days with the status Differences on the Reconciliation page. Work on what is Missing</td></tr>
+        <tr><td>Each month, before the books are closed</td><td>See that no issue is open and nothing waits. Check the days of the month against QuickBooks. Press Check balances. Send the accountant the CSV files</td></tr>
+        <tr><td>After an outage or a pause</td><td>Start a <a href="#backfill">backfill</a> for the gap, then reconcile these days</td></tr>
+        <tr><td>After a change in QuickBooks (new account, tax code, class, item)</td><td>Ask the administrator to press Refresh reference data on the Connections page</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="dashboard">The Dashboard</h2>
+  <p><strong>Accounting Sync → Daily Work → Dashboard</strong> only reads. It changes nothing. Each company has its own section, and companies with a problem come first.</p>
+  <figure>
+    <img src="images/daily-operations-guide-dashboard.png" alt="Part of the Dashboard: four numbers, the bar for metered calls, seven day tiles, the queue, the open issues by class and the facts of the connection with the last payout fetch" width="1281" height="1379" loading="lazy">
+    <figcaption>The numbers of one company on the Dashboard, with many open issues. Press a blue number to open the list behind it.</figcaption>
+  </figure>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-3">
+    <table>
+      <caption id="cap-3">The badge</caption>
+      <thead><tr><th scope="col">Badge</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Healthy</td><td>Nothing to do</td></tr>
+        <tr><td>Needs attention</td><td>Posting goes on or will go on, but somebody has to look: open issues, a paused company, a limit of calls, a login that ends soon, a sync that is off, many metered calls, or an active alert</td></tr>
+        <tr><td>Not working</td><td>Nothing can be posted. The login failed or ended, the company is not connected, or a critical alert is active</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-4">
+    <table>
+      <caption id="cap-4">Parts of a section</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">What it tells you</th></tr></thead>
+      <tbody>
+        <tr><td>Waiting to post</td><td>Entries that are not in QuickBooks yet. A number that goes up and down is normal. A number that only grows is not</td></tr>
+        <tr><td>Open issues</td><td>Records that need a decision</td></tr>
+        <tr><td>Metered calls this month</td><td>With a bar against the warning value. The text warns from 80 percent and again when the value is reached</td></tr>
+        <tr><td>Backfill</td><td>The active backfill with its progress. Shown only while there is one</td></tr>
+        <tr><td>Reconciliation of the Last 7 Days</td><td>One tile for each day. "Not checked" means that no comparison ran yet. Press the date to open the day</td></tr>
+        <tr><td>Queue</td><td>Pending, Held by a paused backfill, Processing, Failed, and how long the oldest due entry waits</td></tr>
+        <tr><td>Daily Summaries</td><td>Open days, Failed summaries, and Summaries no longer in the accounting system</td></tr>
+        <tr><td>Connection</td><td>Facts about the connection. For each payout add-on that is on, "Last payout fetch" shows the time of the last complete fetch, or "Never"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An entry stays Failed after you ignored its issue. So a number at Failed without open issues is not a problem.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-5">
+    <table>
+      <caption id="cap-5">Reasons and messages on the Dashboard</caption>
+      <thead><tr><th scope="col">Text</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>The sync is turned off. Nothing is posted.</td><td>Ask the administrator whether this is intended. New sales are not queued while it is off. A backfill is needed afterwards</td></tr>
+        <tr><td>The company is not connected. Nothing is posted until you connect again.</td><td>The administrator connects the same company again on Connections. Entries that waited are sent. Sales made in the meantime were not queued: backfill the gap</td></tr>
+        <tr><td>The authorization failed. / The authorization expired on ...</td><td>The administrator presses Reconnect and chooses the same company. Then backfill the gap</td></tr>
+        <tr><td>The accounting system limits the number of calls. Posting continues after ...</td><td>Wait. The store goes on by itself</td></tr>
+        <tr><td>The authorization expires on ...</td><td>The administrator presses Reconnect before that date</td></tr>
+        <tr><td>Alerts are turned off. ...</td><td>The administrator switches them on in the settings. Without them nobody gets a message</td></tr>
+        <tr><td>This company was removed, and ... issues of it are still open.</td><td>Close them by hand, see <a href="#removed">Sent to a removed company</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="alerts">Every alert, its cause and what to do</h3>
+  <p>The store checks itself every 5 minutes. It sends one message when a problem starts and, by default, one when it ends. A message goes to the admin notifications (the bell at the top) and by email. An email is sent only when the administrator entered an address in <strong>Alert Email Recipient</strong>, which is empty at first. The limits below are the defaults.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-6">
+    <table>
+      <caption id="cap-6">The six alerts</caption>
+      <thead><tr><th scope="col">Alert</th><th scope="col">Level</th><th scope="col">Raised when</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Connection broken</td><td>Critical</td><td>The login failed, or the company has been paused for more than 60 minutes</td><td>The administrator presses Reconnect and chooses the same company, or presses Resume. Entries that waited are sent afterwards. Sales made in the meantime were not queued: start a backfill for the gap</td></tr>
+        <tr><td>Queue stalled</td><td>Critical</td><td>Entries have been due for 30 minutes or more, and none was processed in that time. A wait because QuickBooks limits the calls does not count</td><td>Tell the administrator to check cron. This is the usual cause</td></tr>
+        <tr><td>Too many open issues</td><td>Major</td><td>25 or more issues of a company are open</td><td>Work through the issues. Look for one common cause, for example a missing mapping, and retry all of them together</td></tr>
+        <tr><td>Reauthorization due</td><td>Major</td><td>The login ends within 30 days, or has ended</td><td>The administrator presses Reconnect in time and chooses the same company</td></tr>
+        <tr><td>Metered calls high</td><td>Major</td><td>The calls of this month reached the warning value (400,000 at first)</td><td>Avoid checks of the accounting system and large backfills until next month. Or the administrator raises the value, if your plan at Intuit allows more</td></tr>
+        <tr><td>Payout fetch failing</td><td>Major</td><td>An add-on for payouts (Stripe, PayPal or Mollie) has had no complete fetch for 6 hours. Payouts may be missing</td><td>Press Fetch Now on Import Payouts and read the message. The administrator checks the login of the add-on. The missed days are fetched by themselves when a fetch succeeds</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An alert clears by itself when the cause is gone.</p>
+
+  <h2 id="companies">Several companies</h2>
+  <p>With more than one company, the field <strong>Company</strong> stands above the pages. Choose a company or All companies and press <strong>Show</strong>. Your choice stays when you open another page.</p>
+  <ul>
+    <li>In a grid, this choice wins over the company filter. Choose All companies to filter in the grid itself.</li>
+    <li>The mapping pages and the payout upload always show one company. Read the name before you save or import.</li>
+    <li>The Connections page shows all companies at once.</li>
+    <li>All documents of one order stay in one company. The Accounting Sync panel names it.</li>
+    <li>A customer or product can belong to several companies. Sync now sends it to each of them.</li>
+    <li>A backfill, a reconciliation and a payout always belong to one company.</li>
+    <li>The link Open in the accounting system opens the record in the company you are signed in to. Switch to the right company in QuickBooks first.</li>
+    <li>A role is not limited to one company. Who may open a page sees all companies.</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-7">
+    <table>
+      <caption id="cap-7">Messages about companies</caption>
+      <thead><tr><th scope="col">Message</th><th scope="col">What it means and what to do</th></tr></thead>
+      <tbody>
+        <tr><td>The order was placed before the start date of this company, so it belongs to the default company.</td><td>Nothing is wrong. Post it from the default company</td></tr>
+        <tr><td>The sale is posted or queued in another company. All documents of an order stay in one company.</td><td>Look for the sale in the other company</td></tr>
+        <tr><td>This company is not connected. Nothing is posted until you connect it again.</td><td>The administrator connects it. Then start a backfill</td></tr>
+        <tr><td>This company was removed. The sale and its documents stay with it, and Magento posts nothing more for them.</td><td>Enter later payments and refunds by hand in the books of that company</td></tr>
+        <tr><td>The store view of the order was deleted, so it is not known which company the order belongs to.</td><td>Enter the sale in the right company by hand</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>How to connect, pause and remove a company is in the <a href="setup-guide.html">setup guide</a>.</p>
+
+  <h2 id="outbox">The Outbox</h2>
+  <p><strong>Accounting Sync → Synchronization → Outbox</strong> shows each record that was queued, its attempts, the next attempt and the last error.</p>
+  <figure>
+    <img src="images/daily-operations-guide-outbox.png" alt="Part of the Outbox grid with the columns Entity Type, Operation, Status, Attempts, Next Attempt, Last Error and Error Class" width="1065" height="623" loading="lazy">
+    <figcaption>Some columns of the Outbox. Last Error shows why an entry failed.</figcaption>
+  </figure>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-8">
+    <table>
+      <caption id="cap-8">Status of an entry</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Pending</td><td>Waits for the next run, or for the next try after a temporary problem. See Next Attempt</td><td>Wait</td></tr>
+        <tr><td>Processing</td><td>Is being sent now</td><td>Wait. An entry that hangs is released after 15 minutes and tried again</td></tr>
+        <tr><td>Done</td><td>Sent, or nothing had to be sent</td><td>Nothing</td></tr>
+        <tr><td>Failed</td><td>Stopped. There is an issue</td><td>Work on the issue</td></tr>
+        <tr><td>Cancelled</td><td>Will not be sent, for example because the invoice was cancelled. Last Error can name the reason</td><td>Nothing, if that is right</td></tr>
+        <tr><td>Held</td><td>Belongs to a paused backfill</td><td>Resume the backfill</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="retries">Automatic retries</h3>
+  <p>A temporary problem, such as a lost connection or a server error at Intuit, needs no action. By default the store tries again after 1, 5, 15, 60, 180 and 360 minutes, and then every 360 minutes. After 8 attempts it opens the issue Retries exhausted. An entry whose sending was interrupted, for example by a restart of the server, is tried again too. A problem that will not go away by itself, such as a missing mapping, opens an issue at once.</p>
+
+  <h3 id="outbox-actions">Actions</h3>
+  <p>Select rows, then choose an action. Both ask first and need the permission Run, Retry and Cancel Entries.</p>
+  <ul>
+    <li><strong>Retry Now</strong> puts failed and cancelled entries back into the queue. Other rows are skipped. Remove the cause first.</li>
+    <li><strong>Cancel</strong> stops pending entries. The record is then not sent. The reconciliation will show it as Missing. Failed entries of a removed company can be cancelled too, see <a href="#removed">Sent to a removed company</a>.</li>
+  </ul>
+  <p>One action handles at most 1,000 rows. If you selected more, the message says whether to start it again for the rest, or to filter the grid first. The same limit counts for the actions on issues, payouts, changes, customers and products.</p>
+  <p>Finished entries are deleted after 7 days. For older documents, look at the panel of the order.</p>
+
+  <h2 id="issues">Issues</h2>
+  <p><strong>Accounting Sync → Daily Work → Issues</strong> lists every record that needs a person. The column <strong>Problem</strong> is the class of the issue. Press <strong>View</strong> in the column Details to see what happened and what you can do.</p>
+  <figure>
+    <img src="images/daily-operations-guide-issue.png" alt="The top of the page of an issue with What Happened, the problem Rejected and the status Open" width="1305" height="339" loading="lazy">
+    <figcaption>An issue. Read What Happened first. The buttons are further down, under What You Can Do. Here the sale was voided in QuickBooks, so there is nothing to refund.</figcaption>
+  </figure>
+
+  <h3 id="issue-steps">Work through an issue</h3>
+  <ol class="steps">
+    <li>Press <strong>View</strong> and read What Happened. The message names the cause.</li>
+    <li>Find the class in the tables below. See who has to solve it.</li>
+    <li>Remove the cause. For a missing mapping, the page links to the right mapping page.</li>
+    <li>Press <strong>Retry</strong>, or the special button for this class. For a document that you entered by hand, press <strong>Ignore</strong>. For another matter that you settled yourself, press <strong>Resolve</strong> if it is offered, else <strong>Ignore</strong>.</li>
+    <li>Wait a minute or two and look again. Most issues about sending close by themselves when the record is posted.</li>
+  </ol>
+
+  <h3 id="buttons">Retry, Resolve and Ignore</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-9">
+    <table>
+      <caption id="cap-9">The general buttons and their consequences</caption>
+      <thead><tr><th scope="col">Button</th><th scope="col">Offered when</th><th scope="col">What it does</th><th scope="col">Take care</th></tr></thead>
+      <tbody>
+        <tr><td>Retry</td><td>The record waits or has failed</td><td>Sends the record again. The store first looks in QuickBooks for an earlier copy of the document, so a lost answer does not lead to a second one</td><td>Without removing the cause, the same issue comes back</td></tr>
+        <tr><td>Resolve</td><td>The record was sent, or there is no record to send</td><td>Closes the issue as solved. Nothing is sent</td><td>A difference that is still there can be reported again</td></tr>
+        <tr><td>Ignore</td><td>Almost always</td><td>Closes the issue without a solution. Nothing is sent</td><td>The document stays out of the books. Use it only when the document is not needed, or is in the books already. A later refund does not bring an ignored sale back</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The buttons ask first and need the permission Retry and Ignore Issues. Retry and Ignore are also actions for selected rows. Retry then skips issues without a record to send. One action handles at most 1,000 issues.</p>
+  <div class="danger"><p><strong>Think before you ignore many issues</strong> — The action Ignore for selected rows also closes the changes that are held for these issues, so payments received in QuickBooks are not applied. It leaves invoices of voided orders out for good. Use it only for issues you have read.</p></div>
+  <p>You may see only Ignore. Then the record is being sent now, was cancelled, or waits for a paused backfill. The page says which.</p>
+  <p>The answer "Nothing was sent: the record was sent already, or the issue has none" means that somebody was faster. Open the issue and check it.</p>
+
+  <h3 id="send-issues">All classes: a document could not be sent</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-10">
+    <table>
+      <caption id="cap-10">Issues about sending</caption>
+      <thead><tr><th scope="col">Class</th><th scope="col">Cause</th><th scope="col">Who and how</th><th scope="col">Retry or Ignore</th></tr></thead>
+      <tbody>
+        <tr><td>Mapping missing</td><td>An account, item, tax code, payment term, class or location is not chosen, has another tax percentage, or is inactive in QuickBooks</td><td>Administrator: chooses it on the mapping page that the issue names. If it is new in QuickBooks, first Refresh reference data on Connections. The accountant says which one is right</td><td>Retry after the mapping is saved. Retry all issues with the same cause together</td></tr>
+        <tr><td>Rejected</td><td>QuickBooks, or a check in the store, refused the record. Examples: an inactive customer, another home currency, an amount that does not add up</td><td>Depends on the message. Operator reads it, then asks the administrator or the accountant</td><td>Retry after the cause is gone. Ignore if the record must not be sent</td></tr>
+        <tr><td>Dependency failed</td><td>The customer, a product, or the document before it could not be sent</td><td>Operator: solves the other issue first. A waiting document is then tried again by itself. When many wait for the same record, 100 are tried at once and the others in the next minutes. Those of a paused backfill are tried after you resume it</td><td>Retry only if it does not follow by itself</td></tr>
+        <tr><td>Retries exhausted</td><td>A temporary problem did not end after 8 attempts, or the sending was interrupted each time</td><td>Operator: checks the badge on the Dashboard. Administrator: connection. If the message says "The processing was interrupted", the administrator looks for the cause on the server</td><td>Retry when the connection works again. If the message says that the document may already be in the accounting system, you can still press Retry: the store looks for it there first. The same is true for a void</td></tr>
+        <tr><td>Authorization</td><td>QuickBooks does not accept the login any more, or it ended</td><td>Administrator: presses Reconnect on Connections and chooses the same company</td><td>The issue closes when the company is connected again</td></tr>
+        <tr><td>Conflict</td><td>QuickBooks has several fitting records, or a payment that somebody entered there. The store does not guess</td><td>Accountant: see <a href="#conflict">Conflict</a></td><td>Double record: keep one, then Retry. Payment settled by hand: Ignore</td></tr>
+        <tr><td>Closed period</td><td>The document is dated on or before the closing date in QuickBooks</td><td>Accountant: decides, see <a href="#closed">Closed period</a></td><td>Post with today's date, or open the period and Retry, or Ignore</td></tr>
+        <tr><td>Sale not posted</td><td>A refund belongs to a sale that is not in QuickBooks and cannot be posted, for example because it is older than the start date. Or somebody entered the sale, or the daily summary with it, by hand and pressed Ignore on its issue</td><td>Operator with the accountant</td><td>Post the sale first, then Retry. Or <strong>Post refund on its own</strong>, if the sale is in the books in another way, for example entered by hand. Or Ignore, if the refund was entered by hand too</td></tr>
+        <tr><td>Sent to a removed company</td><td>A document was sent, no answer came, and then the company was removed</td><td>Operator with the accountant: see <a href="#removed">below</a></td><td>No Retry. Ignore or Cancel the Entry</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="posted-issues">All classes: posted, but something differs</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-11">
+    <table>
+      <caption id="cap-11">Issues about posted documents</caption>
+      <thead><tr><th scope="col">Class</th><th scope="col">Cause</th><th scope="col">Who and how</th><th scope="col">Close it with</th></tr></thead>
+      <tbody>
+        <tr><td>Variance</td><td>The document is posted, but a total, a tax, a class or another value in QuickBooks is not what the store sent</td><td>Accountant: compares both sides and corrects QuickBooks</td><td>Resolve. Retry does not help</td></tr>
+        <tr><td>Balance differs</td><td>The open amount of an invoice in QuickBooks is not the expected one. Often QuickBooks used an old credit of the customer by itself</td><td>Accountant: compares the payments and credits in QuickBooks with the list on the order</td><td>Ignore, after it is corrected or found to be right</td></tr>
+        <tr><td>Cancelled remainder</td><td>An order was cancelled after a part was paid. The invoice cannot be voided</td><td>Accountant: writes off the amount that the issue names</td><td>Ignore. It closes by itself when nothing is left to write off</td></tr>
+        <tr><td>Sale of a voided order</td><td>The document of an order was voided or deleted in QuickBooks, and that was accepted. Now the order has a new invoice</td><td>Operator with the accountant: see <a href="#voided-order">below</a></td><td>Post or Leave out. Leave out is final</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The usual cause of Balance differs is the setting Automatically apply credits in QuickBooks. If this class appears often, ask the accountant to switch it off.</p>
+
+  <h3 id="change-issues">All classes: changed in QuickBooks</h3>
+  <p>The administrator must switch on Accept Changes from the Accounting System for most of these. Some can also come from other checks.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-12">
+    <table>
+      <caption id="cap-12">Issues about changes from QuickBooks</caption>
+      <thead><tr><th scope="col">Class</th><th scope="col">Cause</th><th scope="col">Who and how</th><th scope="col">Close it with</th></tr></thead>
+      <tbody>
+        <tr><td>Changed in the accounting system</td><td>Somebody edited, voided or deleted a posted document</td><td>Accountant: says whether it was on purpose, see <a href="#changed">below</a></td><td>If it was a mistake, set the values back and the issue closes by itself. Otherwise Accept the accounting system's version, or Post again for a deleted document</td></tr>
+        <tr><td>Payment not applied</td><td>Money was received in QuickBooks, but the order could not be marked as paid</td><td>Operator: see <a href="#not-applied">the reasons</a></td><td>Retry the held change. Do not press Resolve or Ignore first</td></tr>
+        <tr><td>Payment changed</td><td>A payment was edited, voided or deleted after the store marked the sale as paid. The invoice in the store stays paid</td><td>Accountant: checks whether the money is there. Settle it with the customer if not</td><td>It closes by itself when the payment is right again. Otherwise Resolve</td></tr>
+        <tr><td>Large stock drop</td><td>A quantity would fall by more than 50 percent and by at least 10 units. Nothing was written</td><td>Operator: checks the quantity in QuickBooks and on the shelf</td><td>Write the accounting system's quantity, if it is right. If not, correct it in QuickBooks</td></tr>
+        <tr><td>Large stock drop, for the whole company</td><td>More than 20 percent of the products (and at least 5) would drop to zero. The run wrote nothing</td><td>Administrator: checks the quantities. If they are right, raises the limit Stop the Daily Run Above, then Sync stock now</td><td>It closes when a run goes through</td></tr>
+        <tr><td>Large price change</td><td>A price would change by more than 50 percent, or the product had none</td><td>Operator: checks the price in QuickBooks</td><td>Write the accounting system's price, or Ignore</td></tr>
+        <tr><td>Changes missed</td><td>The store did not ask for changes for longer than QuickBooks keeps them (30 days)</td><td>Accountant: compares payments and documents of the missing days. Administrator: checks cron and the connection</td><td>Resolve</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The limits are defaults. The administrator can change them.</p>
+
+  <h3 id="payout-issues">All classes: payouts and daily summaries</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-13">
+    <table>
+      <caption id="cap-13">Issues about payouts and daily summaries</caption>
+      <thead><tr><th scope="col">Class</th><th scope="col">Cause</th><th scope="col">Who and how</th><th scope="col">Close it with</th></tr></thead>
+      <tbody>
+        <tr><td>Payout held</td><td>A payout cannot be posted yet</td><td>Operator: see <a href="#held">every hold reason</a></td><td>Act on the payout, not on the issue</td></tr>
+        <tr><td>Payout changed</td><td>The provider sent other content for a payout that was posted or queued. Nothing was stored or posted again</td><td>Accountant: compares the deposit with the bank statement and corrects it by hand</td><td>Resolve. The payout is reported again only when its content changes once more</td></tr>
+        <tr><td>Payout failed</td><td>The provider says that a payout which was posted or queued did not reach the bank</td><td>Accountant: deletes or voids the deposit in QuickBooks</td><td>Resolve</td></tr>
+        <tr><td>Payout not imported</td><td>An add-on fetched a payout, but the store could not import it. For example, its transactions do not add up, or there are more than 50,000. The store has nothing of this payout, and its deposit is missing. Other payouts go on</td><td>Administrator: removes the cause that the issue names, if possible, and runs the command that the issue shows. Fetch Now does not read older payouts again. If not, the accountant enters the deposit by hand</td><td>It closes by itself when the payout is imported. Ignore, after the deposit was entered by hand</td></tr>
+        <tr><td>Pending payments in a payout</td><td>PayPal payments of a day, for example eChecks, were still pending when the store read the day for the last time. What completes later is not imported by itself. The issue names the day, the number and the amount. After a long outage it can also name days that the store could not check</td><td>Operator: looks at PayPal whether the payments are completed. Administrator: then runs the command that the issue shows, to fetch the day again. If the payout of the day is posted already, the accountant adds the amount to its deposit by hand</td><td>It closes by itself when the day is fetched again and nothing is pending. Otherwise Resolve</td></tr>
+        <tr><td>Daily summary incomplete</td><td>A day, or a document of it, could not go into its summary</td><td>Operator: removes the cause the page names, often a mapping</td><td>It is tried again by itself and then closes. Resolve and Ignore only close the issue</td></tr>
+        <tr><td>Daily summary to correct</td><td>An invoice was cancelled after it went into a summary. A summary is never changed for one sale</td><td>Accountant: takes back the amount and the tax that the page names, once the summary is posted</td><td>Resolve. Ignore means that the summary keeps the amount</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="conflict">Conflict</h3>
+  <p><strong>Double records.</strong> QuickBooks has two customers with the same email address, two items with the same SKU, or two documents with the same store reference. The issue lists them. The accountant merges or removes the extra one. Then press Retry.</p>
+  <p><strong>A payment that is there already.</strong> Somebody entered the payment in QuickBooks, and the store wanted to post it too. The store sent nothing. The message names the amounts.</p>
+  <ol class="steps">
+    <li>Look at the invoice and its payment in QuickBooks.</li>
+    <li>If it is the same money and complete, enter nothing.</li>
+    <li>If it is the same money but only a part, enter the rest in QuickBooks.</li>
+    <li>If it is other money, enter the whole payment of the store in QuickBooks.</li>
+    <li>Now press <strong>Ignore</strong>. For the store this means: settled by hand.</li>
+  </ol>
+  <div class="warn"><p><strong>First enter, then ignore</strong> — After Ignore the store counts the payment as complete. If a part is missing in QuickBooks, only the check of the accounting system finds it.</p></div>
+
+  <h3 id="closed">Closed period</h3>
+  <p>Ask the accountant to choose:</p>
+  <ul>
+    <li><strong>Post with today's date</strong> sends the document with the date of today, into the open period. It is offered for sales, refunds, payments, payouts and daily summaries. The store cannot change that afterwards.</li>
+    <li><strong>Open the period, then Retry.</strong> The store remembers the closing date for up to 60 minutes. Press <strong>Test</strong> on the Connections page first, so that it reads the new date.</li>
+    <li><strong>Ignore</strong>, and enter the document by hand.</li>
+  </ul>
+  <p>A void in a closed period has no button for today's date. Open the period, or Ignore it and correct the books by hand. For a payout, remember that the deposit then has another date than the bank line.</p>
+  <div class="note"><p><strong>Not tested with a real closing date</strong> — The hold was tested without a real closing date in QuickBooks. Watch the first document that is held.</p></div>
+
+  <h3 id="changed">Changed in the accounting system</h3>
+  <p>The page shows both versions side by side: total, tax, date, number, customer and state. A changed memo, address or due date is not reported.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-14">
+    <table>
+      <caption id="cap-14">Buttons for a changed document</caption>
+      <thead><tr><th scope="col">Button</th><th scope="col">Consequence</th></tr></thead>
+      <tbody>
+        <tr><td>Accept the accounting system's version</td><td>The values of QuickBooks count as the posted ones. Nothing changes in Magento, and nothing is sent. A deleted or voided document counts as voided and is not posted again. The reconciliation of that day then shows a difference</td></tr>
+        <tr><td>Post again</td><td>Only for a deleted document. It is sent as a new record. Payments of the old record must be applied to the new one in QuickBooks</td></tr>
+        <tr><td>Resolve</td><td>You settled it. If the difference is still there, it can be reported again</td></tr>
+        <tr><td>Ignore</td><td>Both sides stay as they are. The same difference is not reported again, a new one is</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The buttons also decide about stock. When a voided or deleted sale was shipped and you accept or resolve the issue, QuickBooks decides about these units. If a replacement sale is needed there, enter it first.</p>
+
+  <h3 id="voided-order">Sale of a voided order</h3>
+  <p>This concerns an order on terms that was posted as one document. That document was removed in QuickBooks, and somebody accepted it. The store holds each later invoice of the order and asks once.</p>
+  <ul>
+    <li><strong>Post</strong>: the customer owes or has paid this invoice, and the sale is not in QuickBooks yet. The invoice becomes a document of its own.</li>
+    <li><strong>Leave out</strong>: the sale was cancelled, or somebody entered it by hand. Nothing is posted, also not its payment or a refund.</li>
+  </ul>
+  <p>Leave out cannot be taken back in the admin. The action Ignore for selected rows does the same. Only the command <code>accounting-sync:sync invoice</code> with the ID of the invoice posts it later. After Post, wait until the invoice is posted, then retry a refund that was rejected.</p>
+  <p>If the document of the order becomes active again and you accept that, the store refuses while an invoice of the order has its own document: the sale would count twice. Remove one of the two in QuickBooks first.</p>
+
+  <h3 id="removed">Sent to a removed company</h3>
+  <ol class="steps">
+    <li>Look for the document in the books of the removed company.</li>
+    <li>If it is there, press <strong>Ignore</strong>.</li>
+    <li>If it is not there, press <strong>Cancel the Entry</strong>. A sale is then free for the company it belongs to now. A payout is ignored here and can be imported for another company. A payment or refund is posted nowhere: enter it by hand.</li>
+  </ol>
+  <div class="danger"><p><strong>Look before you cancel</strong> — If the document is in the books after all, the sale can be posted twice.</p></div>
+
+  <h2 id="panels">The Accounting Sync panel</h2>
+  <p>Most questions start with one order: "Is it in QuickBooks?" Open the record. The panel shows the company, the status, the document number, the link Open in the accounting system, the last sync and the open issues.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-15">
+    <table>
+      <caption id="cap-15">Where to find it</caption>
+      <thead><tr><th scope="col">Record</th><th scope="col">Place</th><th scope="col">Sync now</th></tr></thead>
+      <tbody>
+        <tr><td>Order</td><td>Section Accounting Sync on the order</td><td>Queues all invoices of the order and missing payments. For an order on terms it queues the order itself, when that is one document</td></tr>
+        <tr><td>Invoice</td><td>Button in the toolbar of the invoice. The status is on the order</td><td>Queues this invoice or its payment</td></tr>
+        <tr><td>Credit memo</td><td>Panel below the credit memo</td><td>Queues this refund. Hidden once it is posted</td></tr>
+        <tr><td>Customer</td><td>Tab Accounting Sync. Press the box once more to open it</td><td>Queues the customer</td></tr>
+        <tr><td>Product</td><td>Section Accounting Sync, closed at first</td><td>Queues the product. For a configurable, bundle or grouped product, its single products are queued</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="images/daily-operations-guide-order.png" alt="Two tables of the section Accounting Sync of an order, one for the invoice and one for its payment" width="1051" height="304" loading="lazy">
+    <figcaption>An order on terms that is paid. The first table has the invoice, the second its payment.</figcaption>
+  </figure>
+
+  <h3 id="sale-status">Status of a sale or refund</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-16">
+    <table>
+      <caption id="cap-16">What the panel says</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Posted</td><td>The document is in QuickBooks</td><td>Nothing</td></tr>
+        <tr><td>Open</td><td>On terms: posted, and not fully paid</td><td>Nothing, until the money arrives</td></tr>
+        <tr><td>Paid</td><td>On terms: payments and credits cover the total</td><td>Nothing</td></tr>
+        <tr><td>Posted with the order</td><td>The order is one document. This invoice added a payment to it</td><td>Nothing</td></tr>
+        <tr><td>Pending</td><td>Queued, or waits for the customer or a product</td><td>Wait a minute or two</td></tr>
+        <tr><td>Waiting</td><td>The order is on hold or in review</td><td>Release the order. It is posted afterwards, usually within minutes</td></tr>
+        <tr><td>Variance</td><td>Posted, but a value differs</td><td>See the class Variance</td></tr>
+        <tr><td>Voided</td><td>The document was voided</td><td>Nothing, if the sale was cancelled</td></tr>
+        <tr><td>Open issue</td><td>Stopped</td><td>Open the issue</td></tr>
+        <tr><td>Not posted</td><td>Could be posted, but was never queued</td><td>Sync now. For many orders, a backfill</td></tr>
+        <tr><td>Not eligible</td><td>Will not be posted. The reason is shown, for example a date before the start date</td><td>Nothing, or ask the administrator about the setting</td></tr>
+        <tr><td>Waiting for its day</td><td>Goes into the daily summary of that day</td><td>Nothing</td></tr>
+        <tr><td>In daily summary #..., not posted yet</td><td>The day is closed and the summary is on its way</td><td>Wait</td></tr>
+        <tr><td>Posted in daily summary #...</td><td>The summary is in QuickBooks</td><td>Nothing</td></tr>
+        <tr><td>Needs attention: daily summary ...</td><td>The summary failed or was lost, or an issue is open</td><td>Follow the link</td></tr>
+        <tr><td>Left out: the document of its order was voided</td><td>Somebody pressed Leave out</td><td>Nothing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The open balance in the panel is the total less the payments and credits that the store knows. It does not read QuickBooks. A payment whose issue you ignored counts as paid in full.</p>
+  <p>An invoice that is not paid and not on terms is not posted. An order without an invoice is included only when its payment method posts orders as they are placed.</p>
+
+  <h3 id="sync-now">Sync now</h3>
+  <p>Sync now puts the record in front of the queue. It follows the same rules as the automatic way, so it never posts a sale twice. But do not use it for a sale that somebody entered by hand and whose issue was ignored: the store would post it as well. If something cannot be queued, the message gives the reason. Use it after a mapping was fixed, for a record that says Not posted, or when somebody waits for the document. You need the permission Run, Retry and Cancel Entries, and the Magento permission for the record.</p>
+
+  <h3 id="grids">Columns and actions in the grids</h3>
+  <ul>
+    <li>The grids of orders, invoices and credit memos have a column <strong>Accounting Sync</strong> with the status. An order can also say Partly posted: some invoices are still missing.</li>
+    <li>The grids of customers and products show Linked, Not linked or Open issue. Linked means that the record has a partner in QuickBooks.</li>
+    <li>You cannot filter or sort by this column. To find problems, use Issues or Reconciliation.</li>
+    <li>To send many customers or products, select them and choose <strong>Actions → Sync to accounting</strong>. One action handles at most 1,000 records: for more, filter the grid and select the rest. There is no such action for orders. Use a backfill.</li>
+  </ul>
+  <p>Not linked is normal for configurable, bundle and grouped products, and for customers and products that were not sent yet. The administrator can choose to send them only with their first sale.</p>
+
+  <h2 id="log">The Log</h2>
+  <p><strong>Accounting Sync → Synchronization → Log</strong> lists each call to QuickBooks with the time, operation, HTTP status, result and duration. You need it when support asks what was sent. For daily work, the issue is enough.</p>
+  <ol class="steps">
+    <li>Copy the entry ID from the Outbox.</li>
+    <li>Filter the log by <strong>Outbox Entry</strong>.</li>
+    <li>Press <strong>View</strong> to see the request and the response.</li>
+  </ol>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-17">
+    <table>
+      <caption id="cap-17">Results</caption>
+      <thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Success</td><td>QuickBooks answered as expected</td></tr>
+        <tr><td>Failure</td><td>QuickBooks refused, or there was no answer. See Error Class</td></tr>
+        <tr><td>Skipped</td><td>No call was needed, for example because nothing had changed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Masking.</strong> Names, email addresses, phone numbers, addresses, tax numbers, memos and the number of your company are replaced by <code>***</code>. Keys and passwords are replaced by <code>[secret]</code>. This happens before the row is stored, so the original text cannot be shown again. Amounts, order numbers and record IDs stay readable. Look at a text before you send it to somebody outside.</p>
+  <p>Log rows are kept for 30 days by default.</p>
+
+  <h2 id="backfill">Backfill: post older sales</h2>
+  <p>A backfill posts sales and refunds that were never posted: from before the start, or from the time of a pause or outage. New orders always go first, so a backfill does not delay them. Open <strong>Accounting Sync → Synchronization → Backfill</strong>.</p>
+  <div class="danger"><p><strong>Ask the accountant first</strong> — The store does not know what somebody typed into QuickBooks by hand. If those days are in the books already, a backfill posts these sales a second time. The only exception is a document that failed and whose issue you ignored: the store knows that it was settled by hand, and leaves it out.</p></div>
+
+  <h3 id="estimate">Estimate</h3>
+  <ol class="steps">
+    <li>Choose the company, <strong>From</strong> and <strong>To</strong>. An empty To means up to today.</li>
+    <li>Tick <strong>Invoices</strong>, <strong>Credit Memos</strong> or both.</li>
+    <li>Press <strong>Estimate</strong>. Nothing is sent.</li>
+    <li>Read the numbers and the notes in the blue box.</li>
+  </ol>
+  <figure>
+    <img src="images/daily-operations-guide-backfill.png" alt="The estimate of a backfill with its lines, notes in a blue box and the button Start Backfill" width="1264" height="746" loading="lazy">
+    <figcaption>An estimate. The notes name documents that are left out.</figcaption>
+  </figure>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-18">
+    <table>
+      <caption id="cap-18">Lines of the estimate</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Invoices to post, Credit Memos to post</td><td>Documents of these days that were not posted</td></tr>
+        <tr><td>Daily summaries (approximate number) to post</td><td>For days in summary mode, in place of single documents</td></tr>
+        <tr><td>Already in the accounting system</td><td>Posted before. They are not posted again</td></tr>
+        <tr><td>A note about documents settled by hand</td><td>They failed, and somebody ignored their issue. A backfill does not post them. The run counts them as skipped</td></tr>
+        <tr><td>New customers, New products</td><td>Will be created first. The number is approximate</td></tr>
+        <tr><td>Expected calls, Metered calls</td><td>All calls to QuickBooks, and how many of them count for the month</td></tr>
+        <tr><td>Expected duration</td><td>How long it should take. It can take longer when many customers are new or QuickBooks answers slowly</td></tr>
+        <tr><td>In a closed period</td><td>These will stop as issues. "Not known" means that the store has not read a closing date yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Choose a From date after the closing date. Otherwise the customers and products of the held documents are created although the documents are not.</p>
+
+  <h3 id="start">Start and watch</h3>
+  <p>Press <strong>Start Backfill</strong>. It is there only when there is something to post. Begin with one day and compare the result with QuickBooks. A company can have one active backfill at a time.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-19">
+    <table>
+      <caption id="cap-19">Status of a run</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">You can</th></tr></thead>
+      <tbody>
+        <tr><td>Running</td><td>Documents are added and sent</td><td>Pause, Cancel</td></tr>
+        <tr><td>Paused</td><td>Waiting documents are held</td><td>Resume, Cancel</td></tr>
+        <tr><td>Completed</td><td>Every document was looked at and nothing waits any more</td><td>Look at the issues of failed documents</td></tr>
+        <tr><td>Cancelled</td><td>Stopped for good</td><td>Start a new one</td></tr>
+        <tr><td>Failed</td><td>The company was disconnected or removed</td><td>Connect, then start a new one</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Progress shows handled / total. While "(still adding documents)" is shown, the total still grows.</p>
+  <p>With the defaults, the store takes 50 entries a minute. One document is one entry. A new customer or product adds about two. For a large backfill, the administrator can raise Entries per Worker Pass and Open Entries per Run, see the <a href="settings-reference.html">settings reference</a>.</p>
+
+  <h3 id="pause">Pause, resume, cancel</h3>
+  <ul>
+    <li><strong>Pause</strong> holds the waiting documents (status Held in the Outbox). A document that is being sent now is finished.</li>
+    <li><strong>Resume</strong> lets them go on. A paused run never resumes by itself, also not after days. While it is paused, no other backfill can start.</li>
+    <li><strong>Cancel</strong> stops the run. Posted documents stay in QuickBooks. A new run skips them.</li>
+    <li>Documents that failed are not tried again by Resume. Work on their issues and press Retry there.</li>
+    <li>When the company is paused or the login failed, the run waits and goes on by itself later.</li>
+  </ul>
+
+  <h3 id="after-run">After the run</h3>
+  <p>Reconcile the days. A completed run can show fewer handled documents than its total. The others were posted by a live change or by Sync now, or they were cancelled. The reconciliation shows whether anything is missing.</p>
+  <p>An order without an invoice is not part of a backfill. If it is on terms, open it and press Sync now. Invoices whose order document was voided and accepted are left out too, and the estimate names their number.</p>
+
+  <h2 id="reconciliation">Reconciliation: is everything there?</h2>
+  <p><strong>Accounting Sync → Accounting → Reconciliation</strong> compares each day of the store with what was posted.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-20">
+    <table>
+      <caption id="cap-20">Two different checks</caption>
+      <thead><tr><th scope="col">Check</th><th scope="col">Compares</th><th scope="col">Cost</th><th scope="col">When</th></tr></thead>
+      <tbody>
+        <tr><td>Reconcile</td><td>The sales and refunds of the store with what the store posted</td><td>No call to QuickBooks</td><td>By itself every night at 02:30 for the last 7 days. By hand for up to 31 days</td></tr>
+        <tr><td>Check Accounting System</td><td>What the store posted with the real documents in QuickBooks</td><td>At least 4 metered calls for each day</td><td>Only when you press it, for up to 7 days</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Reconcile cannot see that somebody deleted a document in QuickBooks. Only Check Accounting System can. A long check stops after about 20 seconds and names the day from which to go on.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-21">
+    <table>
+      <caption id="cap-21">Status of a day</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Matched</td><td>Nothing to do</td></tr>
+        <tr><td>Pending</td><td>Some documents are still on their way</td></tr>
+        <tr><td>Differences</td><td>Open the day and look at the list</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="images/daily-operations-guide-reconciliation-day.png" alt="The page of one day with totals in the columns Magento, Posted and Accounting System" width="1290" height="612" loading="lazy">
+    <figcaption>One day with differences. Magento is what the store sold, Posted is what the store sent, Accounting System is what QuickBooks has. A daily summary counts as one document there, so its number can be lower.</figcaption>
+  </figure>
+
+  <h3 id="kinds">Kinds of difference</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-22">
+    <table>
+      <caption id="cap-22">Documents in the list of a day</caption>
+      <thead><tr><th scope="col">Kind</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Missing</td><td>It should be in QuickBooks, but it was not posted and nothing waits</td><td>Look for an issue. If there is none, <strong>Re-queue</strong></td></tr>
+        <tr><td>Pending</td><td>It waits in the queue</td><td>Wait</td></tr>
+        <tr><td>Voided</td><td>The posted document is voided</td><td>Nothing, if the invoice is cancelled in the store too</td></tr>
+        <tr><td>Differing</td><td>The amounts of the store and of the posted document differ</td><td>Look at the document and at its Variance issue</td></tr>
+        <tr><td>Orphan</td><td>It was posted, but the document in the store is gone, or is not paid or refunded any more</td><td>Check the order. Ask the accountant to correct QuickBooks</td></tr>
+        <tr><td>Missing in Accounting System</td><td>QuickBooks has no such record on that day. It was deleted, or has another date</td><td>Look in QuickBooks. Deleted by mistake: <strong>Re-post</strong>. Other date: correct the date there</td></tr>
+        <tr><td>Voided in Accounting System</td><td>Voided in QuickBooks, but not in the store</td><td>Ask the accountant why</td></tr>
+        <tr><td>Differing in Accounting System</td><td>The values in QuickBooks are not the ones that were sent</td><td>The accountant compares both</td></tr>
+        <tr><td>Only in Accounting System</td><td>QuickBooks has a document with the mark of the store that the store does not know. Often a copy</td><td>The accountant removes or keeps it</td></tr>
+        <tr><td>Open Balance Differs</td><td>The open amount of an invoice on terms is not the expected one</td><td>Compare its payments and credits</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The column <strong>Out of Scope</strong> on the list of days counts documents that are not meant to be posted, for example from before the start date. After a backfill, all days from its From date on are in scope. So days between the backfill and the start date can show Missing documents that you never asked for. Run a backfill for them, or leave them.</p>
+  <figure>
+    <img src="images/daily-operations-guide-reconciliation-items.png" alt="The list of documents of a day with the columns Kind, Document Type, totals, Note and Daily Summary" width="1147" height="484" loading="lazy">
+    <figcaption>The documents of a day. The column Note explains the kind.</figcaption>
+  </figure>
+
+  <h3 id="requeue">Re-queue, Re-post and Accept the loss</h3>
+  <p>Open a day, select documents and choose an action. Each works only for its own kind and skips the others. You need the permission Reconcile, Check Accounting System and Re-queue.</p>
+  <ul>
+    <li><strong>Re-queue</strong> is for Missing. It sends the document like any new one. A sale that was entered by hand is listed as Missing too, also after Ignore: do not re-queue it. A missing payment is sent too. If the store does not know when it arrived, it gets the date of the invoice.</li>
+    <li><strong>Re-post</strong> is for Missing in Accounting System. The store searches QuickBooks for the document first. If there is none, it posts the document again. For a daily summary, it posts the whole summary, also when it is voided.</li>
+    <li><strong>Accept the loss</strong> is only for a daily summary that was deleted or voided on purpose. Nothing is sent. This cannot be taken back. It also needs the permission to manage daily summaries.</li>
+  </ul>
+  <p>Reconcile the day again afterwards.</p>
+
+  <h3 id="clearing">Clearing accounts</h3>
+  <p>The block <strong>Clearing accounts</strong> on the same page compares what each clearing account should hold with the balance in QuickBooks. Expected is money that the store posted and no payout has taken out yet. <strong>Check balances</strong> reads QuickBooks now. By default the check also runs each night.</p>
+  <p>A held or failed payout makes no difference here: its money is still in the account on both sides. The usual causes are money from before the start, entries made by hand, and an account that is used for other things too. The accountant corrects these; the store never does. The <a href="accountant-guide.html">accountant guide</a> explains each case. A row marked "estimated" has older sales without a stored account. Accounts that are mapped only for another currency are left out.</p>
+
+  <h2 id="payouts">Payouts</h2>
+  <p>A payment provider sends one amount for many sales, less its fees. The store posts one deposit for each payout, so that QuickBooks has the same amount as the bank statement. Open <strong>Accounting Sync → Accounting → Payouts</strong>. What each deposit line means is in the <a href="accountant-guide.html">accountant guide</a>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-23">
+    <table>
+      <caption id="cap-23">Status of a payout</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Held</td><td>Somebody must decide. See Held Because</td><td>See <a href="#held">every hold reason</a></td></tr>
+        <tr><td>Ready</td><td>Everything fits. With automatic posting on, it is queued at once. After a change of the company, and after the source or the company was switched off, paused or disconnected for longer than Fetch Window Overlap, old payouts of the first fetch wait here with a note</td><td>Press Post, if automatic posting is off. If there is a note, first check that the books do not have this deposit yet</td></tr>
+        <tr><td>Queued</td><td>On its way</td><td>Wait</td></tr>
+        <tr><td>Posted</td><td>The deposit is in QuickBooks</td><td>The accountant matches it with the bank line</td></tr>
+        <tr><td>Failed</td><td>It was refused. There is an issue</td><td>Remove the cause, then Post</td></tr>
+        <tr><td>Ignored</td><td>Will not be posted</td><td>Release, if that was wrong</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="import">Import a file</h3>
+  <ol class="steps">
+    <li>On the Payouts page, press <strong>Import Payouts</strong>.</li>
+    <li>Choose the <strong>Company</strong>, the <strong>Profile</strong> and the <strong>File</strong> (.csv or .txt, up to 10 MB). A profile says which column holds what.</li>
+    <li>Press <strong>Check File</strong>. Nothing is stored yet.</li>
+    <li>Read the preview. It names the company, each payout and each error with its line. A payout with an error is left out as a whole.</li>
+    <li>Press the button <strong>Import ... Payout(s)</strong>. The preview is valid for one hour.</li>
+  </ol>
+  <p>You can import the same file again: payouts that are there already are not doubled. A payout that belongs to another company already is refused. Ignore it there first, then import it here.</p>
+  <p>Payouts of Stripe, PayPal and Mollie arrive each hour, if the add-on is installed and enabled. <strong>Fetch Now</strong> on the same page gets them at once. It stops after 20 seconds. If the message says that the fetch is not complete, the payouts read so far stay, and the next automatic fetch reads the whole period again. A refused payout was not imported: see the issue Payout not imported. A payout from before the start date of payouts is stored, but never posted.</p>
+
+  <h3 id="matching">Matching</h3>
+  <p>The store compares the transaction ID of the provider with the one on the invoice or credit memo.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-24">
+    <table>
+      <caption id="cap-24">The column Match</caption>
+      <thead><tr><th scope="col">Match</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Matched</td><td>Posted, with the same amount</td></tr>
+        <tr><td>Amount differs</td><td>Posted with another amount. The difference goes to the adjustment account</td></tr>
+        <tr><td>Not posted yet</td><td>The sale is in Magento, but not in QuickBooks yet. It is taken from the default clearing account, which balances when the sale is posted</td></tr>
+        <tr><td>Unknown</td><td>No sale fits, or the sale was already paid out in another payout</td></tr>
+        <tr><td>No match needed</td><td>Fees, chargebacks, adjustments and reserves</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="held">Every reason for a hold</h3>
+  <figure>
+    <img src="images/daily-operations-guide-payout-held.png" alt="The buttons Post, Post Anyway, Match Again and Ignore above a yellow line with the reason for the hold" width="1277" height="110" loading="lazy">
+    <figcaption>The top of a held payout. The yellow line gives the reason.</figcaption>
+  </figure>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-25">
+    <table>
+      <caption id="cap-25">Hold reasons and what to do</caption>
+      <thead><tr><th scope="col">Reason</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>... of ... transactions match no Magento sale or refund</td><td>Look at the unknown lines. Money from another shop or a test: <strong>Post Anyway</strong>. A sale you know: check that the invoice has the transaction ID of the provider</td></tr>
+        <tr><td>... transactions were already paid out in payout ...</td><td>The same money is in two payouts. Compare both with the bank statement. <strong>Ignore</strong> the wrong one, then <strong>Match Again</strong> on the other. Post Anyway does not help here, to protect you from booking twice</td></tr>
+        <tr><td>... of ... transactions belong to sales or refunds of another company</td><td>The file was probably imported for the wrong company. <strong>Ignore</strong> it and import it for the right one. Post Anyway only if it is right here</td></tr>
+        <tr><td>... transactions repeat a sale or refund another transaction already matched</td><td>The same sale is twice in one payout. Check the file. Post Anyway sends the second one to the unmatched account</td></tr>
+        <tr><td>The payout lists no transactions</td><td>Typical for a manual payout at Stripe. <strong>Post Anyway</strong> sends the whole amount to the unmatched account. Or Ignore it and enter the deposit by hand</td></tr>
+        <tr><td>... transactions match a posted record without a stored amount</td><td><strong>Match Again</strong>. If it stays, ask the administrator</td></tr>
+        <tr><td>The payout is in ..., but the company keeps its books in ...</td><td>Another currency. The accountant enters the deposit by hand. Then <strong>Ignore</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A missing account is not a hold reason. The part Deposit Preview says "needs the ... account, which is not mapped". The administrator maps it under <strong>Mapping → Payout Mapping</strong>. Then press Post.</p>
+
+  <h3 id="payout-buttons">Buttons</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-26">
+    <table>
+      <caption id="cap-26">What the buttons do</caption>
+      <thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Post</td><td>Queues the payout. A payout that still has a hold reason stays held</td></tr>
+        <tr><td>Post Anyway</td><td>Posts a held payout. Unknown lines go to the unmatched account, or to the adjustment account if none is mapped. The accountant cleans them up later</td></tr>
+        <tr><td>Match Again</td><td>Looks for the sales again. The store also does this by itself when a sale of the payout is posted</td></tr>
+        <tr><td>Ignore</td><td>The payout is not posted. For a payout that was entered by hand, or a double</td></tr>
+        <tr><td>Release</td><td>Takes back Ignore. The payout is matched again</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The grid has Post, Match Again and Ignore for selected rows. Rows that do not fit are skipped. One action handles at most 1,000 payouts. A posted payout has no buttons, because the store never changes a deposit.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-27">
+    <table>
+      <caption id="cap-27">When a payout failed</caption>
+      <thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>The date is in a closed period</td><td>The accountant decides. Use Post with today's date on the issue, or open the period and press Post. Or Ignore the payout and enter the deposit by hand</td></tr>
+        <tr><td>Line ... draws from Undeposited Funds</td><td>QuickBooks does not allow this. The administrator chooses a clearing account for the payment method on Sales Mapping. Sales already posted to Undeposited Funds are deposited by hand</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="summaries">Daily Summaries</h2>
+  <p>A store with many orders can post one document for each day, payment method and kind (sales or refunds), and not one for each order. <strong>Accounting Sync → Accounting → Daily Summaries</strong> lists them. Refunds are negative on these pages. Whether summaries fit your shop, and how to set them up, is in the <a href="setup-guide.html">setup guide</a>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-28">
+    <table>
+      <caption id="cap-28">Status of a summary</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Being added up</td><td>The documents are still collected</td><td>Wait</td></tr>
+        <tr><td>Ready</td><td>Complete, but not in the outbox yet</td><td>Post, if it stays like this</td></tr>
+        <tr><td>Queued</td><td>Waits in the outbox</td><td>Wait</td></tr>
+        <tr><td>Posted</td><td>In QuickBooks</td><td>Nothing</td></tr>
+        <tr><td>Failed</td><td>Refused or cancelled</td><td>Remove the cause, then <strong>Post</strong></td></tr>
+        <tr><td>No longer in the accounting system</td><td>Deleted or voided in QuickBooks</td><td><strong>Post Again</strong>, or accept the loss</td></tr>
+        <tr><td>Deleted or voided, accepted</td><td>Somebody accepted the loss</td><td>Nothing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="close">How a day is closed</h3>
+  <p>A day is closed by itself 60 minutes after it ended in every store. The job looks every 15 minutes. <strong>Open Days</strong> above the grid shows what still waits and why. A day can wait because its products are not in QuickBooks yet. A day that is late by more than 6 hours gets an issue.</p>
+  <p>To look at a day or close it yourself:</p>
+  <ol class="steps">
+    <li>Press <strong>Preview and close</strong> beside the day, or choose a day under <strong>Preview a Day</strong>.</li>
+    <li>Compare the totals. The page also lists what stays open and why. A preview sends and changes nothing.</li>
+    <li>Press <strong>Close Day</strong> and confirm. The button is there only when the day has ended in every store and the totals agree.</li>
+  </ol>
+  <div class="warn"><p><strong>Closing is final</strong> — The store cannot reopen a day or change a summary. Later corrections are made in QuickBooks.</p></div>
+
+  <h3 id="late">Sales that arrive late</h3>
+  <p>An invoice that is paid after its day was closed is not lost. By default it goes into an additional summary of its own day, with the next part number. The administrator can choose that it goes into the day that is open now. If the period is closed in QuickBooks, it goes into the first open day.</p>
+
+  <h3 id="trace">Find an order in a summary</h3>
+  <ul>
+    <li>On the order, the panel says "Posted in daily summary #..." with a link.</li>
+    <li>From a document in QuickBooks, take the number after <code>Ref: magento-summary-</code> in the memo. This is the ID in the grid.</li>
+    <li>On the page of the summary, <strong>Download these documents (CSV)</strong> lists each document behind the amount.</li>
+  </ul>
+
+  <h3 id="lost">A summary that is lost in QuickBooks</h3>
+  <ol class="steps">
+    <li>Ask the accountant why it was removed, and whether the sales were entered by hand.</li>
+    <li>If the status still says Posted, open Reconciliation, press <strong>Check Accounting System</strong> for that day and open the day.</li>
+    <li>If it was a mistake, select the summary and choose <strong>Re-post</strong>, or press <strong>Post Again</strong> on its page. The same amounts are posted as a new document.</li>
+    <li>If it was on purpose, choose <strong>Accept the loss</strong>.</li>
+  </ol>
+  <p>Neither step can be taken back. An invoice that was cancelled later is still part of a summary that is posted again, so check earlier corrections.</p>
+
+  <h3 id="mode">Change the posting mode</h3>
+  <p><strong>Change Posting Mode</strong> shows the present mode and its history, and switches between daily summaries and one document per order. This is a decision for the owner and the accountant, see the <a href="setup-guide.html">setup guide</a>.</p>
+
+  <h2 id="changes">Changes from the Accounting System</h2>
+  <p>The store can also follow changes in QuickBooks: payments, stock, prices, merged customers, and edited documents. This is off until the administrator switches it on. <strong>Accounting Sync → Synchronization → Changes from the Accounting System</strong> lists every change that arrived.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-29">
+    <table>
+      <caption id="cap-29">Status of a change</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Waiting</td><td>It is processed at one of the next runs, about a minute after it arrived. It also waits while the same record is being sent</td><td>Wait</td></tr>
+        <tr><td>In progress</td><td>It is being processed</td><td>Wait</td></tr>
+        <tr><td>Done</td><td>Handled</td><td>Nothing</td></tr>
+        <tr><td>Ignored</td><td>Nothing had to be done. The column Reason says why</td><td>Nothing</td></tr>
+        <tr><td>Held for review</td><td>Waits for the decision on an issue</td><td>Open the issue of the record</td></tr>
+        <tr><td>Failed</td><td>Could not be processed</td><td>Read the issue, remove the cause, then Retry</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Retry</strong> processes a change again within a few minutes. <strong>Ignore</strong> drops it: the store keeps its data as it is. Both also work for selected rows, at most 1,000 at once. You need the permission Retry, Ignore, Check, Test and Sync Stock.</p>
+
+  <h3 id="stock">Check now and sync stock</h3>
+  <p>By default the store asks QuickBooks once a day. With notifications (webhooks), changes arrive within minutes. Real notifications from Intuit were not tested, so the regular check should stay on.</p>
+  <p>These buttons are on <strong>Configuration → Connections</strong>, in the block Changes from QuickBooks Online. There you also see the last check, the last change, the open changes and the last stock run.</p>
+  <figure>
+    <img src="images/daily-operations-guide-connection.png" alt="The block Changes from QuickBooks Online with the state, the last check, the open changes and the last stock run" width="1257" height="385" loading="lazy">
+    <figcaption>The top of the block on the Connections page. The buttons are below it.</figcaption>
+  </figure>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-30">
+    <table>
+      <caption id="cap-30">Buttons</caption>
+      <thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Check for changes now</td><td>Asks for changes at once. New ones are processed within a few minutes</td></tr>
+        <tr><td>Sync stock now</td><td>Compares the stock and writes the quantities. It asks first</td></tr>
+        <tr><td>Dry run: only show what would change</td><td>A tick box, or a button while stock updates are off. It writes nothing and lists what would change</td></tr>
+        <tr><td>Send a test delivery</td><td>Tests the address for notifications of your own store</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A stock run started here stops after about 50 seconds. The next hourly job does the rest.</p>
+  <p>The quantity in the store is not simply the number in QuickBooks. It is that number, plus units that are sold and posted but not shipped, less units that are shipped but not posted. So a small difference between the two numbers is normal. Example: QuickBooks has 50, 3 units are posted and not shipped, 2 are shipped and not posted. The store gets 51.</p>
+  <p>A quantity is not written when the item is not tracked in QuickBooks, or when the product is linked in several companies. The run counts such products and names the reason.</p>
+
+  <h3 id="not-applied">A payment that was not applied</h3>
+  <p>A payment received in QuickBooks marks the invoice in the store as paid. A part payment is a comment on the order until the rest arrives. When the store cannot apply a payment, it opens the issue Payment not applied and holds the change.</p>
+  <ol class="steps">
+    <li>Open the issue and read "Why it was not applied".</li>
+    <li>Remove the cause.</li>
+    <li>Press <strong>Open the held change</strong> and then <strong>Retry</strong> there. The issue closes when the payment is applied.</li>
+  </ol>
+  <div class="danger"><p><strong>Do not close the issue first</strong> — Resolve and Ignore give the payment up. The held change is closed too and cannot be processed again.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-31">
+    <table>
+      <caption id="cap-31">Reasons</caption>
+      <thead><tr><th scope="col">Why it was not applied</th><th scope="col">What to do</th><th scope="col">Can Retry help?</th></tr></thead>
+      <tbody>
+        <tr><td>The order is on hold or in review</td><td>Release it, or finish the review</td><td>Yes</td></tr>
+        <tr><td>Magento cannot invoice the order</td><td>Remove the cause that the page names</td><td>Yes</td></tr>
+        <tr><td>The sale was changed in Magento after it was posted</td><td>Compare the invoices with QuickBooks</td><td>Yes</td></tr>
+        <tr><td>Its share of this sale is not known</td><td>One payment covers several documents and a credit. The accountant enters one payment for each order</td><td>Yes</td></tr>
+        <tr><td>It is in another currency than the order</td><td>Check the currency in QuickBooks, or settle the order by hand</td><td>Yes</td></tr>
+        <tr><td>The order is cancelled or closed</td><td>Agree with the customer what happens to the money, then Resolve</td><td>No</td></tr>
+        <tr><td>Magento has marked the sale as paid already</td><td>Check whether the money came twice or was recorded twice. Settle it, then Resolve</td><td>No</td></tr>
+        <tr><td>An online payment is authorized but not captured</td><td>Capture or void it first, so that the customer does not pay twice. Settle the rest, then Resolve</td><td>No</td></tr>
+        <tr><td>An online payment of the order is not complete</td><td>Check at the provider. Settle it, then Resolve</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><p><strong>Record a payment in one place</strong> — Either create the invoice in the store when the money is there, or receive the payment in QuickBooks. If both are done, the money can be in the books twice.</p></div>
+
+  <h2 id="csv">CSV exports</h2>
+  <p><strong>Export CSV</strong> stands above the grids of Issues, Reconciliation (also on the page of a day), Payouts and Daily Summaries. The file has all rows that match your filters and the chosen company. The Outbox, the Log and the list of changes have no export.</p>
+  <p>To see the orders behind a daily summary, use <strong>Download these documents (CSV)</strong> on its page. For several summaries, select them in the grid and choose <strong>Export Documents (CSV)</strong>. The file has one row for each Magento document and no names of buyers.</p>
+  <p>A cell that looks like a formula gets an apostrophe in front, so that a spreadsheet does not run it. Times in the file of issues are in UTC, and a message there can contain a name.</p>
+
+  <h2 id="commands">Commands</h2>
+  <p>For a person with access to the server. Run them in the Magento root folder. With several companies, add <code>--connection=&lt;id&gt;</code>. The <a href="settings-reference.html">settings reference</a> lists all commands and options.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-32">
+    <table>
+      <caption id="cap-32">Commands for operations, all start with bin/magento</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Use it to</th></tr></thead>
+      <tbody>
+        <tr><td><code>accounting-sync:status</code></td><td>See the connections, outbox, open issues, alerts, active backfills and open setup work, and until when the calls are paused when QuickBooks limits them</td></tr>
+        <tr><td><code>accounting-sync:run</code></td><td>Send due entries now. It also shows whether the problem is cron: if this works, cron does not run</td></tr>
+        <tr><td><code>accounting-sync:connection:test</code></td><td>Test the connection</td></tr>
+        <tr><td><code>accounting-sync:sync &lt;type&gt; &lt;id&gt; --now</code></td><td>Send one record at once. The ID is the internal ID, not the number</td></tr>
+        <tr><td><code>accounting-sync:backfill</code></td><td>Backfill with --estimate, --status, --pause, --resume, --cancel</td></tr>
+        <tr><td><code>accounting-sync:reconcile</code></td><td>Compare days. Without --ledger there is no limit of days</td></tr>
+        <tr><td><code>accounting-sync:payout:import &lt;file&gt; --profile=&lt;name&gt;</code></td><td>Import a payout file. --dry-run only checks it</td></tr>
+        <tr><td><code>accounting-sync:payout:fetch</code></td><td>Fetch from Stripe, PayPal or Mollie now</td></tr>
+        <tr><td><code>accounting-sync:summary:close --day=&lt;date&gt;</code></td><td>Close a day. --dry-run only shows it</td></tr>
+        <tr><td><code>accounting-sync:inbound:poll</code></td><td>Ask for changes now. --since asks for older ones</td></tr>
+        <tr><td><code>accounting-sync:inbound:run</code></td><td>Process the received changes that are due</td></tr>
+        <tr><td><code>accounting-sync:inbound:stock</code></td><td>Update the stock without a time limit. --sku for one product, --dry-run to look only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Examples:</p>
+  <pre data-lang="bash"><code class="nohighlight">bin/magento accounting-sync:status
+bin/magento accounting-sync:reconcile<span class="tok-opt"> --from</span>=<span class="tok-num">2026</span>-<span class="tok-num">12</span>-<span class="tok-num">01</span><span class="tok-opt"> --to</span>=<span class="tok-num">2026</span>-<span class="tok-num">12</span>-<span class="tok-num">07</span>
+bin/magento accounting-sync:reconcile<span class="tok-opt"> --from</span>=<span class="tok-num">2026</span>-<span class="tok-num">12</span>-<span class="tok-num">18</span><span class="tok-opt"> --requeue-missing</span>
+bin/magento accounting-sync:sync invoice <span class="tok-num">123</span><span class="tok-opt"> --now</span></code></pre>
+  <p><code>accounting-sync:reconcile</code> ends with exit code 0 when all is well and with 3 when it found differences. A script can use this to warn you. Code 1 is an error, and 2 is wrong input.</p>
+
+  <h2 id="troubleshooting">What do I do when ...</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-33">
+    <table>
+      <caption id="cap-33">Problems and first steps</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Nothing is posted</td><td>Look at the Dashboard: is the sync on, is the company connected? Then the Outbox: if Pending grows and Next Attempt is in the past, cron does not run. Tell the administrator</td></tr>
+        <tr><td>One order is not in QuickBooks</td><td>Open the order and read the status in the panel. Is it paid? Is it before the start date? Is there an issue?</td></tr>
+        <tr><td>The document is posted, but I cannot find it in QuickBooks</td><td>Check that you are in the right company. Search for the order number in the memo. Numbers match only when Custom transaction numbers is on in QuickBooks</td></tr>
+        <tr><td>An issue is open, but the order says Posted</td><td>The document was sent by a new attempt. If the message does not apply any more, press Resolve or Ignore</td></tr>
+        <tr><td>Sales are missing after an outage, a pause or a login that failed</td><td>They were not queued. Start a backfill for these days. Then reconcile, to find missing payments</td></tr>
+        <tr><td>An order on terms is not posted</td><td>Is it on hold or in review? Orders of guests wait for their invoice, because nobody checked the email address</td></tr>
+        <tr><td>The backfill does not move</td><td>Is it Paused? Is the company connected? New orders go first, so it can be slow on a busy day</td></tr>
+        <tr><td>A day shows Differences again and again</td><td>Open it and read the kinds. A difference that the accountant accepted stays visible. That is normal</td></tr>
+        <tr><td>A payout is missing on the page</td><td>Did you import the file, for the right company? For an add-on, look at "Last payout fetch" on the Dashboard, then press Fetch Now and read the message. Look for the issue Payout not imported too</td></tr>
+        <tr><td>The bank line has no deposit</td><td>Look for a payout with this net amount that is Held or Failed. Nobody should add a deposit by hand</td></tr>
+        <tr><td>A day of summaries is not closed</td><td>Look at Open Days for the reason. A short outage needs no action, because it is tried every 15 minutes</td></tr>
+        <tr><td>Stock in the store differs from QuickBooks</td><td>Remember units that are not shipped. Then read the column Reason in the list of changes and the last stock run</td></tr>
+        <tr><td>"Access denied" or a missing button</td><td>Your role has no permission for it. Sync now and Sync to accounting also need the Magento permission for the record</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="help">When to call for help</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-34">
+    <table>
+      <caption id="cap-34">Who to call</caption>
+      <thead><tr><th scope="col">Call the administrator when</th><th scope="col">Call the accountant when</th></tr></thead>
+      <tbody>
+        <tr><td>the badge says Not working</td><td>an issue says Closed period, Variance or Balance differs</td></tr>
+        <tr><td>the alert Queue stalled arrives</td><td>somebody changed, voided or deleted a document in QuickBooks</td></tr>
+        <tr><td>a mapping, setting or permission is missing</td><td>a payment was entered twice, or by hand</td></tr>
+        <tr><td>the login must be renewed</td><td>you do not know which account or tax code is right</td></tr>
+        <tr><td>entries stay in Processing, or a command ends with an error</td><td>a clearing account differs</td></tr>
+        <tr><td>the issue Changes missed appears</td><td>you want to start a backfill for days that may be in the books</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn"><p><strong>Do not do this on your own</strong> — Do not reconnect to another QuickBooks company. The store then clears its links, mappings, open issues and reconciled days. Do not correct a difference with a second document. Do not enter a deposit or sale by hand while the store can still post it.</p></div>
+  <p>For support, send:</p>
+  <ol class="steps">
+    <li>the company, the number of the order or payout, and the ID of the issue,</li>
+    <li>the message of the issue,</li>
+    <li>the output of <code>accounting-sync:status</code>, from the administrator,</li>
+    <li>what you did last.</li>
+  </ol>
+  <p>Read the texts before you send them: a message can contain a name. Never send keys or passwords.</p>
+
+  <h2 id="limits">Known limits</h2>
+  <ul>
+    <li>The store never corrects a document that is posted. It voids a sale that was cancelled, and that is all.</li>
+    <li>QuickBooks cannot void a credit memo. The accountant corrects it by hand.</li>
+    <li>A void in a closed period cannot be sent with the date of today. The period must be opened.</li>
+    <li>A payout in another currency is not posted. Exchange gains and losses are not posted either.</li>
+    <li>An unpaid order with an online payment method that the customer pays by bank transfer always ends in the issue Payment not applied. An invoice could charge the customer again.</li>
+    <li>Notifications from Intuit and a real closing date were not tested with real services.</li>
+  </ul>
+
+  <h2 id="more">More</h2>
+  <ul>
+    <li><a href="store-owner-guide.html">Store owner guide</a>: what the sync does for the shop</li>
+    <li><a href="accountant-guide.html">Accountant guide</a>: documents, accounts, month end</li>
+    <li><a href="setup-guide.html">Setup guide</a>: install, connect, map</li>
+    <li><a href="settings-reference.html">Settings reference</a>: settings, permissions, commands, scheduled jobs</li>
+    <li><a href="screencasts.html">Screencasts</a>: recorded flows</li>
+  </ul>
+</main>
+<footer class="meta">Muon Accounting Sync 1.0.0 · daily operations guide · <a href="index.html">All guides</a></footer>
+<script type="module">
+/* MUON-DOC-MERMAID:BEGIN v1 */
+/* Mermaid for .docs guides — the one canonical loader.
+   `bin/docs-style.sh --apply` inlines this verbatim (between MUON-DOC-MERMAID
+   markers, as <script type="module"> before </body>) into every .docs page
+   that has a .mermaid block. Edit here, never in a guide.
+
+   - Mermaid 11.17.2 + ELK layout: cleaner routing than the default dagre.
+   - A diagram's own frontmatter (---\nconfig: …\n---) wins over these defaults.
+     Markdown diagrams carry the same ELK config, so PhpStorm/GitHub previews and
+     the HTML guides are laid out alike (bin/docs-style.sh checks that).
+   - theme "base", coloured from the page's own CSS tokens. Works with both the
+     house style (--ink/--accent/--rule…) and older guides (--text/--primary/
+     --border…), so diagrams match the page in light and dark.
+   - Re-renders when the theme changes: the doc-behavior.js switcher
+     (:root[data-theme]) or the OS colour scheme. */
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+import elkLayouts from "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@0.2.3/dist/mermaid-layout-elk.esm.min.mjs";
+
+mermaid.registerLayoutLoaders(elkLayouts);
+
+// Source blocks only: a .mermaid that already holds a pre-rendered <img>/<svg> is left alone.
+const nodes = [...document.querySelectorAll(".mermaid")].filter((el) => !el.querySelector("img, svg"));
+// innerHTML, not textContent: labels may hold <br/>, which the parser turns into elements.
+nodes.forEach((el) => { el.dataset.mermaidSrc = el.innerHTML; });
+
+const root = document.documentElement;
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+function token(...names) {
+  const css = getComputedStyle(root);
+  for (const name of names) {
+    const value = css.getPropertyValue(name).trim();
+    if (value) { return value; }
+  }
+  return "";
+}
+
+function isDark() {
+  const forced = root.getAttribute("data-theme");
+  return forced ? forced === "dark" : media.matches;
+}
+
+function config() {
+  const ink = token("--ink", "--text") || "#1a1a1a";
+  const accent = token("--accent", "--primary") || "#0b3d91";
+  const rule = token("--rule", "--border") || "#c9ced6";
+  const surface = token("--surface") || "#f3f4f6";
+  const ground = token("--ground", "--bg") || "#ffffff";
+  const codeBg = token("--code-bg", "--surface-2") || surface;
+  const second = token("--info", "--secondary") || accent;
+  const font = token("--display") || getComputedStyle(document.body).fontFamily;
+  return {
+    startOnLoad: false,
+    theme: "base",
+    layout: "elk",
+    elk: { mergeEdges: false, nodePlacementStrategy: "BRANDES_KOEPF" },
+    flowchart: { curve: "basis", padding: 12, nodeSpacing: 40, rankSpacing: 55 },
+    themeVariables: {
+      darkMode: isDark(),
+      fontFamily: font,
+      fontSize: "14px",
+      background: surface,
+      primaryColor: ground,
+      primaryTextColor: ink,
+      primaryBorderColor: accent,
+      secondaryColor: codeBg,
+      secondaryBorderColor: second,
+      tertiaryColor: surface,
+      tertiaryBorderColor: rule,
+      lineColor: accent,
+      textColor: ink,
+      edgeLabelBackground: surface,
+      clusterBkg: codeBg,
+      clusterBorder: rule,
+      noteBkgColor: codeBg,
+      noteTextColor: ink,
+      noteBorderColor: rule,
+      actorBkg: ground,
+      actorBorder: accent,
+      actorTextColor: ink,
+      signalColor: ink,
+      signalTextColor: ink,
+    },
+    themeCSS: ".node rect { rx: 6px; ry: 6px; } .node rect, .node polygon, .node path { stroke-width: 1.5px; } .flowchart-link { stroke-width: 1.5px; }",
+  };
+}
+
+let pending = Promise.resolve();
+function render() {
+  pending = pending.then(async () => {
+    nodes.forEach((el) => {
+      el.removeAttribute("data-processed");
+      el.innerHTML = el.dataset.mermaidSrc;
+    });
+    mermaid.initialize(config());
+    try { await mermaid.run({ nodes }); } catch (e) { console.error(e); }
+  });
+}
+
+if (nodes.length) {
+  render();
+  media.addEventListener("change", render);
+  new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+}
+/* MUON-DOC-MERMAID:END */
+</script>
+</body>
+</html>

@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- charset MUST stay first: these guides are opened over file://, where a
+     missing charset renders every em dash as "â€”". -->
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Sync: prepare QuickBooks Online</title>
+<style>
+/* MUON-DOC-STYLE:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical stylesheet
+   Source of truth. Inline this file into every generated guide's <style>
+   block; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Visual system: system font stacks (no web-font request; works offline);
+   code in the locally installed Nordwand Mono, falling back to Cascadia Code / Consolas
+   Colour: the MUON brand, "Spark and Night" (final logo direction). Spark: ink
+   #0A0A0A and blue #2F5BFF on white. Night: white and cyan #4FD1FF on navy
+   #0B1026. Every text and code-token colour clears 4.5:1 on its own ground in
+   light, dark and print. --logo-mark is the bar-M mark in the theme's colours.
+   ========================================================================== */
+
+:root {
+  /* ground + ink — Spark */
+  --ground:#FFFFFF;
+  --surface:#F7F8FC;
+  --surface-2:#EEF1F8;
+  --code-bg:#F3F5FA;
+  --ink:#0A0A0A;
+  --ink-2:#3A3A3A;
+  --muted:#5B6070;
+  --rule:#D8DCE6;
+  --rule-soft:#E8EBF2;
+
+  /* brand — Spark blue; semantic colours stay distinct from it */
+  --accent:#2F5BFF;
+  --accent-deep:#2443D6;    --accent-soft:rgba(47,91,255,.09);
+  --info:#00708F;      --info-soft:rgba(0,112,143,.09);
+  --warn:#8A5A00;      --warn-soft:rgba(138,90,0,.11);
+  --danger:#B3261E;    --danger-soft:rgba(179,38,30,.09);
+  --ok:#1E7A46;        --ok-soft:rgba(30,122,70,.10);
+
+  /* code tokens — stored by `make docs-style` (bin/docs-highlight.mjs) or emitted by
+     doc-behavior.js. Every one clears 4.5:1 on --code-bg: tightest light 4.9 (str), dark 6.8 (comment), print 7.1. */
+  --tok-comment:#5B6070;  --tok-punct:#5B6070;
+  --tok-str:#1E7A46;      --tok-num:#B3401E;
+  --tok-key:#2443D6;      --tok-fn:#00708F;
+  --tok-cls:#6A3FC8;      --tok-tag:#2443D6;
+  --tok-attr:#8A5A00;     --tok-opt:#8A5A00;
+  --tok-var:#A3326E;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Nordwand Mono",ui-monospace,SFMono-Regular,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+
+  /* tells the UA to theme its own chrome: focus rings, scrollbars, selection */
+  color-scheme:light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0B1026;
+    --surface:#111836;
+    --surface-2:#18204A;
+    --code-bg:#070B1C;
+    --ink:#F4F6FC;
+    --ink-2:#C9CEE6;
+    --muted:#9AA2C6;
+    --rule:#2A3360;
+    --rule-soft:#1C2448;
+    --accent:#4FD1FF;
+    --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+    --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+    --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+    --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+    --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+    --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+    --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+    --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+    --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+    --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+    --tok-var:#FF8FC8;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:#0B1026;
+  --surface:#111836;
+  --surface-2:#18204A;
+  --code-bg:#070B1C;
+  --ink:#F4F6FC;
+  --ink-2:#C9CEE6;
+  --muted:#9AA2C6;
+  --rule:#2A3360;
+  --rule-soft:#1C2448;
+  --accent:#4FD1FF;
+  --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+  --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+  --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+  --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+  --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+  --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+  --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+  --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+  --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+  --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+  --tok-var:#FF8FC8;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* --- page ---------------------------------------------------------------- */
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:clamp(2.25rem,5vw,4rem) clamp(1.1rem,4vw,2.5rem) 5rem;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* One column, one left edge. Code, tables, diagrams and figures fill it (up to
+   1280px on a wide screen); prose keeps the reading measure (p/ul 90ch, lede
+   75ch, callouts 94ch), so lines stay readable while wide blocks stop scrolling. */
+main, .wrap { max-width:1280px; margin:0 auto; }
+
+/* --- headings ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family:var(--display);
+  color:var(--ink);
+  text-wrap:balance;
+  margin:0;
+}
+h1 { font-weight:700; font-size:clamp(2rem,5vw,2.9rem); line-height:1.05; letter-spacing:-.028em; }
+h2 {
+  font-weight:700; font-size:1.42rem; line-height:1.2; letter-spacing:-.016em;
+  margin:3rem 0 .9rem; padding-top:1.3rem; border-top:1px solid var(--rule);
+}
+h3 { font-weight:600; font-size:1.08rem; letter-spacing:-.006em; margin:2rem 0 .55rem; }
+/* the masthead already closes with a rule — don't stack a second one under it */
+.hero + h2, h2:first-child { border-top:0; padding-top:0; margin-top:2.25rem; }
+h4 { font-weight:600; font-size:.95rem; letter-spacing:-.002em; margin:1.5rem 0 .4rem; }
+
+/* --- masthead ------------------------------------------------------------ */
+
+.eyebrow, .crumb {
+  font-family:var(--mono);
+  font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  margin:0 0 .55rem;
+}
+.crumb a { color:var(--muted); }
+/* MUON bar-M mark before the masthead eyebrow, in the theme's colours (--logo-mark).
+   Pure CSS: no markup to author, no script, and empty content is not announced. */
+.hero .eyebrow::before {
+  content:""; display:inline-block;
+  width:20px; height:20px; margin-right:.55rem; vertical-align:-6px;
+  background:var(--logo-mark) center / contain no-repeat;
+}
+.hero {
+  display:flow-root;   /* contains the .theme-switch float */
+  padding-bottom:1.6rem; border-bottom:1px solid var(--ink); margin-bottom:2.25rem;
+}
+.lede, .lead {
+  font-size:1.14rem; color:var(--ink-2);
+  max-width:75ch; margin:1rem 0 0;
+}
+.sub { font-size:.95rem; color:var(--muted); margin:.35rem 0 0; }
+
+/* --- theme switch ---------------------------------------------------------
+   Built by doc-behavior.js, never authored into a guide — so it exists only
+   when JS ran, and a reader with JS off gets no dead control instead of a
+   button that does nothing. Floats top-right of the masthead; the eyebrow
+   flows alongside it, and long headings wrap around rather than collide.   */
+
+.theme-switch {
+  float:right;
+  display:flex;
+  margin:0 0 .6rem 1.25rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.theme-switch button {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  /* all-small-caps, never text-transform — the latter rewrites the accessible
+     name, so these would announce as "LIGHT"/"SYSTEM"/"DARK" (see rule 6). */
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  background:none;
+  border:0; border-left:1px solid var(--rule);
+  padding:.36em .72em .3em;
+  line-height:1.4;
+  cursor:pointer;
+}
+.theme-switch button:first-child { border-left:0; }
+.theme-switch button:hover { color:var(--ink); }
+.theme-switch button[aria-pressed="true"] { color:var(--accent); background:var(--accent-soft); }
+.theme-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* --- prose --------------------------------------------------------------- */
+
+/* Reading measure: 90ch (lede 75ch, callouts 94ch) in the 1280px column. */
+/* No word may push the page wide (WCAG 1.4.10 reflow at 320px): a long module
+   name in a link or heading breaks only when it cannot fit on a line. */
+main { overflow-wrap:break-word; }
+/* Images never wider than the column, figure or not. */
+main img { max-width:100%; height:auto; }
+p { margin:1rem 0; max-width:90ch; }
+ul, ol { margin:1rem 0; padding-left:1.4rem; max-width:90ch; }
+li { margin:.35em 0; color:var(--ink-2); }
+li::marker { color:var(--muted); }
+p, li { color:var(--ink-2); }
+strong { font-weight:600; color:var(--ink); }
+hr, .rule { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* Scroll containers take keyboard focus (Chrome does it for free, other engines
+   need tabindex="0"). The UA ring is ~1:1 on the dark ground, so paint our own. */
+pre:focus-visible, .scroll:focus-visible, .table-wrap:focus-visible,
+.figbox:focus-visible, .mermaid:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+.steps { counter-reset:step; list-style:none; padding-left:0; }
+.steps > li {
+  counter-increment:step; position:relative;
+  padding-left:2.1rem; margin:.85em 0;
+}
+.steps > li::before {
+  content:counter(step);
+  position:absolute; left:0; top:.12em;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  color:var(--accent);
+  border:1px solid var(--accent); border-radius:2px;
+  min-width:1.45rem; padding:.1em 0;
+  text-align:center;
+}
+
+.toc, .links { list-style:none; padding-left:0; }
+.toc li, .links li { margin:.3em 0; }
+
+/* --- code ---------------------------------------------------------------- */
+
+code {
+  font-family:var(--mono); font-size:.82em; font-weight:400;
+  background:var(--surface-2); color:var(--ink);
+  padding:.1em .34em; border-radius:2px;
+  /* A long identifier must break rather than push the page wide (WCAG 1.4.10).
+     break-word, not anywhere: it moves a name to the next line whole and splits
+     it only when it cannot fit on a line at all (anywhere, or word-break:
+     break-word, split names mid-word where they would have fitted, and
+     squeezed table columns). */
+  overflow-wrap:break-word;
+}
+pre {
+  background:var(--code-bg);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1rem 1.1rem;
+  margin:1.3rem 0;
+  overflow-x:auto;
+  font-family:var(--mono); font-size:.82rem; line-height:1.6;
+  color:var(--ink);
+}
+/* inside a <pre> the block scrolls instead — never break the listing */
+pre code { background:none; padding:0; font-size:inherit; color:inherit;
+           overflow-wrap:normal; word-break:normal; }
+kbd {
+  font-family:var(--mono); font-size:.76em;
+  border:1px solid var(--rule); border-bottom-width:2px; border-radius:3px;
+  padding:.1em .4em; background:var(--surface);
+}
+
+/* Syntax colour is opt-in per block — <pre><code class="lang-xml"> — and
+   doc-behavior.js leaves a listing with no lang-* class completely alone.
+   Colour is decorative here: it never carries meaning the code doesn't
+   already state, so a reader who can't see it loses nothing (WCAG 1.4.1). */
+.tok-comment { color:var(--tok-comment); font-style:italic; }
+.tok-punct   { color:var(--tok-punct); }
+.tok-str     { color:var(--tok-str); }
+.tok-num     { color:var(--tok-num); }
+.tok-key     { color:var(--tok-key); font-weight:500; }
+.tok-fn      { color:var(--tok-fn); }
+.tok-cls     { color:var(--tok-cls); }
+.tok-tag     { color:var(--tok-tag); }
+.tok-attr    { color:var(--tok-attr); }
+.tok-opt     { color:var(--tok-opt); }
+.tok-var     { color:var(--tok-var); }
+
+/* Micro-labels (eyebrow, captions, Contents, callout labels, badges, buttons)
+   are 12px minimum (.75rem) with at most .04em tracking: readable small caps. */
+
+/* --- tables -------------------------------------------------------------- */
+
+.scroll, .table-wrap { overflow-x:auto; margin:1.3rem 0; }
+table {
+  border-collapse:collapse; width:100%; min-width:520px;
+  font-size:.94rem; font-variant-numeric:tabular-nums;
+  margin:1.3rem 0;
+}
+.scroll table, .table-wrap table { margin:0; }
+caption {
+  caption-side:top; text-align:left;
+  font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.04em; font-variant-caps:all-small-caps; color:var(--muted);
+  padding-bottom:.65rem;
+}
+th {
+  text-align:left; vertical-align:bottom;
+  font-family:var(--display); font-weight:600;
+  font-size:.78rem; letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  padding:0 1rem .5rem 0;
+  border-bottom:1px solid var(--ink);
+}
+td {
+  padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top; color:var(--ink-2);
+}
+td:first-child { color:var(--ink); }
+th:last-child, td:last-child { padding-right:0; }
+/* A row header (<th scope="row"> leading a body row) is content, not a column
+   label: body size and case, the row's own thin rule, bold to mark the row. */
+tbody th[scope="row"] {
+  font-family:inherit; font-size:inherit; letter-spacing:normal;
+  font-variant-caps:normal; font-weight:600; color:var(--ink);
+  vertical-align:top; padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+/* Header row: a full-width rule above as well as below. On every cell of the
+   header row (thead, or a leading all-th row), never a lone th, so the line
+   always spans the table. */
+thead > tr:first-child > th,
+table > tbody:first-child > tr:first-child:not(:has(> td)) > th {
+  border-top:1px solid var(--ink); padding-top:.5rem;
+}
+
+/* --- callouts ------------------------------------------------------------
+   Base first, colour modifiers after, so `class="note warn"` resolves to warn
+   on source order without a specificity war.                                */
+
+.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout {
+  margin:1.4rem 0;
+  padding:.95rem 1.1rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--ink-2);
+  max-width:94ch;
+}
+.note > :first-child, .warn > :first-child, .danger > :first-child,
+.ok > :first-child, .bad > :first-child, .callout > :first-child { margin-top:0; }
+.note > :last-child, .warn > :last-child, .danger > :last-child,
+.ok > :last-child, .bad > :last-child, .callout > :last-child { margin-bottom:0; }
+
+/* Links and menu paths on a tinted callout use --accent-deep: the brand blue reaches only
+   4.4:1 on the light warn/danger tints (needs 4.5). Same as --accent in dark. */
+:is(.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout) :is(a, .path) { color:var(--accent-deep); }
+.note { border-color:var(--info); background:var(--info-soft); }
+.note strong, .note .callout__label { color:var(--info); }
+
+.ok, .good, .callout--good { border-color:var(--ok); background:var(--ok-soft); }
+.ok strong, .good strong, .callout--good strong,
+.ok .callout__label, .good .callout__label { color:var(--ok); }
+
+.warn, .callout--warn { border-color:var(--warn); background:var(--warn-soft); }
+.warn strong, .callout--warn strong,
+.warn .callout__label, .callout--warn .callout__label { color:var(--warn); }
+
+.danger, .stop, .crit, .bad, .callout--stop {
+  border-color:var(--danger); background:var(--danger-soft);
+}
+.danger strong, .stop strong, .crit strong, .bad strong, .callout--stop strong,
+.danger .callout__label, .callout--stop .callout__label { color:var(--danger); }
+
+.callout__label {
+  display:block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  margin-bottom:.4rem;
+}
+
+/* --- cards + grids ------------------------------------------------------- */
+
+.card, .sheet, .shell {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.15rem 1.25rem;
+}
+.card > :first-child, .sheet > :first-child { margin-top:0; }
+.card > :last-child, .sheet > :last-child { margin-bottom:0; }
+
+.cards, .grid, .grid2, .cols, .compare {
+  display:grid; gap:1rem; margin:1.4rem 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.grid2, .compare { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.column { min-width:0; }
+
+/* --- inline marks -------------------------------------------------------- */
+
+.path, .mono {
+  font-family:var(--mono); font-size:.82em;
+  color:var(--accent);
+  /* long Magento paths must reflow at 320px (WCAG 1.4.10), not push the page
+     wide; split only when a path cannot fit on a line (see code) */
+  overflow-wrap:break-word;
+}
+.mono { color:var(--ink); }
+.muted { color:var(--muted); }
+.mark { background:var(--accent-soft); padding:.05em .25em; border-radius:2px; }
+
+/* :not(pre *): a browser-side highlighter (Prism emits class="token tag") must
+   never turn code into badges. */
+:is(.chip, .tag, .pill, .badge):not(pre *) {
+  display:inline-block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  padding:.22em .5em .18em;
+  border:1px solid var(--rule); border-radius:2px;
+  color:var(--muted); white-space:nowrap; vertical-align:.08em;
+}
+.chip-os, .chip-ok { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.chip-ee, .chip-warn { color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+.chip-bad { color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+
+.num { font-family:var(--mono); font-size:.82em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.v { font-family:var(--mono); font-size:.82em; color:var(--ok); }
+.v-hit { color:var(--ok); }
+.v-none, .v-miss { color:var(--muted); }
+.v-bad { color:var(--danger); }
+
+/* --- media --------------------------------------------------------------- */
+
+figure { margin:1.7rem 0; display:flex; flex-direction:column; gap:.75rem; }
+figure img, .shot, .mock {
+  max-width:100%; height:auto; display:block;
+  border:1px solid var(--rule); border-radius:3px;
+  background:var(--surface);
+}
+figcaption { font-size:.9rem; color:var(--muted); max-width:80ch; margin:0; }
+svg { max-width:100%; height:auto; }
+.mermaid { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:1rem; overflow-x:auto; }
+
+/* --- diagrams -------------------------------------------------------------
+   Hand-authored inline SVG. Neutral marks use currentColor so they follow the
+   theme; --accent is reserved for the one element carrying the claim.
+   Marker ids must be unique per page.                                        */
+
+.figbox {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.5rem 1.25rem;
+  overflow-x:auto;
+}
+.dgm { display:block; width:100%; max-width:720px; height:auto; margin:0 auto; color:var(--ink-2); }
+.dgm .box       { fill:var(--surface-2); stroke:currentColor; stroke-opacity:.32; stroke-width:1; }
+.dgm .box-hl    { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+.dgm .box-ghost { fill:none; stroke:var(--accent); stroke-width:1.2; stroke-dasharray:5 4; }
+.dgm .t         { font-family:var(--display); font-size:13px; font-weight:600; fill:var(--ink); }
+.dgm .t-a       { fill:var(--accent); }
+.dgm .s         { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .edge      { stroke:currentColor; stroke-opacity:.5; stroke-width:1.2; fill:none; }
+.dgm .edge-a    { stroke:var(--accent); stroke-width:1.4; stroke-dasharray:5 4; fill:none; }
+.dgm .lbl       { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .lbl-a     { fill:var(--accent); }
+.dgm .head-n    { fill:currentColor; fill-opacity:.5; }
+.dgm .head-a    { fill:var(--accent); }
+
+/* --- copy buttons -------------------------------------------------------------
+   Built by doc-behavior.js around each listing (.codebox > pre + .copy-btn);
+   absent without script. Sits in the listing's top-right corner and does not
+   scroll with a wide listing. The wrapper carries the listing's vertical margin
+   and the pre has none: a pre margin would collapse through .codebox (no border
+   or padding), so an offset based on it put the button 1.3rem too low. */
+.codebox { position:relative; margin:1.3rem 0; }
+.codebox > pre { margin:0; }
+.copy-btn {
+  position:absolute; top:.45rem; right:.45rem;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); background:var(--surface);
+  border:1px solid var(--rule); border-radius:3px;
+  padding:.2em .6em .15em; line-height:1.5; cursor:pointer;
+  opacity:.85;
+}
+.copy-btn:hover, .copy-btn:focus-visible { opacity:1; color:var(--accent); border-color:var(--accent); }
+.copy-btn[data-state="ok"] { color:var(--ok); border-color:var(--ok); opacity:1; }
+.copy-btn[data-state="fail"] { color:var(--danger); border-color:var(--danger); opacity:1; }
+/* keep the first line of code clear of the button */
+.codebox > pre { padding-right:5.5rem; }
+.copy-status {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+/* --- contents sidebar ---------------------------------------------------------
+   <nav class="toc-side"> is generated by bin/docs-style.sh from the h2/h3
+   headings. Narrow screens: an inline list under the masthead. From 1180px: a
+   sticky sidebar left of the column, always on screen. CSS only, no script.
+   The nav keeps zero height in the flow (its list overflows into main's left
+   padding), so sticky holds it for the whole page without pushing content. */
+:root { --side:15rem; --side-gap:2.5rem; }
+.toc-side { margin:0 0 2rem; font-family:var(--display); }
+.toc-title {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); margin:0 0 .5rem; max-width:none;
+}
+.toc-side ul { list-style:none; margin:0; padding:0; max-width:none; }
+.toc-side li { margin:0; }
+.toc-side ul ul { padding-left:.9rem; border-left:1px solid var(--rule-soft); margin:.1rem 0 .35rem .15rem; }
+.toc-side a {
+  display:block; padding:.22rem .5rem; border-radius:3px;
+  font-size:.9rem; line-height:1.35; color:var(--ink-2); text-decoration:none;
+}
+.toc-side ul ul a { font-size:.84rem; color:var(--muted); }
+.toc-side a:hover { color:var(--accent); background:var(--accent-soft); }
+.toc-side a[aria-current="true"] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+@media (min-width:1180px) {
+  main:has(> .toc-side) {
+    box-sizing:border-box;
+    max-width:calc(1280px + var(--side) + var(--side-gap));
+    padding-left:calc(var(--side) + var(--side-gap));
+  }
+  main > .toc-side {
+    position:sticky; top:1.5rem; z-index:1;
+    height:0; margin:0 0 0 calc(-1 * (var(--side) + var(--side-gap)));
+    width:var(--side);
+  }
+  main > .toc-side > ul {
+    max-height:calc(100vh - 5rem); overflow-y:auto; overscroll-behavior:contain;
+  }
+  /* headings scrolled to from the sidebar land below the top edge */
+  main h2[id], main h3[id] { scroll-margin-top:1.5rem; }
+}
+
+/* --- footer -------------------------------------------------------------- */
+
+.meta, footer {
+  margin-top:3.5rem; padding-top:1.1rem;
+  border-top:1px solid var(--rule);
+  font-size:.85rem; color:var(--muted);
+}
+.meta p, footer p { color:var(--muted); }
+
+/* --- print --------------------------------------------------------------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2:var(--ink);
+    --muted:#40444F;
+    --rule:#7C8296; --rule-soft:#7C8296;
+  }
+  a { text-decoration-thickness:2px; }
+  a:focus-visible { outline-width:3px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0;
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] { --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0; }
+}
+
+@media print {
+  /* a dark-mode OS otherwise prints dark-theme ink onto this white ground */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --ground:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F1F1;
+    --code-bg:#F5F5F5;
+    --ink:#000000;
+    --ink-2:#1A1A1A;
+    --muted:#4A4A4A;
+    --rule:#B0B0B0;
+    --rule-soft:#D4D4D4;
+    --accent:#1F3FCC;
+    --accent-deep:#1F3FCC;    --accent-soft:rgba(31,63,204,.09);
+    --info:#005A73;      --info-soft:rgba(0,90,115,.09);
+    --warn:#6E4800;      --warn-soft:rgba(110,72,0,.11);
+    --danger:#8F1E18;    --danger-soft:rgba(143,30,24,.09);
+    --ok:#175F37;        --ok-soft:rgba(23,95,55,.10);
+    --tok-comment:#4A4A4A;  --tok-punct:#4A4A4A;
+    --tok-str:#175F37;      --tok-num:#8F3318;
+    --tok-key:#1F3FCC;      --tok-fn:#005A73;
+    --tok-cls:#5530A6;      --tok-tag:#1F3FCC;
+    --tok-attr:#6E4800;     --tok-opt:#6E4800;
+    --tok-var:#842858;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+    color-scheme:light;
+  }
+  .theme-switch, .toc-side, .copy-btn { display:none; }
+  body { background:#fff; color:#000; padding:0; font-size:11pt; }
+  h2 { break-after:avoid; }
+  pre, table, figure, .note, .warn, .danger, .ok, .card { break-inside:avoid; }
+  a { color:#000; text-decoration:underline; }
+  a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.75em; color:#555; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition:text-decoration-color .15s ease; }
+  a:hover { text-decoration-color:currentColor; }
+}
+/* MUON-DOC-STYLE:END */
+</style>
+<script>
+/* MUON-DOC-JS:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical behaviour
+   Source of truth. Inlined into every generated guide's <script> block in
+   <head>; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Two features, both progressive enhancements — a guide with JS disabled
+   renders exactly as it did before this file existed:
+
+     1. Theme switcher — a Light/System/Dark control driving :root[data-theme],
+        which .docs/assets/doc-style.css already implements as three states.
+     2. Opt-in syntax highlighting for <pre><code class="lang-*"> blocks, and a
+        Copy button on every listing
+        (bash, php, xml/html, json, css/less, js, graphql, yaml, sql, http, diff, ini).
+
+   Inlined rather than <script src>: a relative src resolves over file:// only
+   while a guide sits at exactly .docs/<Module>/guides/, and breaks the moment
+   one is moved or sent to someone on its own. Guides must stay self-contained.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* --- theme --------------------------------------------------------------
+     Three states, matching the stylesheet exactly:
+       "light"  -> :root[data-theme="light"]
+       "dark"   -> :root[data-theme="dark"]
+       "system" -> no attribute; @media (prefers-color-scheme) decides
+     localStorage is wrapped throughout: Chrome throws SecurityError for it on
+     file://, and a guide must still render there.                          */
+
+  var KEY = "muon-doc-theme";
+  /* Also loaded by bin/docs-highlight.mjs under Node (no DOM): there it only
+     exports the tokenizer, so `make docs-style` colours listings at build time
+     with exactly these rules. */
+  var HAS_DOM = typeof document !== "undefined";
+  var root = HAS_DOM ? document.documentElement : null;
+
+  function readTheme() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function writeTheme(value) {
+    try {
+      if (value === "system") { localStorage.removeItem(KEY); }
+      else { localStorage.setItem(KEY, value); }
+    } catch (e) { /* private mode, file://, storage disabled — non-fatal */ }
+  }
+  function applyTheme(value) {
+    if (value === "light" || value === "dark") { root.setAttribute("data-theme", value); }
+    else { root.removeAttribute("data-theme"); }
+  }
+
+  /* Runs at parse time, before first paint: a stored dark preference must not
+     flash the light ground first. This is why the block sits in <head>. */
+  if (HAS_DOM) { applyTheme(readTheme()); }
+
+  var THEMES = [
+    ["light",  "Light"],
+    ["system", "System"],
+    ["dark",   "Dark"]
+  ];
+
+  function buildSwitch() {
+    /* The control is built here rather than authored into each guide, so the
+       markup has exactly one definition and no-JS never sees a dead button. */
+    if (document.querySelector(".theme-switch")) { return; }
+
+    var current = readTheme();
+    if (current !== "light" && current !== "dark") { current = "system"; }
+
+    var group = document.createElement("div");
+    group.className = "theme-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Colour theme");
+
+    var buttons = THEMES.map(function (spec) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = spec[1];
+      button.setAttribute("data-theme-set", spec[0]);
+      button.setAttribute("aria-pressed", String(spec[0] === current));
+      group.appendChild(button);
+      return button;
+    });
+
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-theme-set]");
+      if (!button) { return; }
+      var chosen = button.getAttribute("data-theme-set");
+      applyTheme(chosen);
+      writeTheme(chosen);
+      buttons.forEach(function (other) {
+        other.setAttribute(
+          "aria-pressed",
+          String(other.getAttribute("data-theme-set") === chosen)
+        );
+      });
+    });
+
+    /* Floats at the top-right of the masthead; .hero is display:flow-root so
+       it contains the float, and the eyebrow flows alongside it. */
+    var hero = document.querySelector(".hero");
+    if (hero) { hero.insertBefore(group, hero.firstChild); return; }
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(group, main.firstChild);
+  }
+
+  /* --- syntax highlighting -------------------------------------------------
+     Opt in per block: <pre><code class="lang-xml">. A bare <pre><code> is left
+     alone, so every listing written before this file keeps rendering as-is.
+     `make docs-style` (bin/docs-highlight.mjs) runs this same tokenizer at build
+     time and stores the spans in the guide; at runtime such blocks are skipped.
+
+     One ordered alternation per language, tokenized in a single left-to-right
+     pass. Deliberately NOT a chain of .replace() calls — the second call would
+     match inside the markup the first emitted and corrupt the listing.
+
+     Two rules for the patterns below:
+       - No capturing groups inside a pattern; use (?:...). build() wraps each
+         rule in exactly one group and identifies the match by group index.
+       - A rule may swallow the whitespace before its token — (?:^|\s) is how a
+         shell flag or keyword anchors to a word boundary without lookbehind.
+         Leading whitespace inside a coloured span is invisible, so this is
+         safe; leading punctuation would not be, hence \s and never [\s;|&].  */
+
+  var LANGS = {
+    bash: [
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["comment", /#[^\n]*/],
+      ["punct",   /^\$(?= )/],
+      ["var",     /\$(?:\{[^}]*\}|[A-Za-z_]\w*|[0-9@*?$!#])/],
+      ["key",     /(?:^|[ \t])(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|exit|break|continue|local|readonly|export|source|set|unset|echo|cd|shift|trap|eval)\b/],
+      ["opt",     /(?:^|[ \t])--?[A-Za-z][\w-]*/],
+      ["num",     /\b\d+\b/],
+      ["punct",   /[|&;<>]+/]
+    ],
+    php: [
+      ["comment", /\/\/[^\n]*|#(?!\[)[^\n]*|\/\*[\s\S]*?\*\//],
+      ["attr",    /#\[[^\]\n]*\]/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["tag",     /<\?(?:php)?|\?>/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["key",     /\b(?:abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|empty|enum|extends|final|finally|fn|for|foreach|function|global|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|yield|null|true|false|void|never|mixed|iterable|object|self|parent|int|float|string|bool)\b/],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /->|=>|::|[{}()[\];,]/]
+    ],
+    xml: [
+      ["comment", /<!--[\s\S]*?-->/],
+      ["str",     /<!\[CDATA\[[\s\S]*?\]\]>/],
+      ["tag",     /<[?!\/]?[A-Za-z_][\w.:-]*|\/?>|\?>/],
+      ["attr",    /\b[A-Za-z_][\w.:-]*(?=\s*=)/],
+      ["str",     /"[^"]*"|'[^']*'/],
+      ["var",     /&[\w#]+;/]
+    ],
+    json: [
+      ["attr",    /"(?:[^"\\]|\\[\s\S])*"(?=\s*:)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:true|false|null)\b/],
+      ["num",     /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    css: [
+      ["comment", /\/\*[\s\S]*?\*\/|(?:^|[ \t])\/\/[^\n]*/],
+      ["str",     /\burl\([^)\n]*\)|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["var",     /--[\w-]+/],
+      ["key",     /@[\w-]+/],
+      ["num",     /#[0-9a-fA-F]{3,8}\b/],
+      ["fn",      /[.#][A-Za-z_][\w-]*|&[\w-]*|\b[a-z-]+(?=\()/],
+      ["attr",    /\b[a-z-]+(?=\s*:)/],
+      ["num",     /\b\d*\.?\d+(?:px|rem|em|%|s|ms|vw|vh|ch|fr|deg)?\b/],
+      ["punct",   /[{};:,]/]
+    ],
+    js: [
+      ["comment", /\/\/[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`/],
+      ["key",     /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|get|if|import|in|instanceof|let|new|of|return|set|static|switch|this|throw|try|typeof|var|void|while|yield|null|undefined|true|false)\b/],
+      ["fn",      /\b[A-Za-z_$][\w$]*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /=>|\.\.\.|[{}()[\];,]/]
+    ],
+    graphql: [
+      ["comment", /#[^\n]*/],
+      ["str",     /"""[\s\S]*?"""|"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:query|mutation|subscription|fragment|on|type|input|interface|union|enum|scalar|schema|extend|implements|directive|true|false|null)\b/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["attr",    /@[A-Za-z_]\w*/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["fn",      /\b[a-z_]\w*(?=\s*[(:{])/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}()[\]:!=|,]|\.\.\./]
+    ],
+    yaml: [
+      ["comment", /(?:^|[ \t])#[^\n]*/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'/],
+      ["attr",    /^[ \t]*-?[ \t]*[A-Za-z_][\w.\/-]*(?=[ \t]*:(?:[ \t]|$))/],
+      ["key",     /\b(?:true|false|null|yes|no|on|off)\b|~/],
+      ["var",     /[&*][\w-]+|![\w!\/-]+/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /^---|^\.\.\.|[:\-|>[\]{},]/]
+    ],
+    sql: [
+      ["comment", /--[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /'(?:[^']|'')*'|`[^`]*`/],
+      ["key",     /\b(?:SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|DISTINCT|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS|COUNT|SUM|MIN|MAX|AVG|ASC|DESC|TRUE|FALSE)\b/i],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[(),;=<>*.]/]
+    ],
+    http: [
+      ["comment", /^(?:#|\/\/)[^\n]*/],
+      ["key",     /^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b|^HTTP\/[\d.]+/],
+      ["attr",    /^[A-Za-z][\w-]*(?=:[ \t])/],
+      ["var",     /\{\{[^}\n]*\}\}/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["num",     /\b\d{3}\b|\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    diff: [
+      ["comment", /^(?:diff |index |@@)[^\n]*/],
+      ["attr",    /^(?:\+\+\+|---)[^\n]*/],
+      ["str",     /^\+[^\n]*/],
+      ["key",     /^-[^\n]*/]
+    ],
+    ini: [
+      ["comment", /^[ \t]*[;#][^\n]*/],
+      ["tag",     /^[ \t]*\[[^\]\n]+\]/],
+      ["attr",    /^[ \t]*[A-Za-z_][\w.-]*(?=[ \t]*=)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /=/]
+    ]
+  };
+
+  var ALIAS = {
+    sh: "bash", shell: "bash", console: "bash", terminal: "bash",
+    html: "xml", xhtml: "xml", svg: "xml",
+    less: "css", scss: "css", sass: "css",
+    jsonc: "json",
+    javascript: "js", ts: "js", typescript: "js", mjs: "js",
+    phtml: "php", gql: "graphql", graphqls: "graphql", yml: "yaml", mysql: "sql", mariadb: "sql",
+    rest: "http", patch: "diff", env: "ini", conf: "ini", toml: "ini", neon: "yaml",
+    php: "php", bash: "bash", xml: "xml", json: "json", css: "css", js: "js",
+    graphql: "graphql", yaml: "yaml", sql: "sql", http: "http", diff: "diff", ini: "ini"
+  };
+
+  var compiled = {};
+
+  function compile(lang) {
+    if (compiled[lang]) { return compiled[lang]; }
+    var rules = LANGS[lang];
+    var source = rules.map(function (rule) { return "(" + rule[1].source + ")"; }).join("|");
+    compiled[lang] = {
+      re: new RegExp(source, "gm"),
+      classes: rules.map(function (rule) { return rule[0]; })
+    };
+    return compiled[lang];
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlight(code, lang) {
+    var spec = compile(lang);
+    var re = spec.re;
+    var out = "";
+    var last = 0;
+    var match;
+
+    re.lastIndex = 0;
+    while ((match = re.exec(code)) !== null) {
+      if (match[0] === "") { re.lastIndex++; continue; }
+      if (match.index > last) { out += escapeHtml(code.slice(last, match.index)); }
+      var cls = spec.classes[0];
+      for (var i = 1; i < match.length; i++) {
+        if (match[i] !== undefined) { cls = spec.classes[i - 1]; break; }
+      }
+      out += '<span class="tok-' + cls + '">' + escapeHtml(match[0]) + "</span>";
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(code.slice(last));
+  }
+
+  function highlightAll() {
+    var blocks = document.querySelectorAll("pre > code[class]");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var declared = /(?:^|\s)(?:lang|language)-([\w+-]+)/.exec(block.className);
+      if (!declared) { return; }
+      var lang = ALIAS[declared[1].toLowerCase()];
+      if (!lang || !LANGS[lang]) { return; }
+      /* Already coloured by `make docs-style` (build time): leave it, so a
+         viewer that runs no script shows the same colours as one that does. */
+      if (block.querySelector("[class^='tok-']")) {
+        block.parentNode.setAttribute("data-lang", lang);
+        return;
+      }
+      /* textContent, not innerHTML: the source is HTML-escaped, and the DOM has
+         already decoded it — tokenizing the raw entities would match &lt; as a
+         tag opener and re-escaping on emit keeps the listing verbatim. */
+      block.innerHTML = highlight(block.textContent, lang);
+      block.parentNode.setAttribute("data-lang", lang);
+    });
+  }
+
+  function ready(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else { fn(); }
+  }
+
+  if (!HAS_DOM) {
+    if (typeof module === "object" && module.exports) {
+      module.exports = {
+        highlight: highlight,
+        resolve: function (name) {
+          var lang = ALIAS[String(name).toLowerCase()];
+          return lang && LANGS[lang] ? lang : null;
+        }
+      };
+    }
+    return;
+  }
+
+  /* --- contents sidebar: mark the section being read ----------------------
+     Progressive enhancement over the generated <nav class="toc-side">: the
+     link of the last heading above the top third of the viewport gets
+     aria-current="true". Without script the sidebar still works, unmarked. */
+  function trackSections() {
+    var nav = document.querySelector(".toc-side");
+    if (!nav || !("IntersectionObserver" in window)) { return; }
+    var links = {};
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      links[decodeURIComponent(a.getAttribute("href").slice(1))] = a;
+    });
+    var heads = Array.prototype.filter.call(
+      document.querySelectorAll("main h2[id], main h3[id]"),
+      function (h) { return links[h.id]; }
+    );
+    if (!heads.length) { return; }
+    var current = null;
+    function mark() {
+      var line = window.innerHeight / 3, active = heads[0];
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= line) { active = heads[i]; } else { break; }
+      }
+      if (active === current) { return; }
+      if (current) { links[current.id].removeAttribute("aria-current"); }
+      current = active;
+      links[current.id].setAttribute("aria-current", "true");
+    }
+    var observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66% 0px" });
+    heads.forEach(function (h) { observer.observe(h); });
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
+  /* --- copy buttons --------------------------------------------------------
+     A "Copy" button on every code listing (not Mermaid sources). Built here,
+     so without script there is no dead button and guides need no markup. The
+     listing is wrapped in .codebox so the button stays put while a long
+     listing scrolls sideways. Copies the plain text (no colour markup).
+     navigator.clipboard works over file:// in Chrome (a secure context); the
+     execCommand fallback covers browsers that refuse it. One polite live
+     region announces the result to screen readers. */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed"; area.style.opacity = "0"; area.style.top = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) { resolve(); } else { reject(new Error("copy refused")); }
+    });
+  }
+
+  function addCopyButtons() {
+    var blocks = document.querySelectorAll("pre:not(.mermaid) > code");
+    if (!blocks.length) { return; }
+    var status = document.createElement("span");
+    status.className = "copy-status";
+    status.setAttribute("aria-live", "polite");
+    document.body.appendChild(status);
+
+    Array.prototype.forEach.call(blocks, function (code) {
+      var pre = code.parentNode;
+      if (pre.parentNode.classList && pre.parentNode.classList.contains("codebox")) { return; }
+      var box = document.createElement("div");
+      box.className = "codebox";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-btn";
+      button.textContent = "Copy";
+      var lang = pre.getAttribute("data-lang");
+      button.setAttribute("aria-label", lang ? "Copy " + lang + " code" : "Copy code");
+      box.appendChild(button);
+
+      var timer = null;
+      button.addEventListener("click", function () {
+        copyText(code.textContent.replace(/\n$/, "")).then(function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-state", "ok");
+          status.textContent = "Code copied to the clipboard";
+        }, function () {
+          button.textContent = "Press Ctrl+C";
+          button.setAttribute("data-state", "fail");
+          status.textContent = "Copy failed; the code is selected, press Ctrl+C";
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = "Copy";
+          button.removeAttribute("data-state");
+          status.textContent = "";
+        }, 1800);
+      });
+    });
+  }
+
+  ready(function () {
+    buildSwitch();
+    highlightAll();
+    trackSections();
+    addCopyButtons();
+  });
+})();
+/* MUON-DOC-JS:END */
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Muon Accounting Sync · 1.0.0 · prepare QuickBooks</div>
+    <h1>Prepare QuickBooks Online</h1>
+    <p class="lede">For store owners and accountants: what to set up in your QuickBooks company before the store is connected, and what happens if you leave it out.</p>
+  </div>
+<!-- MUON-DOC-TOC:BEGIN -->
+<nav class="toc-side" aria-label="Contents">
+<p class="toc-title">Contents</p>
+<ul class="toc">
+<li><a href="#the-short-version">The short version</a></li>
+<li><a href="#before-you-start">Before you start</a><ul>
+<li><a href="#plans">Which QuickBooks plan you need</a></li>
+<li><a href="#admin-user">Who can connect the store</a></li>
+<li><a href="#countries">Countries</a></li>
+<li><a href="#home-currency">Home currency</a></li>
+</ul></li>
+<li><a href="#company-settings">Company settings</a><ul>
+<li><a href="#transaction-numbers">Custom transaction numbers</a></li>
+<li><a href="#shipping-setting">Shipping</a></li>
+<li><a href="#discount-setting">Discount</a></li>
+<li><a href="#deposit-setting">Deposit</a></li>
+<li><a href="#automatic-credits">Automatically apply credits</a></li>
+<li><a href="#reminders">Emails and automatic reminders</a></li>
+<li><a href="#classes-locations">Classes and locations</a></li>
+<li><a href="#inventory-setting">Products, quantities and inventory</a></li>
+<li><a href="#custom-fields">Custom fields</a></li>
+<li><a href="#multicurrency">Multicurrency</a></li>
+<li><a href="#closing-date">Closing date</a></li>
+<li><a href="#after-a-change">When you change a setting later</a></li>
+</ul></li>
+<li><a href="#tax">Tax</a><ul>
+<li><a href="#tax-us-automated">United States: automated sales tax</a></li>
+<li><a href="#tax-us-manual">United States: manual sales tax</a></li>
+<li><a href="#tax-uk-eu">United Kingdom and EU</a></li>
+<li><a href="#tax-canada">Canada</a></li>
+<li><a href="#tax-australia">Australia</a></li>
+<li><a href="#same-percent">Two store rates with the same percentage</a></li>
+<li><a href="#tax-messages">What you see when a code is missing</a></li>
+</ul></li>
+<li><a href="#accounts">Accounts to create</a><ul>
+<li><a href="#clearing-accounts">Clearing accounts for card and wallet payments</a></li>
+<li><a href="#payout-accounts">Accounts for payouts</a></li>
+<li><a href="#gift-cards">Gift cards, store credit and reward points</a></li>
+<li><a href="#terms-receivables">Open invoices and payment terms</a></li>
+</ul></li>
+<li><a href="#lists">Customers, products and services</a><ul>
+<li><a href="#created-by-the-store">What the store creates by itself</a></li>
+<li><a href="#create-first">What to create first</a></li>
+<li><a href="#name-conflicts">Avoid name conflicts</a></li>
+</ul></li>
+<li><a href="#cannot-be-undone">Settings that are hard or impossible to undo</a></li>
+<li><a href="#final-checklist">Final checklist</a><ul>
+<li><a href="#check-always">For everybody</a></li>
+<li><a href="#check-optional">Only if you use it</a></li>
+<li><a href="#next-step">The next step</a></li>
+</ul></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</nav>
+<!-- MUON-DOC-TOC:END -->
+
+  <h2 id="the-short-version">The short version</h2>
+  <p>Do this before anybody connects the store. The store reads your QuickBooks settings, accounts and tax codes when it connects. If they are ready, the setup is mostly a matter of choosing from lists.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-1">
+    <table>
+      <caption id="cap-1">The steps, who does them and why</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">Who</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. <a href="#before-you-start">Check plan, admin user and home currency</a></th><td>Store owner</td><td>You know that the company fits the store</td></tr>
+        <tr><th scope="row">2. <a href="#company-settings">Set the company settings</a></th><td>Accountant, with a QuickBooks admin</td><td>Sales arrive with the right number, shipping and discount</td></tr>
+        <tr><th scope="row">3. <a href="#tax">Set up sales tax</a></th><td>Accountant</td><td>There is a tax code for each tax rate of the store</td></tr>
+        <tr><th scope="row">4. <a href="#accounts">Create the accounts</a></th><td>Accountant</td><td>Card money, fees and shipping have a place in the books</td></tr>
+        <tr><th scope="row">5. <a href="#lists">Tidy up customers and products</a></th><td>Bookkeeper</td><td>The store finds your records and makes no second ones</td></tr>
+        <tr><th scope="row">6. <a href="#final-checklist">Go through the checklist</a></th><td>Owner and accountant</td><td>The administrator can start the setup</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each setting takes only a few clicks. Plan your time for the decisions: the tax codes, the accounts, and the few settings that <a href="#cannot-be-undone">cannot be undone</a>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-2">
+    <table>
+      <caption id="cap-2">The least you need for a first sale</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Needed?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Home currency of QuickBooks = base currency of the store</th><td>Always</td></tr>
+        <tr><th scope="row">An income account for products</th><td>Always</td></tr>
+        <tr><th scope="row">Sales tax set up in QuickBooks</th><td>When the store charges tax</td></tr>
+        <tr><th scope="row">Custom transaction numbers</th><td>Recommended: order numbers appear in QuickBooks</td></tr>
+        <tr><th scope="row">A clearing account for each payment provider</th><td>Recommended. Needed to match payouts</td></tr>
+        <tr><th scope="row">Classes, locations, inventory, multicurrency, custom fields</th><td>Only when you want to use them</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><p><strong>Checked on 2026-12-23</strong> — the menu paths, plans and limits of QuickBooks come from Intuit’s help pages on this day. Intuit changes them from time to time, and they differ by country. If a name is different in your company, look for a similar one, or check with Intuit. The pages are listed in <a href="#sources">Sources</a>.</p></div>
+  <div class="warn"><p><strong>No advice</strong> — this guide explains the software. It is not tax, legal or accounting advice.</p></div>
+
+  <h2 id="before-you-start">Before you start</h2>
+  <h3 id="plans">Which QuickBooks plan you need</h3>
+  <p>You need QuickBooks Online. QuickBooks Desktop does not work. The store does not ask for a plan by name. It looks at which functions are switched on in the company.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-3">
+    <table>
+      <caption id="cap-3">Functions of the store and the plans that have them</caption>
+      <thead><tr><th scope="col">You want</th><th scope="col">Plan, according to Intuit</th><th scope="col">Without it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Post sales, refunds, invoices and payments</th><td>A paid plan that can connect apps. Intuit says that the Free plan has no connection to other apps. For the Lite plan, check with Intuit</td><td>The store cannot be connected</td></tr>
+        <tr><th scope="row">Post orders in the currency of the customer</th><td>Essentials, Plus or Advanced</td><td>Sales are posted in the currency of the store. This is the default</td></tr>
+        <tr><th scope="row">Classes and locations</th><td>Plus (at most 40, both counted together) or Advanced (no limit)</td><td>Sales have no class and no location</td></tr>
+        <tr><th scope="row">Stock and cost of goods in QuickBooks</th><td>Plus or Advanced</td><td>Products are created as non-inventory items</td></tr>
+        <tr><th scope="row">Custom fields on sales forms</th><td>United States: 1 field for each document in Simple Start, 4 in Essentials and Plus, 12 in Advanced. The store can fill at most 3</td><td>The value goes to the memo, or is not sent</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Plans differ by country. In Canada, Intuit’s page says that EasyStart has no custom fields, and it lists multicurrency for Plus and Advanced only. The pages for the United Kingdom and Australia name no custom fields for Simple Start. Before you pay for another plan, check the plan page of your country.</p>
+  <h3 id="admin-user">Who can connect the store</h3>
+  <p>Intuit lets only the <strong>primary admin</strong> and a <strong>company admin</strong> connect an app. If your accountant works through an accounting firm, the owner of the firm can connect apps for clients too. Decide now who signs in at that moment.</p>
+  <p>The store also needs the keys of an app at developer.intuit.com. For your real company, Intuit gives these keys only after you have answered its questions about the app. Start this early. The steps are in the setup guide under <a href="setup-guide.html#keys">keys</a>.</p>
+  <p>One QuickBooks company can be connected once in a store. If your websites belong to different legal companies, prepare each QuickBooks company on its own. See <a href="setup-guide.html#companies">A second company</a>.</p>
+  <h3 id="countries">Countries</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-4">
+    <table>
+      <caption id="cap-4">What the store does in each country</caption>
+      <thead><tr><th scope="col">QuickBooks company in</th><th scope="col">How tax is sent</th><th scope="col">Tested</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">United States</th><td>Automated or manual sales tax</td><td>Yes, both</td></tr>
+        <tr><th scope="row">United Kingdom</th><td>A tax code on each line</td><td>Yes, with 20 % VAT</td></tr>
+        <tr><th scope="row">Canada</th><td>A tax code on each line</td><td>Yes, with 13 % HST</td></tr>
+        <tr><th scope="row">Australia</th><td>A tax code on each line</td><td>Yes, with 10 % GST</td></tr>
+        <tr><th scope="row">Any other country</th><td>A tax code on each line, the same way</td><td>No. Check the first documents closely</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Intuit sells QuickBooks Online in many countries, but its tax functions are not the same everywhere. For a company in the European Union, ask Intuit which version is offered in your country and whether it handles your VAT. France is a special case: Intuit’s French page says that the version of QuickBooks for France ended on 31 December 2023. Check with Intuit before you plan with a French company.</p>
+  <h3 id="home-currency">Home currency</h3>
+  <p><strong>Required.</strong> The home currency of QuickBooks must be the base currency of the store. If not, sales are refused with this message:</p>
+  <pre><code class="lang-text">The QuickBooks home currency USD differs from the Magento base currency EUR. Sales are posted only when both are the same.</code></pre>
+  <p>Where: Settings (the gear) → Account and settings → Advanced → Currency. Intuit says that you can change the home currency only while Multicurrency is off. So check this first.</p>
+
+  <h2 id="company-settings">Company settings</h2>
+  <p>Almost all settings in this part are in <strong>Settings (the gear) → Account and settings</strong>. Only the custom fields have their own page. You need an admin login. Press Save in each section.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-5">
+    <table>
+      <caption id="cap-5">Settings at a glance</caption>
+      <thead><tr><th scope="col">Setting</th><th scope="col">Needed for</th><th scope="col">Our recommendation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#transaction-numbers">Custom transaction numbers</a></th><td>Order numbers in QuickBooks</td><td>On</td></tr>
+        <tr><th scope="row"><a href="#shipping-setting">Shipping</a></th><td>Shipping without an item of its own</td><td>On</td></tr>
+        <tr><th scope="row"><a href="#discount-setting">Discount</a></th><td>Discounts as a separate amount</td><td>On</td></tr>
+        <tr><th scope="row"><a href="#deposit-setting">Deposit</a></th><td>Nothing</td><td>Leave it as it is</td></tr>
+        <tr><th scope="row"><a href="#automatic-credits">Automatically apply credits</a></th><td>Open amounts that agree with the store</td><td>Off</td></tr>
+        <tr><th scope="row"><a href="#reminders">Automatic invoice reminders</a></th><td>Nothing</td><td>Decide together</td></tr>
+        <tr><th scope="row"><a href="#classes-locations">Classes and locations</a></th><td>Reports by shop, brand or product group</td><td>Only if you use them</td></tr>
+        <tr><th scope="row"><a href="#inventory-setting">Inventory tracking</a></th><td>Stock and cost of goods in QuickBooks</td><td>Only if you use it</td></tr>
+        <tr><th scope="row"><a href="#custom-fields">Custom fields</a></th><td>Purchase order numbers and other values</td><td>Only if you use them</td></tr>
+        <tr><th scope="row"><a href="#multicurrency">Multicurrency</a></th><td>Sales in the currency of the customer</td><td>Off, until your accountant asks for it</td></tr>
+        <tr><th scope="row"><a href="#closing-date">Closing date</a></th><td>Protection of closed months</td><td>Set it when a period is closed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="transaction-numbers">Custom transaction numbers</h3>
+  <ul>
+    <li><strong>Optional, recommended.</strong> With it, a sale in QuickBooks has the number of the order.</li>
+    <li>Without it: “Custom transaction numbers are off: QuickBooks numbers the documents.” The sale is still posted. You find the order by the memo.</li>
+    <li>Where: Sales → Sales form content → Custom transaction numbers. Intuit’s UK page says that it is on by default, another page says that you turn it on. Look at your company.</li>
+  </ul>
+  <div class="note"><p><strong>If you also write invoices by hand</strong> — Intuit says that invoices, sales receipts and credit notes share one list of numbers, and that the last number you enter decides the next one. Look at the number that QuickBooks proposes, and use a different range for documents you write yourself.</p></div>
+  <h3 id="shipping-setting">Shipping</h3>
+  <ul>
+    <li><strong>Recommended.</strong> When it is on, the shipping amount goes to the shipping line of QuickBooks and to its shipping account. You need no item.</li>
+    <li>When it is off, you need a <strong>service item</strong> for shipping. The Setup page can create one with the name “Shipping”. It uses the income account of your products. If you want an account of its own for shipping, create the item yourself. Without the item, sales with shipping are not sent: “The invoice has shipping, the QuickBooks company does not use shipping, and no shipping item is mapped.”</li>
+    <li>Where: Sales → Sales form content → Shipping. The account for shipping is in the tab Advanced, section Chart of accounts. If you do not see it there, check with Intuit.</li>
+  </ul>
+  <h3 id="discount-setting">Discount</h3>
+  <ul>
+    <li><strong>Optional, recommended.</strong> When it is on, discounts are one separate amount on the discount account. You see how much you gave away.</li>
+    <li>When it is off, each line is sent with its lower price. The total is the same, and there is no message that stops a sale.</li>
+    <li>Where: Sales → Sales form content → Discount. The account for discounts is in the tab Advanced, section Chart of accounts.</li>
+  </ul>
+  <p>Decide before the first sale. If you change shipping or discount later, posted documents stay as they are, and your reports have two ways of booking.</p>
+  <h3 id="deposit-setting">Deposit</h3>
+  <p><strong>Not needed.</strong> This is a field for a down payment on an invoice. The store does not use it. The company check shows “Deposits are off on QuickBooks sales forms.” You can ignore this line. It has nothing to do with the bank deposits for payouts.</p>
+  <h3 id="automatic-credits">Automatically apply credits</h3>
+  <ul>
+    <li><strong>Turn it off</strong> if you sell on terms, or refund open invoices.</li>
+    <li>Intuit says that it is on by default. When it is on, QuickBooks can use an old credit of a customer on a new invoice by itself. The open amount is then lower than in the store, and the store reports a difference. The Setup page and the Connections page warn about it.</li>
+    <li>Where: Advanced → Automation → Automatically apply credits.</li>
+  </ul>
+  <h3 id="reminders">Emails and automatic reminders</h3>
+  <ul>
+    <li>The store asks QuickBooks not to email its invoices. It also turns off online payment on them. But it does send the email address of the customer with an invoice.</li>
+    <li>Intuit says that automatic reminders go only to customers whose invoice was already emailed. So an invoice from the store gets no reminder, unless somebody emails it from QuickBooks.</li>
+    <li>Do you want customers to get mail from the store only? Then check Sales → Reminders. If you use workflows in QuickBooks, look at those too, and check with Intuit what they send.</li>
+  </ul>
+  <h3 id="classes-locations">Classes and locations</h3>
+  <ul>
+    <li><strong>Optional.</strong> Labels for reports, for example by shop or brand. The store needs both the setting and at least one class or location.</li>
+    <li>Where: Advanced → Categories → Track classes, and Track locations.</li>
+    <li>Without it: “Class tracking is off in QuickBooks” or “Location tracking is off in QuickBooks”. Sales are posted without the label.</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-6">
+    <table>
+      <caption id="cap-6">Which choice to make under “Assign classes”</caption>
+      <thead><tr><th scope="col">Choice in QuickBooks</th><th scope="col">What the store can send</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">One to entire transaction</th><td>One class for the whole document. It comes from the store view</td></tr>
+        <tr><th scope="row">One to each row in transaction</th><td>A class for each line. It can come from the store view, a product attribute or a product category</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A location always belongs to the whole document. Create the classes and locations in QuickBooks; the store does not create them. How to use them: <a href="setup-guide.html#map-classes">Classes and Locations</a>.</p>
+  <h3 id="inventory-setting">Products, quantities and inventory</h3>
+  <ul>
+    <li><strong>Optional.</strong> By default, the store creates simple products as non-inventory items. Then you do not need this setting.</li>
+    <li>You need it when QuickBooks must count the stock and book the cost of goods. The administrator then chooses “Stocked item” in the store.</li>
+    <li>Where: Sales → Products and services. Turn on the tracking of quantity and price, and of quantity on hand.</li>
+    <li>Without it: “The QuickBooks Online company does not track inventory quantities, so the item was created as a non-inventory item.”</li>
+  </ul>
+  <div class="warn"><p><strong>Decide before the first product is sent</strong> — the type of an item in QuickBooks is hard to change later. If you turn on inventory after the start, the items that exist stay non-inventory. You can change them by hand in QuickBooks.</p></div>
+  <h3 id="custom-fields">Custom fields</h3>
+  <ul>
+    <li><strong>Optional.</strong> For a purchase order number, or another value such as a coupon code.</li>
+    <li>Where: Settings (the gear) → Custom fields → Add field. Choose the category Transaction and the sales forms: invoice and sales receipt, and the forms for refunds if they are offered.</li>
+    <li>For purchase order numbers, use the name <code>P.O. Number</code>. The store looks for exactly this name, but small and capital letters, spaces and points do not matter. The administrator can set another name.</li>
+    <li>Choose a <strong>text</strong> field. The store writes text of at most 31 characters. Longer purchase order numbers go to the memo only.</li>
+    <li>Without the field: “QuickBooks sales forms have no custom field for PO numbers that is on and has the configured name: the PO number goes to the customer memo.”</li>
+  </ul>
+  <div class="note"><p><strong>Only the first three</strong> — the store can use three fields for sales. In QuickBooks Advanced you can have more, but the store may not see them. This was not tested with a live field. After you create one, let the administrator run the company check and see whether the field is in the list.</p></div>
+  <h3 id="multicurrency">Multicurrency</h3>
+  <ul>
+    <li><strong>Optional.</strong> Only needed when documents must be in the currency that the customer paid in. Without it, foreign orders are posted in the currency of the store.</li>
+    <li>Where: Advanced → Currency → Multicurrency.</li>
+    <li>When the store is set to the order currency and Multicurrency is off, a sale stops: “The document is in EUR, but multicurrency is off in QuickBooks (home currency USD).”</li>
+    <li>A customer in QuickBooks has one currency. A buyer who pays in a second currency gets a second customer record.</li>
+  </ul>
+  <div class="danger"><p><strong>Cannot be undone</strong> — Intuit says that you cannot turn Multicurrency off, and cannot change the home currency afterwards. You also cannot go back to the plan Simple Start. Read <a href="setup-guide.html#currencies">Several currencies</a> first, and ask your accountant.</p></div>
+  <h3 id="closing-date">Closing date</h3>
+  <ul>
+    <li><strong>Optional.</strong> If a period is closed, tell QuickBooks. The store reads the date and holds each document that is dated on or before it: “The document date 2026-11-30 is inside the ledger’s closed period (books closed through 2026-11-30).” (The word “ledger” means QuickBooks.)</li>
+    <li>Where: Advanced → Accounting → Close the books. Sign in as an admin.</li>
+    <li>Choose a start date for the store that is after the closing date.</li>
+    <li>This was not tested with a real closing date. What to do with a held document: <a href="accountant-guide.html#closed-periods">Closed periods</a>.</li>
+  </ul>
+  <h3 id="after-a-change">When you change a setting later</h3>
+  <p>The store keeps a copy of your settings and lists. After a change in QuickBooks, the administrator opens <strong>Accounting Sync → Configuration → Connections</strong>, presses <strong>Test</strong> and then <strong>Refresh reference data</strong>.</p>
+
+  <h2 id="tax">Tax</h2>
+  <p>The store calculates the tax. QuickBooks gets the amount and needs a place for it. So the tax rates in QuickBooks must have the same percentage as those in the store.</p>
+  <p>First write a list of the tax rates of your store, with the percentage and the country or state. The administrator finds them in <strong>Stores → Tax Zones and Rates</strong>.</p>
+  <p><strong>Required when the store charges tax.</strong> If sales tax is not set up in QuickBooks, a sale with tax stops: “The document carries tax of 4.00, but sales tax is not set up in the QuickBooks company.” In QuickBooks, the tax functions are under <strong>All apps → Sales tax</strong> (in the United Kingdom VAT, in Australia GST).</p>
+  <h3 id="tax-us-automated">United States: automated sales tax</h3>
+  <ul>
+    <li>Set up the tax agency of <strong>every state</strong> where your store collects tax. Intuit starts with your business address and then asks for the agencies.</li>
+    <li>You do not choose tax codes in the store.</li>
+    <li>If a state is missing, the sale is posted, but QuickBooks shows no rate and a taxable amount of 0. Your tax report is then not complete.</li>
+    <li>If you use manual sales tax now, do not switch just for the store. Both ways work.</li>
+  </ul>
+  <div class="danger"><p><strong>Cannot be undone</strong> — Intuit says that after the switch to automated sales tax you cannot go back to the old one.</p></div>
+  <h3 id="tax-us-manual">United States: manual sales tax</h3>
+  <ul>
+    <li>Create a rate for each percentage that your store charges. Where a state, a county and a city charge together, create one <strong>combined rate</strong> with the same total.</li>
+    <li>One document has one rate or combined rate. The total percentage must be the same as in the store.</li>
+    <li>The store adds up only the rates that it charges on the same line, such as state and city. Products and shipping can have <strong>two separate rates of the store</strong>, both with 8 %. You need only one rate of 8 % in QuickBooks for them.</li>
+    <li>If the totals are different, for example 8 % for products and 4 % for shipping, the sale is not sent, because QuickBooks takes one rate for each document. Enter it in QuickBooks by hand, then ignore its issue. The store does not post the sale again then. A later refund of it gets the issue Sale not posted. Enter the refund by hand and ignore this issue, or choose Post refund on its own if all taxed lines of the refund have the same total rate. With daily summaries, refunds are posted separately: enter them by hand only if their own summary gets an issue.</li>
+    <li>A very small amount can have a city tax of 0.00. If the whole order is that small, Magento does not save the city rate. The order then uses the mapping of the state rate alone, so map that rate too.</li>
+    <li>If two tax rules of the store have different priorities, turn on <strong>Calculate Off Subtotal Only</strong> in both. Otherwise the store charges the second rate on top of the first, and the total does not match the combined rate in QuickBooks.</li>
+    <li>Sales without tax need nothing.</li>
+    <li>Intuit is moving companies to automated sales tax. If you do not find the manual functions, check with Intuit.</li>
+  </ul>
+  <h3 id="tax-uk-eu">United Kingdom and EU</h3>
+  <ul>
+    <li>Turn on VAT and enter your VAT number. QuickBooks then has a list of codes, for example “20.0% S”.</li>
+    <li>Check that there is a code for each rate of the store, and decide which code is right for sales without tax. Several codes have 0 %, and they go to different boxes of the return.</li>
+    <li>If a rate is missing, add it in the tax area with Add tax. A code can also be hidden: Intuit describes how to show inactive codes under Edit VAT → Edit rates.</li>
+    <li>EU countries were not tested. Reverse charge and one-stop-shop sales have no special function in the store.</li>
+  </ul>
+  <h3 id="tax-canada">Canada</h3>
+  <ul>
+    <li>Choose your province and set up GST/HST. If you also charge PST in a province, add that province. Intuit says that QuickBooks then creates the agency by itself.</li>
+    <li>Where two taxes apply together, such as GST 5 % and PST 7 %, you need <strong>one code that has both rates</strong>. The store compares each rate, not only the total.</li>
+    <li>For Quebec (QST), the pages we read do not give the steps. Check with Intuit.</li>
+  </ul>
+  <h3 id="tax-australia">Australia</h3>
+  <ul>
+    <li>Set up GST, with the accounting method and how often you lodge the BAS.</li>
+    <li>The store needs a code for 10 %, for example “GST”, and one for sales without tax, for example “GST free”.</li>
+  </ul>
+  <h3 id="same-percent">Two store rates with the same percentage</h3>
+  <p>Often a store has one rate for products and another one for shipping, both with 20 %. You do not need two codes in QuickBooks. Both store rates can use <strong>the same tax code</strong>, as long as they do not apply to the same line. The administrator chooses this code for each of the two rates.</p>
+  <p>This does not work for two rates that are added together on one line. They need a code with two rates, as in Canada, or a combined rate, as with <a href="#tax-us-manual">manual sales tax</a> in the United States.</p>
+  <h3 id="tax-messages">What you see when a code is missing</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-7">
+    <table>
+      <caption id="cap-7">Tax problems that stop a sale</caption>
+      <thead><tr><th scope="col">Message begins with</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">“No QuickBooks tax code is mapped for the Magento tax rates …”</th><td>Create the code in QuickBooks if there is none. Then choose it on the page Tax Mapping</td></tr>
+        <tr><th scope="row">“The rates of the QuickBooks tax code … do not match the Magento tax rates …”</th><td>The percentages are different. Use a code with the same rates</td></tr>
+        <tr><th scope="row">“The QuickBooks tax code … is inactive”</th><td>Make it active again, or choose another one</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Which code belongs to which rate: <a href="setup-guide.html#map-tax">Tax Mapping</a>. What this means for the books: <a href="accountant-guide.html#tax-by-region">Tax by region</a>.</p>
+
+  <h2 id="accounts">Accounts to create</h2>
+  <p>Create the accounts in <strong>All apps → Accounting → Chart of accounts → New account</strong>. The names are only examples. The <strong>type</strong> is important: the store shows an account only where its type fits.</p>
+  <p>The names of the types differ by country. This guide uses the names of the United States. In the United Kingdom, for example, Intuit writes “Cash at Bank and in Hand” for Bank, “Current Assets” for Other Current Asset, and “Current Liabilities” for Other Current Liability. In Australia, it writes “Current assets” and “Current liabilities”.</p>
+  <p>Simple Start, Essentials and Plus can have at most 250 accounts, according to Intuit’s page for the United States. If your list is long, check that there is room.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-8">
+    <table>
+      <caption id="cap-8">Accounts for sales</caption>
+      <thead><tr><th scope="col">Account (example)</th><th scope="col">Account type</th><th scope="col">What it is for</th><th scope="col">Needed?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sales of Product Income</th><td>Income. For stocked items, the detail type must be “Sales of Product Income”</td><td>Sales of products</td><td>Required. Without it: “No income account is mapped for products of these types”</td></tr>
+        <tr><th scope="row">Services</th><td>Income</td><td>Virtual and downloadable products, if you want them separate</td><td>Optional</td></tr>
+        <tr><th scope="row">Shipping Income</th><td>Income</td><td>Shipping that customers pay</td><td>Recommended. Choose it as the shipping account of QuickBooks, or for the item “Shipping”</td></tr>
+        <tr><th scope="row">Discounts Given</th><td>The account that QuickBooks uses for discounts</td><td>Discounts and coupons</td><td>When Discount is on</td></tr>
+        <tr><th scope="row">Rounding</th><td>Income or other income</td><td>Differences of at most 0.05. Also corrections that you enter on a refund, if they have no item of their own</td><td>Recommended, through the item “Rounding Adjustment”. If the Setup page creates this item, it uses the income account of your products</td></tr>
+        <tr><th scope="row">Inventory Asset</th><td>Other Current Asset, detail type Inventory</td><td>Value of the stock</td><td>Only for stocked items</td></tr>
+        <tr><th scope="row">Cost of Goods Sold</th><td>Cost of Goods Sold</td><td>Cost of the sold products</td><td>Only for stocked items</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>QuickBooks normally has “Sales of Product Income”, “Inventory Asset” and “Cost of Goods Sold” already, or adds them when they are needed. Do not rename them or make them inactive: Intuit says that QuickBooks then creates them again.</p>
+  <h3 id="clearing-accounts">Clearing accounts for card and wallet payments</h3>
+  <p>Create one account for <strong>each payment provider</strong>. It holds the money that the provider still owes you.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-9">
+    <table>
+      <caption id="cap-9">Accounts for payments</caption>
+      <thead><tr><th scope="col">Account (example)</th><th scope="col">Account type</th><th scope="col">What it is for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stripe Clearing, PayPal Clearing, Klarna Clearing …</th><td>Other Current Asset, or Bank</td><td>Sales paid with this provider. When the name has the provider and the word “Clearing”, the Setup page can propose the account by itself</td></tr>
+        <tr><th scope="row">Magento Clearing</th><td>Other Current Asset</td><td>All methods without an account of their own. The Setup page can create it with one press</td></tr>
+        <tr><th scope="row">Your bank account</th><td>Bank</td><td>Bank transfers, and the place where payouts arrive</td></tr>
+        <tr><th scope="row">PayPal Balance</th><td>Bank</td><td>Only if you post PayPal payouts. The money first stays at PayPal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Without an account, a paid sale goes to the default account of QuickBooks, usually Undeposited Funds. It is also called “Payments to deposit”.</li>
+    <li>A refund that is paid back needs an account. Without one: “The credit memo is paid back, but no deposit account is mapped for the payment method …”</li>
+    <li>Do not use Undeposited Funds for a provider with payouts. QuickBooks does not let a payout draw from it, and the payout stops.</li>
+    <li>Do not use a clearing account for anything else. See <a href="accountant-guide.html#rules-for-the-account">Rules for the account</a>.</li>
+    <li>If the account is only for a foreign currency, create it in that currency. The administrator then adds it for this currency.</li>
+  </ul>
+  <h3 id="payout-accounts">Accounts for payouts</h3>
+  <p>Only needed when the store posts the payouts of your providers. The store posts payouts only in the home currency. The accounts must be in this currency too.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-10">
+    <table>
+      <caption id="cap-10">Accounts for fees and corrections</caption>
+      <thead><tr><th scope="col">Account (example)</th><th scope="col">Account type</th><th scope="col">What it is for</th><th scope="col">Needed?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Payment Provider Fees</th><td>Expense, Other Expense or Cost of Goods Sold</td><td>Fees that the provider keeps</td><td>When a payout has fees</td></tr>
+        <tr><th scope="row">Chargebacks</th><td>Expense, Other Expense or Cost of Goods Sold</td><td>Payments that a bank took back</td><td>When it happens</td></tr>
+        <tr><th scope="row">Payout Adjustments</th><td>Expense, Other Expense or Cost of Goods Sold</td><td>Corrections, and small differences to the posted sales</td><td>Recommended. It also takes reserves and unknown money, if they have no account</td></tr>
+        <tr><th scope="row">Provider Reserve</th><td>Other Current Asset, or an expense type</td><td>Money that the provider holds back for a time</td><td>Optional</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Without one that is needed, the payout waits: “The payout of provider "stripe" needs the fee account, which is not mapped.” All fields: <a href="setup-guide.html#payout-accounts">Prepare the accounts</a>.</p>
+  <h3 id="gift-cards">Gift cards, store credit and reward points</h3>
+  <p>Only needed if your store has a module for them. For each kind you need two things in QuickBooks:</p>
+  <ol class="steps">
+    <li>An account of the type <strong>Other Current Liability</strong> (or Long Term Liability), for example “Gift Card Liability”. It is money that you owe your customers.</li>
+    <li>A <strong>service item</strong>, for example “Gift Card”, with this liability account in the field for the income account. If QuickBooks does not offer the account there, check with Intuit.</li>
+  </ol>
+  <p>Without the item, a sale that uses a gift card stops: “… has a liability total (…), but no liability item is mapped for it.”</p>
+  <h3 id="terms-receivables">Open invoices and payment terms</h3>
+  <ul>
+    <li><strong>Receivables:</strong> you do not choose an account in the store. QuickBooks books open invoices to its own receivables account.</li>
+    <li><strong>Terms:</strong> optional. For sales on terms, check that QuickBooks has the terms you give, for example Net 14 or Net 30. The list is under Settings (the gear) → All lists → Terms.</li>
+    <li>Without a term, the invoice is due on its own date. An inactive term stops the sale: “the payment term … is inactive in the ledger”.</li>
+    <li><strong>Payment methods:</strong> optional. The names Credit Card, Check (or Cheque), Bank Transfer and Cash on Delivery are recognised by the Setup page.</li>
+  </ul>
+
+  <h2 id="lists">Customers, products and services</h2>
+  <h3 id="created-by-the-store">What the store creates by itself</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-11">
+    <table>
+      <caption id="cap-11">Records that the store finds or creates</caption>
+      <thead><tr><th scope="col">Record</th><th scope="col">How the store finds yours</th><th scope="col">When there is none</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Customer</th><td>By email address. The same name alone is not enough</td><td>Creates a customer</td></tr>
+        <tr><th scope="row">Guest</th><td>By email address, as for a customer</td><td>Creates one customer for each guest, or uses one shared customer “Web guest”. This is a setting</td></tr>
+        <tr><th scope="row">Customer for daily summaries</th><td>By name</td><td>Creates “Daily Sales”</td></tr>
+        <tr><th scope="row">Product</th><td>By SKU (article number). Then by name, if your item has no SKU</td><td>Creates an item</td></tr>
+        <tr><th scope="row">“Shipping”, “Rounding Adjustment”, “Magento Clearing”</th><td>By name</td><td>Creates each one when you press its button on the Setup page</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The store does not create tax codes, classes, locations, terms, payment methods or other accounts.</p>
+  <h3 id="create-first">What to create first</h3>
+  <ul>
+    <li><strong>An item for deleted products</strong>, recommended. Create a service or non-inventory item, for example “Deleted Product”, with your income account. The Setup page asks for it but does not create it. Without it, a sale stops when its product was deleted in the store before it was posted.</li>
+    <li><strong>Items for gift cards</strong>, if you use them. See <a href="#gift-cards">above</a>.</li>
+    <li><strong>One item for each income account</strong>, only if daily summaries show one line for each account. See <a href="setup-guide.html#summaries">Daily summaries</a>.</li>
+    <li>You do not have to enter your products or customers.</li>
+  </ul>
+  <p>Where: All apps → Sales &amp; Get Paid → Products &amp; services → New. Bundles and inventory items cannot be used for these special items.</p>
+  <h3 id="name-conflicts">Avoid name conflicts</h3>
+  <ul>
+    <li><strong>Fill in SKU and email.</strong> If your items in QuickBooks have the same SKU as in the store, the store uses them. The same is true for the email address of a customer. If your customer has no email address in QuickBooks, the store creates a second one, for example “Jane Doe (jane@example.com)”.</li>
+    <li><strong>Remove doubles.</strong> If two customers have the same email, or two items the same SKU, the store does not guess. It opens an issue: “QuickBooks Online has 2 customers with this email address. Merge or change the duplicates in QuickBooks Online, then retry.”</li>
+    <li><strong>One name, one record.</strong> In QuickBooks, a customer, a supplier and an employee cannot have the same name. If a buyer is also your supplier, the store tries other names for the customer. If all are taken: “All … name candidates are already used in QuickBooks Online by other records”.</li>
+    <li><strong>Keep three names free</strong>, or use them for the right thing: “Shipping” and “Rounding Adjustment” (service items), and “Magento Clearing” (an account of the type Other Current Asset). If another kind of record has the name: “QuickBooks Online has a record named "Shipping" already that cannot be used here …” Rename it, or choose a record yourself.</li>
+    <li><strong>Names of items</strong> have at most 100 characters. The store cuts longer names and takes out colons.</li>
+  </ul>
+  <div class="warn"><p><strong>Merging cannot be undone</strong> — Intuit says that merging customers or accounts is permanent. Ask your accountant before you merge doubles.</p></div>
+
+  <h2 id="cannot-be-undone">Settings that are hard or impossible to undo</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-12">
+    <table>
+      <caption id="cap-12">Think twice before you do this</caption>
+      <thead><tr><th scope="col">What you do</th><th scope="col">What Intuit says, or what the store does</th><th scope="col">Advice</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Turn on Multicurrency</th><td>It cannot be turned off. The home currency is then fixed too</td><td>Leave it off until you need it</td></tr>
+        <tr><th scope="row">Switch to automated sales tax (United States)</th><td>You cannot go back to the old sales tax</td><td>Ask your accountant. The store works with both</td></tr>
+        <tr><th scope="row">Turn on VAT (United Kingdom)</th><td>It cannot be turned off</td><td>Only if you are registered, or will be</td></tr>
+        <tr><th scope="row">Turn on GST (Australia)</th><td>It cannot be turned off</td><td>The same</td></tr>
+        <tr><th scope="row">Set up sales tax in another country</th><td>The pages we read do not say</td><td>Check with Intuit first</td></tr>
+        <tr><th scope="row">Create a product as an inventory item</th><td>Its type cannot simply be changed. Intuit’s way is to bring the quantity to 0, make the item inactive and create a new one</td><td>Decide on stock before the first product is sent</td></tr>
+        <tr><th scope="row">Create a customer in a currency</th><td>A customer keeps its currency. For another one you need a new record</td><td>Do not create foreign customers before you have decided on currencies</td></tr>
+        <tr><th scope="row">Create an account</th><td>It cannot be deleted, only made inactive or merged</td><td>Agree on the names first</td></tr>
+        <tr><th scope="row">Merge customers or accounts</th><td>Permanent</td><td>Merge only real doubles</td></tr>
+        <tr><th scope="row">Change to a smaller plan</th><td>You first have to remove classes, locations or inventory that the plan does not have</td><td>Choose the plan before the start</td></tr>
+        <tr><th scope="row">Post the test sale on the Setup page</th><td>A sale of 1.00 for a customer “Magento test”. It is voided at once, but the voided document stays</td><td>Expected. Tell your accountant</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="final-checklist">Final checklist</h2>
+  <p>Go through this list with your accountant. You can leave out the lines that do not concern you.</p>
+  <h3 id="check-always">For everybody</h3>
+  <ul>
+    <li>The plan has the functions you want.</li>
+    <li>You know which admin will sign in to connect the store.</li>
+    <li>The home currency is the base currency of the store.</li>
+    <li>Custom transaction numbers, Shipping and Discount are set the way you want them.</li>
+    <li>“Automatically apply credits” is off.</li>
+    <li>Sales tax is set up. There is a code or rate for each tax rate of the store, and you know the code for sales without tax.</li>
+    <li>There is an income account for products, and one for shipping.</li>
+    <li>There is a clearing account for each payment provider.</li>
+    <li>There is an item for deleted products.</li>
+    <li>Double customers and items are cleaned up.</li>
+    <li>The closing date is right. The first day for the store is after it.</li>
+  </ul>
+  <h3 id="check-optional">Only if you use it</h3>
+  <ul>
+    <li>Sales on terms: the payment terms exist.</li>
+    <li>Payouts: the accounts for fees, chargebacks and adjustments exist.</li>
+    <li>Gift cards or store credit: a liability account and a service item exist.</li>
+    <li>Classes and locations: the tracking is on, and the records exist.</li>
+    <li>Stock: inventory tracking is on, and the three accounts exist.</li>
+    <li>Purchase order numbers: the custom field exists.</li>
+    <li>Foreign currencies: your accountant agrees to Multicurrency.</li>
+  </ul>
+  <h3 id="next-step">The next step</h3>
+  <div class="ok"><p><strong>Ready</strong> — give the list of accounts and tax codes to your administrator. The setup starts with <a href="setup-guide.html#prepare">Prepare</a> in the setup guide. If the modules are installed already, go to <a href="setup-guide.html#wizard">the Setup page</a>.</p></div>
+  <p>Start with a sandbox company if you can: a free test company at Intuit. You then see how the documents look before they are in your real books.</p>
+
+  <h2 id="sources">Sources</h2>
+  <p>These help pages of Intuit were read on 2026-12-23. The links need an internet connection.</p>
+  <ul>
+    <li>Plans: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/intuit-billing-updates/upgrade-downgrade-quickbooks-online-subscription/L7LN5zzbs_US_en_US">change your plan</a> (also for <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/intuit-billing-updates/upgrade-downgrade-quickbooks-online-subscription/L7LN5zzbs_GB_en_GB">the United Kingdom</a>, <a href="https://quickbooks.intuit.com/learn-support/en-ca/help-article/intuit-billing-updates/upgrade-downgrade-quickbooks-online-subscription/L7LN5zzbs_CA_en_CA">Canada</a> and <a href="https://quickbooks.intuit.com/learn-support/en-au/help-article/intuit-billing-updates/upgrade-downgrade-quickbooks-online-subscription/L7LN5zzbs_AU_en_AU">Australia</a>), <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/intuit-subscriptions/learn-usage-limits-quickbooks-online/L6THMltE4_US_en_US">usage limits</a>, <a href="https://quickbooks.intuit.com/pricing/">plans and prices</a></li>
+    <li>Apps: <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/mobile-apps/connect-app/L1L5cXGvI_GB_en_GB">who can connect an app</a></li>
+    <li>Countries: <a href="https://quickbooks.intuit.com/fr/communication/">the end of QuickBooks in France</a> (in French)</li>
+    <li>Sales forms: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customize-forms/customize-invoices-estimates-sales-receipts-online/L57kKA6b6_US_en_US">fields of the sales forms</a>, <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/customise-forms/change-invoice-number-sales-forms/L9KLFfphX_GB_en_GB">transaction numbers</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/service-items/add-discount-invoice-sales-receipt-quickbooks/L3VyP6cwJ_US_en_US">discounts</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/customize-forms/add-custom-fields-sales-forms-purchase-orders/L6saJYHdg_US_en_US">custom fields</a></li>
+    <li>Advanced settings: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/class-list/track-transactions-class/L927QQfNV_US_en_US">classes</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/track-location/set-use-location-tracking/L2raFkEBC_US_en_US">locations</a>, <a href="https://quickbooks.intuit.com/learn-support/en-global/help-article/multicurrency/set-use-multicurrency-quickbooks-online/L5krkKQi8_ROW_en">multicurrency</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/close-books/close-books-quickbooks-online/L59LelyPM_US_en_US">closing the books</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/manage-invoices/fix-paid-bills-invoices-appearing-open-transactions/L84ewq4jp_US_en_US">automatic credits</a>, <a href="https://quickbooks.intuit.com/learn-support/en-ca/help-article/customer-company-settings/set-advanced-account-settings/L4Dw2ATRQ_CA_en_CA">shipping and discount account</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/send-invoice-reminders-automatically-manually/L84cQjpxo_US_en_US">reminders</a></li>
+    <li>Tax: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/sales-taxes/set-use-automated-sales-tax-quickbooks-online/L4Lx8eL7V_US_en_US">automated sales tax</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/set-sales-taxes/switch-automated-sales-tax-quickbooks-online/L87dC3KrS_US_en_US">the switch to it</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/sales-taxes/set-sales-tax-quickbooks-online/L2uNuHuYS_US_en_US">manual sales tax</a>, <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/electronic-filing/set-edit-vat-settings-codes-rates/L2rRgKHlQ_GB_en_GB">VAT</a> and <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/value-added-tax/turn-vat-quickbooks-online/L9YO8ZvPA_GB_en_GB">turning VAT off</a>, <a href="https://quickbooks.intuit.com/learn-support/en-ca/help-article/sales-taxes/set-use-sales-tax-quickbooks-online/L4Lx8eL7V_CA_en_CA">Canada</a> and <a href="https://quickbooks.intuit.com/learn-support/en-ca/help-article/sales-taxes/set-collect-sales-tax-quickbooks-online/L1Nu6wYj7_CA_en_CA">PST</a>, <a href="https://quickbooks.intuit.com/learn-support/en-au/help-article/tax-return/set-gst-bas-quickbooks-online/L70qhnB9K_AU_en_AU">GST and BAS</a> and <a href="https://quickbooks.intuit.com/learn-support/en-au/help-article/set-sales-taxes/edit-gst-settings-quickbooks-online/L2Yt4K5G5_AU_en_AU">GST settings</a></li>
+    <li>Lists: <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/chart-accounts/add-account-chart-accounts-quickbooks-online/L0mCv3AKn_US_en_US">add an account</a>, <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/chart-accounts/understanding-detail-types-quickbooks-online/L9IuTxhDc_GB_en_GB">account types in the United Kingdom</a> and <a href="https://quickbooks.intuit.com/learn-support/en-au/help-article/accounting-bookkeeping/set-chart-accounts-using-quickbooks-online/L8cVpsWi7_AU_en_AU">Australia</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/delete-account-chart-accounts-quickbooks-online/L0KFpdIeu_US_en_US">make an account inactive</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/chart-accounts/manage-default-special-accounts-chart-accounts/L3WvLaIfa_US_en_US">default accounts</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/small-business-processes/add-product-service-items-quickbooks-online/L9yEFWaNM_US_en_US">products and services</a>, <a href="https://quickbooks.intuit.com/learn-support/en-global/help-article/stock-management/set-track-inventory-quickbooks-online/L22FZLBGN_ROW_en">inventory</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/list-management/change-product-service-item-types-quickbooks/L9C6adXDc_US_en_US">item types</a>, <a href="https://quickbooks.intuit.com/learn-support/en-uk/help-article/list-management/error-name-supplied-already-exists-another-already/L1WHjwNAJ_GB_en_GB">names already in use</a>, <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/manage-customers/merge-duplicate-accounts-customers-vendors-online/L5AOyW9kw_US_en_US">merging accounts</a> and <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/manage-customers/merge-duplicate-customers-quickbooks-online/L6s6B3PQd_US_en_US">customers</a></li>
+  </ul>
+  <p>Other guides: <a href="index.html">start page</a> · <a href="setup-guide.html">setup guide</a> · <a href="accountant-guide.html">accountant guide</a> · <a href="store-owner-guide.html">store owner guide</a></p>
+
+</main>
+
+<footer class="meta">
+  <p>Muon Accounting Sync 1.0.0 · checked against the code and Intuit’s help pages on 2026-12-23</p>
+</footer>
+
+</body>
+</html>

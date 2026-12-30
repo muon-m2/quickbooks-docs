@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- charset MUST stay first: these guides are opened over file://, where a
+     missing charset renders every em dash as "â€”". -->
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Sync: settings reference</title>
+<style>
+/* MUON-DOC-STYLE:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical stylesheet
+   Source of truth. Inline this file into every generated guide's <style>
+   block; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Visual system: system font stacks (no web-font request; works offline);
+   code in the locally installed Nordwand Mono, falling back to Cascadia Code / Consolas
+   Colour: the MUON brand, "Spark and Night" (final logo direction). Spark: ink
+   #0A0A0A and blue #2F5BFF on white. Night: white and cyan #4FD1FF on navy
+   #0B1026. Every text and code-token colour clears 4.5:1 on its own ground in
+   light, dark and print. --logo-mark is the bar-M mark in the theme's colours.
+   ========================================================================== */
+
+:root {
+  /* ground + ink — Spark */
+  --ground:#FFFFFF;
+  --surface:#F7F8FC;
+  --surface-2:#EEF1F8;
+  --code-bg:#F3F5FA;
+  --ink:#0A0A0A;
+  --ink-2:#3A3A3A;
+  --muted:#5B6070;
+  --rule:#D8DCE6;
+  --rule-soft:#E8EBF2;
+
+  /* brand — Spark blue; semantic colours stay distinct from it */
+  --accent:#2F5BFF;
+  --accent-deep:#2443D6;    --accent-soft:rgba(47,91,255,.09);
+  --info:#00708F;      --info-soft:rgba(0,112,143,.09);
+  --warn:#8A5A00;      --warn-soft:rgba(138,90,0,.11);
+  --danger:#B3261E;    --danger-soft:rgba(179,38,30,.09);
+  --ok:#1E7A46;        --ok-soft:rgba(30,122,70,.10);
+
+  /* code tokens — stored by `make docs-style` (bin/docs-highlight.mjs) or emitted by
+     doc-behavior.js. Every one clears 4.5:1 on --code-bg: tightest light 4.9 (str), dark 6.8 (comment), print 7.1. */
+  --tok-comment:#5B6070;  --tok-punct:#5B6070;
+  --tok-str:#1E7A46;      --tok-num:#B3401E;
+  --tok-key:#2443D6;      --tok-fn:#00708F;
+  --tok-cls:#6A3FC8;      --tok-tag:#2443D6;
+  --tok-attr:#8A5A00;     --tok-opt:#8A5A00;
+  --tok-var:#A3326E;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Nordwand Mono",ui-monospace,SFMono-Regular,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+
+  /* tells the UA to theme its own chrome: focus rings, scrollbars, selection */
+  color-scheme:light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0B1026;
+    --surface:#111836;
+    --surface-2:#18204A;
+    --code-bg:#070B1C;
+    --ink:#F4F6FC;
+    --ink-2:#C9CEE6;
+    --muted:#9AA2C6;
+    --rule:#2A3360;
+    --rule-soft:#1C2448;
+    --accent:#4FD1FF;
+    --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+    --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+    --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+    --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+    --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+    --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+    --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+    --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+    --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+    --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+    --tok-var:#FF8FC8;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:#0B1026;
+  --surface:#111836;
+  --surface-2:#18204A;
+  --code-bg:#070B1C;
+  --ink:#F4F6FC;
+  --ink-2:#C9CEE6;
+  --muted:#9AA2C6;
+  --rule:#2A3360;
+  --rule-soft:#1C2448;
+  --accent:#4FD1FF;
+  --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+  --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+  --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+  --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+  --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+  --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+  --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+  --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+  --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+  --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+  --tok-var:#FF8FC8;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* --- page ---------------------------------------------------------------- */
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:clamp(2.25rem,5vw,4rem) clamp(1.1rem,4vw,2.5rem) 5rem;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* One column, one left edge. Code, tables, diagrams and figures fill it (up to
+   1280px on a wide screen); prose keeps the reading measure (p/ul 90ch, lede
+   75ch, callouts 94ch), so lines stay readable while wide blocks stop scrolling. */
+main, .wrap { max-width:1280px; margin:0 auto; }
+
+/* --- headings ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family:var(--display);
+  color:var(--ink);
+  text-wrap:balance;
+  margin:0;
+}
+h1 { font-weight:700; font-size:clamp(2rem,5vw,2.9rem); line-height:1.05; letter-spacing:-.028em; }
+h2 {
+  font-weight:700; font-size:1.42rem; line-height:1.2; letter-spacing:-.016em;
+  margin:3rem 0 .9rem; padding-top:1.3rem; border-top:1px solid var(--rule);
+}
+h3 { font-weight:600; font-size:1.08rem; letter-spacing:-.006em; margin:2rem 0 .55rem; }
+/* the masthead already closes with a rule — don't stack a second one under it */
+.hero + h2, h2:first-child { border-top:0; padding-top:0; margin-top:2.25rem; }
+h4 { font-weight:600; font-size:.95rem; letter-spacing:-.002em; margin:1.5rem 0 .4rem; }
+
+/* --- masthead ------------------------------------------------------------ */
+
+.eyebrow, .crumb {
+  font-family:var(--mono);
+  font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  margin:0 0 .55rem;
+}
+.crumb a { color:var(--muted); }
+/* MUON bar-M mark before the masthead eyebrow, in the theme's colours (--logo-mark).
+   Pure CSS: no markup to author, no script, and empty content is not announced. */
+.hero .eyebrow::before {
+  content:""; display:inline-block;
+  width:20px; height:20px; margin-right:.55rem; vertical-align:-6px;
+  background:var(--logo-mark) center / contain no-repeat;
+}
+.hero {
+  display:flow-root;   /* contains the .theme-switch float */
+  padding-bottom:1.6rem; border-bottom:1px solid var(--ink); margin-bottom:2.25rem;
+}
+.lede, .lead {
+  font-size:1.14rem; color:var(--ink-2);
+  max-width:75ch; margin:1rem 0 0;
+}
+.sub { font-size:.95rem; color:var(--muted); margin:.35rem 0 0; }
+
+/* --- theme switch ---------------------------------------------------------
+   Built by doc-behavior.js, never authored into a guide — so it exists only
+   when JS ran, and a reader with JS off gets no dead control instead of a
+   button that does nothing. Floats top-right of the masthead; the eyebrow
+   flows alongside it, and long headings wrap around rather than collide.   */
+
+.theme-switch {
+  float:right;
+  display:flex;
+  margin:0 0 .6rem 1.25rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.theme-switch button {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  /* all-small-caps, never text-transform — the latter rewrites the accessible
+     name, so these would announce as "LIGHT"/"SYSTEM"/"DARK" (see rule 6). */
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  background:none;
+  border:0; border-left:1px solid var(--rule);
+  padding:.36em .72em .3em;
+  line-height:1.4;
+  cursor:pointer;
+}
+.theme-switch button:first-child { border-left:0; }
+.theme-switch button:hover { color:var(--ink); }
+.theme-switch button[aria-pressed="true"] { color:var(--accent); background:var(--accent-soft); }
+.theme-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* --- prose --------------------------------------------------------------- */
+
+/* Reading measure: 90ch (lede 75ch, callouts 94ch) in the 1280px column. */
+/* No word may push the page wide (WCAG 1.4.10 reflow at 320px): a long module
+   name in a link or heading breaks only when it cannot fit on a line. */
+main { overflow-wrap:break-word; }
+/* Images never wider than the column, figure or not. */
+main img { max-width:100%; height:auto; }
+p { margin:1rem 0; max-width:90ch; }
+ul, ol { margin:1rem 0; padding-left:1.4rem; max-width:90ch; }
+li { margin:.35em 0; color:var(--ink-2); }
+li::marker { color:var(--muted); }
+p, li { color:var(--ink-2); }
+strong { font-weight:600; color:var(--ink); }
+hr, .rule { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* Scroll containers take keyboard focus (Chrome does it for free, other engines
+   need tabindex="0"). The UA ring is ~1:1 on the dark ground, so paint our own. */
+pre:focus-visible, .scroll:focus-visible, .table-wrap:focus-visible,
+.figbox:focus-visible, .mermaid:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+.steps { counter-reset:step; list-style:none; padding-left:0; }
+.steps > li {
+  counter-increment:step; position:relative;
+  padding-left:2.1rem; margin:.85em 0;
+}
+.steps > li::before {
+  content:counter(step);
+  position:absolute; left:0; top:.12em;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  color:var(--accent);
+  border:1px solid var(--accent); border-radius:2px;
+  min-width:1.45rem; padding:.1em 0;
+  text-align:center;
+}
+
+.toc, .links { list-style:none; padding-left:0; }
+.toc li, .links li { margin:.3em 0; }
+
+/* --- code ---------------------------------------------------------------- */
+
+code {
+  font-family:var(--mono); font-size:.82em; font-weight:400;
+  background:var(--surface-2); color:var(--ink);
+  padding:.1em .34em; border-radius:2px;
+  /* A long identifier must break rather than push the page wide (WCAG 1.4.10).
+     break-word, not anywhere: it moves a name to the next line whole and splits
+     it only when it cannot fit on a line at all (anywhere, or word-break:
+     break-word, split names mid-word where they would have fitted, and
+     squeezed table columns). */
+  overflow-wrap:break-word;
+}
+pre {
+  background:var(--code-bg);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1rem 1.1rem;
+  margin:1.3rem 0;
+  overflow-x:auto;
+  font-family:var(--mono); font-size:.82rem; line-height:1.6;
+  color:var(--ink);
+}
+/* inside a <pre> the block scrolls instead — never break the listing */
+pre code { background:none; padding:0; font-size:inherit; color:inherit;
+           overflow-wrap:normal; word-break:normal; }
+kbd {
+  font-family:var(--mono); font-size:.76em;
+  border:1px solid var(--rule); border-bottom-width:2px; border-radius:3px;
+  padding:.1em .4em; background:var(--surface);
+}
+
+/* Syntax colour is opt-in per block — <pre><code class="lang-xml"> — and
+   doc-behavior.js leaves a listing with no lang-* class completely alone.
+   Colour is decorative here: it never carries meaning the code doesn't
+   already state, so a reader who can't see it loses nothing (WCAG 1.4.1). */
+.tok-comment { color:var(--tok-comment); font-style:italic; }
+.tok-punct   { color:var(--tok-punct); }
+.tok-str     { color:var(--tok-str); }
+.tok-num     { color:var(--tok-num); }
+.tok-key     { color:var(--tok-key); font-weight:500; }
+.tok-fn      { color:var(--tok-fn); }
+.tok-cls     { color:var(--tok-cls); }
+.tok-tag     { color:var(--tok-tag); }
+.tok-attr    { color:var(--tok-attr); }
+.tok-opt     { color:var(--tok-opt); }
+.tok-var     { color:var(--tok-var); }
+
+/* Micro-labels (eyebrow, captions, Contents, callout labels, badges, buttons)
+   are 12px minimum (.75rem) with at most .04em tracking: readable small caps. */
+
+/* --- tables -------------------------------------------------------------- */
+
+.scroll, .table-wrap { overflow-x:auto; margin:1.3rem 0; }
+table {
+  border-collapse:collapse; width:100%; min-width:520px;
+  font-size:.94rem; font-variant-numeric:tabular-nums;
+  margin:1.3rem 0;
+}
+.scroll table, .table-wrap table { margin:0; }
+caption {
+  caption-side:top; text-align:left;
+  font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.04em; font-variant-caps:all-small-caps; color:var(--muted);
+  padding-bottom:.65rem;
+}
+th {
+  text-align:left; vertical-align:bottom;
+  font-family:var(--display); font-weight:600;
+  font-size:.78rem; letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  padding:0 1rem .5rem 0;
+  border-bottom:1px solid var(--ink);
+}
+td {
+  padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top; color:var(--ink-2);
+}
+td:first-child { color:var(--ink); }
+th:last-child, td:last-child { padding-right:0; }
+/* A row header (<th scope="row"> leading a body row) is content, not a column
+   label: body size and case, the row's own thin rule, bold to mark the row. */
+tbody th[scope="row"] {
+  font-family:inherit; font-size:inherit; letter-spacing:normal;
+  font-variant-caps:normal; font-weight:600; color:var(--ink);
+  vertical-align:top; padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+/* Header row: a full-width rule above as well as below. On every cell of the
+   header row (thead, or a leading all-th row), never a lone th, so the line
+   always spans the table. */
+thead > tr:first-child > th,
+table > tbody:first-child > tr:first-child:not(:has(> td)) > th {
+  border-top:1px solid var(--ink); padding-top:.5rem;
+}
+
+/* --- callouts ------------------------------------------------------------
+   Base first, colour modifiers after, so `class="note warn"` resolves to warn
+   on source order without a specificity war.                                */
+
+.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout {
+  margin:1.4rem 0;
+  padding:.95rem 1.1rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--ink-2);
+  max-width:94ch;
+}
+.note > :first-child, .warn > :first-child, .danger > :first-child,
+.ok > :first-child, .bad > :first-child, .callout > :first-child { margin-top:0; }
+.note > :last-child, .warn > :last-child, .danger > :last-child,
+.ok > :last-child, .bad > :last-child, .callout > :last-child { margin-bottom:0; }
+
+/* Links and menu paths on a tinted callout use --accent-deep: the brand blue reaches only
+   4.4:1 on the light warn/danger tints (needs 4.5). Same as --accent in dark. */
+:is(.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout) :is(a, .path) { color:var(--accent-deep); }
+.note { border-color:var(--info); background:var(--info-soft); }
+.note strong, .note .callout__label { color:var(--info); }
+
+.ok, .good, .callout--good { border-color:var(--ok); background:var(--ok-soft); }
+.ok strong, .good strong, .callout--good strong,
+.ok .callout__label, .good .callout__label { color:var(--ok); }
+
+.warn, .callout--warn { border-color:var(--warn); background:var(--warn-soft); }
+.warn strong, .callout--warn strong,
+.warn .callout__label, .callout--warn .callout__label { color:var(--warn); }
+
+.danger, .stop, .crit, .bad, .callout--stop {
+  border-color:var(--danger); background:var(--danger-soft);
+}
+.danger strong, .stop strong, .crit strong, .bad strong, .callout--stop strong,
+.danger .callout__label, .callout--stop .callout__label { color:var(--danger); }
+
+.callout__label {
+  display:block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  margin-bottom:.4rem;
+}
+
+/* --- cards + grids ------------------------------------------------------- */
+
+.card, .sheet, .shell {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.15rem 1.25rem;
+}
+.card > :first-child, .sheet > :first-child { margin-top:0; }
+.card > :last-child, .sheet > :last-child { margin-bottom:0; }
+
+.cards, .grid, .grid2, .cols, .compare {
+  display:grid; gap:1rem; margin:1.4rem 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.grid2, .compare { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.column { min-width:0; }
+
+/* --- inline marks -------------------------------------------------------- */
+
+.path, .mono {
+  font-family:var(--mono); font-size:.82em;
+  color:var(--accent);
+  /* long Magento paths must reflow at 320px (WCAG 1.4.10), not push the page
+     wide; split only when a path cannot fit on a line (see code) */
+  overflow-wrap:break-word;
+}
+.mono { color:var(--ink); }
+.muted { color:var(--muted); }
+.mark { background:var(--accent-soft); padding:.05em .25em; border-radius:2px; }
+
+/* :not(pre *): a browser-side highlighter (Prism emits class="token tag") must
+   never turn code into badges. */
+:is(.chip, .tag, .pill, .badge):not(pre *) {
+  display:inline-block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  padding:.22em .5em .18em;
+  border:1px solid var(--rule); border-radius:2px;
+  color:var(--muted); white-space:nowrap; vertical-align:.08em;
+}
+.chip-os, .chip-ok { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.chip-ee, .chip-warn { color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+.chip-bad { color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+
+.num { font-family:var(--mono); font-size:.82em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.v { font-family:var(--mono); font-size:.82em; color:var(--ok); }
+.v-hit { color:var(--ok); }
+.v-none, .v-miss { color:var(--muted); }
+.v-bad { color:var(--danger); }
+
+/* --- media --------------------------------------------------------------- */
+
+figure { margin:1.7rem 0; display:flex; flex-direction:column; gap:.75rem; }
+figure img, .shot, .mock {
+  max-width:100%; height:auto; display:block;
+  border:1px solid var(--rule); border-radius:3px;
+  background:var(--surface);
+}
+figcaption { font-size:.9rem; color:var(--muted); max-width:80ch; margin:0; }
+svg { max-width:100%; height:auto; }
+.mermaid { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:1rem; overflow-x:auto; }
+
+/* --- diagrams -------------------------------------------------------------
+   Hand-authored inline SVG. Neutral marks use currentColor so they follow the
+   theme; --accent is reserved for the one element carrying the claim.
+   Marker ids must be unique per page.                                        */
+
+.figbox {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.5rem 1.25rem;
+  overflow-x:auto;
+}
+.dgm { display:block; width:100%; max-width:720px; height:auto; margin:0 auto; color:var(--ink-2); }
+.dgm .box       { fill:var(--surface-2); stroke:currentColor; stroke-opacity:.32; stroke-width:1; }
+.dgm .box-hl    { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+.dgm .box-ghost { fill:none; stroke:var(--accent); stroke-width:1.2; stroke-dasharray:5 4; }
+.dgm .t         { font-family:var(--display); font-size:13px; font-weight:600; fill:var(--ink); }
+.dgm .t-a       { fill:var(--accent); }
+.dgm .s         { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .edge      { stroke:currentColor; stroke-opacity:.5; stroke-width:1.2; fill:none; }
+.dgm .edge-a    { stroke:var(--accent); stroke-width:1.4; stroke-dasharray:5 4; fill:none; }
+.dgm .lbl       { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .lbl-a     { fill:var(--accent); }
+.dgm .head-n    { fill:currentColor; fill-opacity:.5; }
+.dgm .head-a    { fill:var(--accent); }
+
+/* --- copy buttons -------------------------------------------------------------
+   Built by doc-behavior.js around each listing (.codebox > pre + .copy-btn);
+   absent without script. Sits in the listing's top-right corner and does not
+   scroll with a wide listing. The wrapper carries the listing's vertical margin
+   and the pre has none: a pre margin would collapse through .codebox (no border
+   or padding), so an offset based on it put the button 1.3rem too low. */
+.codebox { position:relative; margin:1.3rem 0; }
+.codebox > pre { margin:0; }
+.copy-btn {
+  position:absolute; top:.45rem; right:.45rem;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); background:var(--surface);
+  border:1px solid var(--rule); border-radius:3px;
+  padding:.2em .6em .15em; line-height:1.5; cursor:pointer;
+  opacity:.85;
+}
+.copy-btn:hover, .copy-btn:focus-visible { opacity:1; color:var(--accent); border-color:var(--accent); }
+.copy-btn[data-state="ok"] { color:var(--ok); border-color:var(--ok); opacity:1; }
+.copy-btn[data-state="fail"] { color:var(--danger); border-color:var(--danger); opacity:1; }
+/* keep the first line of code clear of the button */
+.codebox > pre { padding-right:5.5rem; }
+.copy-status {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+/* --- contents sidebar ---------------------------------------------------------
+   <nav class="toc-side"> is generated by bin/docs-style.sh from the h2/h3
+   headings. Narrow screens: an inline list under the masthead. From 1180px: a
+   sticky sidebar left of the column, always on screen. CSS only, no script.
+   The nav keeps zero height in the flow (its list overflows into main's left
+   padding), so sticky holds it for the whole page without pushing content. */
+:root { --side:15rem; --side-gap:2.5rem; }
+.toc-side { margin:0 0 2rem; font-family:var(--display); }
+.toc-title {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); margin:0 0 .5rem; max-width:none;
+}
+.toc-side ul { list-style:none; margin:0; padding:0; max-width:none; }
+.toc-side li { margin:0; }
+.toc-side ul ul { padding-left:.9rem; border-left:1px solid var(--rule-soft); margin:.1rem 0 .35rem .15rem; }
+.toc-side a {
+  display:block; padding:.22rem .5rem; border-radius:3px;
+  font-size:.9rem; line-height:1.35; color:var(--ink-2); text-decoration:none;
+}
+.toc-side ul ul a { font-size:.84rem; color:var(--muted); }
+.toc-side a:hover { color:var(--accent); background:var(--accent-soft); }
+.toc-side a[aria-current="true"] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+@media (min-width:1180px) {
+  main:has(> .toc-side) {
+    box-sizing:border-box;
+    max-width:calc(1280px + var(--side) + var(--side-gap));
+    padding-left:calc(var(--side) + var(--side-gap));
+  }
+  main > .toc-side {
+    position:sticky; top:1.5rem; z-index:1;
+    height:0; margin:0 0 0 calc(-1 * (var(--side) + var(--side-gap)));
+    width:var(--side);
+  }
+  main > .toc-side > ul {
+    max-height:calc(100vh - 5rem); overflow-y:auto; overscroll-behavior:contain;
+  }
+  /* headings scrolled to from the sidebar land below the top edge */
+  main h2[id], main h3[id] { scroll-margin-top:1.5rem; }
+}
+
+/* --- footer -------------------------------------------------------------- */
+
+.meta, footer {
+  margin-top:3.5rem; padding-top:1.1rem;
+  border-top:1px solid var(--rule);
+  font-size:.85rem; color:var(--muted);
+}
+.meta p, footer p { color:var(--muted); }
+
+/* --- print --------------------------------------------------------------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2:var(--ink);
+    --muted:#40444F;
+    --rule:#7C8296; --rule-soft:#7C8296;
+  }
+  a { text-decoration-thickness:2px; }
+  a:focus-visible { outline-width:3px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0;
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] { --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0; }
+}
+
+@media print {
+  /* a dark-mode OS otherwise prints dark-theme ink onto this white ground */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --ground:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F1F1;
+    --code-bg:#F5F5F5;
+    --ink:#000000;
+    --ink-2:#1A1A1A;
+    --muted:#4A4A4A;
+    --rule:#B0B0B0;
+    --rule-soft:#D4D4D4;
+    --accent:#1F3FCC;
+    --accent-deep:#1F3FCC;    --accent-soft:rgba(31,63,204,.09);
+    --info:#005A73;      --info-soft:rgba(0,90,115,.09);
+    --warn:#6E4800;      --warn-soft:rgba(110,72,0,.11);
+    --danger:#8F1E18;    --danger-soft:rgba(143,30,24,.09);
+    --ok:#175F37;        --ok-soft:rgba(23,95,55,.10);
+    --tok-comment:#4A4A4A;  --tok-punct:#4A4A4A;
+    --tok-str:#175F37;      --tok-num:#8F3318;
+    --tok-key:#1F3FCC;      --tok-fn:#005A73;
+    --tok-cls:#5530A6;      --tok-tag:#1F3FCC;
+    --tok-attr:#6E4800;     --tok-opt:#6E4800;
+    --tok-var:#842858;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+    color-scheme:light;
+  }
+  .theme-switch, .toc-side, .copy-btn { display:none; }
+  body { background:#fff; color:#000; padding:0; font-size:11pt; }
+  h2 { break-after:avoid; }
+  pre, table, figure, .note, .warn, .danger, .ok, .card { break-inside:avoid; }
+  a { color:#000; text-decoration:underline; }
+  a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.75em; color:#555; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition:text-decoration-color .15s ease; }
+  a:hover { text-decoration-color:currentColor; }
+}
+/* MUON-DOC-STYLE:END */
+</style>
+<script>
+/* MUON-DOC-JS:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical behaviour
+   Source of truth. Inlined into every generated guide's <script> block in
+   <head>; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Two features, both progressive enhancements — a guide with JS disabled
+   renders exactly as it did before this file existed:
+
+     1. Theme switcher — a Light/System/Dark control driving :root[data-theme],
+        which .docs/assets/doc-style.css already implements as three states.
+     2. Opt-in syntax highlighting for <pre><code class="lang-*"> blocks, and a
+        Copy button on every listing
+        (bash, php, xml/html, json, css/less, js, graphql, yaml, sql, http, diff, ini).
+
+   Inlined rather than <script src>: a relative src resolves over file:// only
+   while a guide sits at exactly .docs/<Module>/guides/, and breaks the moment
+   one is moved or sent to someone on its own. Guides must stay self-contained.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* --- theme --------------------------------------------------------------
+     Three states, matching the stylesheet exactly:
+       "light"  -> :root[data-theme="light"]
+       "dark"   -> :root[data-theme="dark"]
+       "system" -> no attribute; @media (prefers-color-scheme) decides
+     localStorage is wrapped throughout: Chrome throws SecurityError for it on
+     file://, and a guide must still render there.                          */
+
+  var KEY = "muon-doc-theme";
+  /* Also loaded by bin/docs-highlight.mjs under Node (no DOM): there it only
+     exports the tokenizer, so `make docs-style` colours listings at build time
+     with exactly these rules. */
+  var HAS_DOM = typeof document !== "undefined";
+  var root = HAS_DOM ? document.documentElement : null;
+
+  function readTheme() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function writeTheme(value) {
+    try {
+      if (value === "system") { localStorage.removeItem(KEY); }
+      else { localStorage.setItem(KEY, value); }
+    } catch (e) { /* private mode, file://, storage disabled — non-fatal */ }
+  }
+  function applyTheme(value) {
+    if (value === "light" || value === "dark") { root.setAttribute("data-theme", value); }
+    else { root.removeAttribute("data-theme"); }
+  }
+
+  /* Runs at parse time, before first paint: a stored dark preference must not
+     flash the light ground first. This is why the block sits in <head>. */
+  if (HAS_DOM) { applyTheme(readTheme()); }
+
+  var THEMES = [
+    ["light",  "Light"],
+    ["system", "System"],
+    ["dark",   "Dark"]
+  ];
+
+  function buildSwitch() {
+    /* The control is built here rather than authored into each guide, so the
+       markup has exactly one definition and no-JS never sees a dead button. */
+    if (document.querySelector(".theme-switch")) { return; }
+
+    var current = readTheme();
+    if (current !== "light" && current !== "dark") { current = "system"; }
+
+    var group = document.createElement("div");
+    group.className = "theme-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Colour theme");
+
+    var buttons = THEMES.map(function (spec) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = spec[1];
+      button.setAttribute("data-theme-set", spec[0]);
+      button.setAttribute("aria-pressed", String(spec[0] === current));
+      group.appendChild(button);
+      return button;
+    });
+
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-theme-set]");
+      if (!button) { return; }
+      var chosen = button.getAttribute("data-theme-set");
+      applyTheme(chosen);
+      writeTheme(chosen);
+      buttons.forEach(function (other) {
+        other.setAttribute(
+          "aria-pressed",
+          String(other.getAttribute("data-theme-set") === chosen)
+        );
+      });
+    });
+
+    /* Floats at the top-right of the masthead; .hero is display:flow-root so
+       it contains the float, and the eyebrow flows alongside it. */
+    var hero = document.querySelector(".hero");
+    if (hero) { hero.insertBefore(group, hero.firstChild); return; }
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(group, main.firstChild);
+  }
+
+  /* --- syntax highlighting -------------------------------------------------
+     Opt in per block: <pre><code class="lang-xml">. A bare <pre><code> is left
+     alone, so every listing written before this file keeps rendering as-is.
+     `make docs-style` (bin/docs-highlight.mjs) runs this same tokenizer at build
+     time and stores the spans in the guide; at runtime such blocks are skipped.
+
+     One ordered alternation per language, tokenized in a single left-to-right
+     pass. Deliberately NOT a chain of .replace() calls — the second call would
+     match inside the markup the first emitted and corrupt the listing.
+
+     Two rules for the patterns below:
+       - No capturing groups inside a pattern; use (?:...). build() wraps each
+         rule in exactly one group and identifies the match by group index.
+       - A rule may swallow the whitespace before its token — (?:^|\s) is how a
+         shell flag or keyword anchors to a word boundary without lookbehind.
+         Leading whitespace inside a coloured span is invisible, so this is
+         safe; leading punctuation would not be, hence \s and never [\s;|&].  */
+
+  var LANGS = {
+    bash: [
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["comment", /#[^\n]*/],
+      ["punct",   /^\$(?= )/],
+      ["var",     /\$(?:\{[^}]*\}|[A-Za-z_]\w*|[0-9@*?$!#])/],
+      ["key",     /(?:^|[ \t])(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|exit|break|continue|local|readonly|export|source|set|unset|echo|cd|shift|trap|eval)\b/],
+      ["opt",     /(?:^|[ \t])--?[A-Za-z][\w-]*/],
+      ["num",     /\b\d+\b/],
+      ["punct",   /[|&;<>]+/]
+    ],
+    php: [
+      ["comment", /\/\/[^\n]*|#(?!\[)[^\n]*|\/\*[\s\S]*?\*\//],
+      ["attr",    /#\[[^\]\n]*\]/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["tag",     /<\?(?:php)?|\?>/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["key",     /\b(?:abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|empty|enum|extends|final|finally|fn|for|foreach|function|global|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|yield|null|true|false|void|never|mixed|iterable|object|self|parent|int|float|string|bool)\b/],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /->|=>|::|[{}()[\];,]/]
+    ],
+    xml: [
+      ["comment", /<!--[\s\S]*?-->/],
+      ["str",     /<!\[CDATA\[[\s\S]*?\]\]>/],
+      ["tag",     /<[?!\/]?[A-Za-z_][\w.:-]*|\/?>|\?>/],
+      ["attr",    /\b[A-Za-z_][\w.:-]*(?=\s*=)/],
+      ["str",     /"[^"]*"|'[^']*'/],
+      ["var",     /&[\w#]+;/]
+    ],
+    json: [
+      ["attr",    /"(?:[^"\\]|\\[\s\S])*"(?=\s*:)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:true|false|null)\b/],
+      ["num",     /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    css: [
+      ["comment", /\/\*[\s\S]*?\*\/|(?:^|[ \t])\/\/[^\n]*/],
+      ["str",     /\burl\([^)\n]*\)|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["var",     /--[\w-]+/],
+      ["key",     /@[\w-]+/],
+      ["num",     /#[0-9a-fA-F]{3,8}\b/],
+      ["fn",      /[.#][A-Za-z_][\w-]*|&[\w-]*|\b[a-z-]+(?=\()/],
+      ["attr",    /\b[a-z-]+(?=\s*:)/],
+      ["num",     /\b\d*\.?\d+(?:px|rem|em|%|s|ms|vw|vh|ch|fr|deg)?\b/],
+      ["punct",   /[{};:,]/]
+    ],
+    js: [
+      ["comment", /\/\/[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`/],
+      ["key",     /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|get|if|import|in|instanceof|let|new|of|return|set|static|switch|this|throw|try|typeof|var|void|while|yield|null|undefined|true|false)\b/],
+      ["fn",      /\b[A-Za-z_$][\w$]*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /=>|\.\.\.|[{}()[\];,]/]
+    ],
+    graphql: [
+      ["comment", /#[^\n]*/],
+      ["str",     /"""[\s\S]*?"""|"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:query|mutation|subscription|fragment|on|type|input|interface|union|enum|scalar|schema|extend|implements|directive|true|false|null)\b/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["attr",    /@[A-Za-z_]\w*/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["fn",      /\b[a-z_]\w*(?=\s*[(:{])/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}()[\]:!=|,]|\.\.\./]
+    ],
+    yaml: [
+      ["comment", /(?:^|[ \t])#[^\n]*/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'/],
+      ["attr",    /^[ \t]*-?[ \t]*[A-Za-z_][\w.\/-]*(?=[ \t]*:(?:[ \t]|$))/],
+      ["key",     /\b(?:true|false|null|yes|no|on|off)\b|~/],
+      ["var",     /[&*][\w-]+|![\w!\/-]+/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /^---|^\.\.\.|[:\-|>[\]{},]/]
+    ],
+    sql: [
+      ["comment", /--[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /'(?:[^']|'')*'|`[^`]*`/],
+      ["key",     /\b(?:SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|DISTINCT|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS|COUNT|SUM|MIN|MAX|AVG|ASC|DESC|TRUE|FALSE)\b/i],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[(),;=<>*.]/]
+    ],
+    http: [
+      ["comment", /^(?:#|\/\/)[^\n]*/],
+      ["key",     /^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b|^HTTP\/[\d.]+/],
+      ["attr",    /^[A-Za-z][\w-]*(?=:[ \t])/],
+      ["var",     /\{\{[^}\n]*\}\}/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["num",     /\b\d{3}\b|\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    diff: [
+      ["comment", /^(?:diff |index |@@)[^\n]*/],
+      ["attr",    /^(?:\+\+\+|---)[^\n]*/],
+      ["str",     /^\+[^\n]*/],
+      ["key",     /^-[^\n]*/]
+    ],
+    ini: [
+      ["comment", /^[ \t]*[;#][^\n]*/],
+      ["tag",     /^[ \t]*\[[^\]\n]+\]/],
+      ["attr",    /^[ \t]*[A-Za-z_][\w.-]*(?=[ \t]*=)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /=/]
+    ]
+  };
+
+  var ALIAS = {
+    sh: "bash", shell: "bash", console: "bash", terminal: "bash",
+    html: "xml", xhtml: "xml", svg: "xml",
+    less: "css", scss: "css", sass: "css",
+    jsonc: "json",
+    javascript: "js", ts: "js", typescript: "js", mjs: "js",
+    phtml: "php", gql: "graphql", graphqls: "graphql", yml: "yaml", mysql: "sql", mariadb: "sql",
+    rest: "http", patch: "diff", env: "ini", conf: "ini", toml: "ini", neon: "yaml",
+    php: "php", bash: "bash", xml: "xml", json: "json", css: "css", js: "js",
+    graphql: "graphql", yaml: "yaml", sql: "sql", http: "http", diff: "diff", ini: "ini"
+  };
+
+  var compiled = {};
+
+  function compile(lang) {
+    if (compiled[lang]) { return compiled[lang]; }
+    var rules = LANGS[lang];
+    var source = rules.map(function (rule) { return "(" + rule[1].source + ")"; }).join("|");
+    compiled[lang] = {
+      re: new RegExp(source, "gm"),
+      classes: rules.map(function (rule) { return rule[0]; })
+    };
+    return compiled[lang];
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlight(code, lang) {
+    var spec = compile(lang);
+    var re = spec.re;
+    var out = "";
+    var last = 0;
+    var match;
+
+    re.lastIndex = 0;
+    while ((match = re.exec(code)) !== null) {
+      if (match[0] === "") { re.lastIndex++; continue; }
+      if (match.index > last) { out += escapeHtml(code.slice(last, match.index)); }
+      var cls = spec.classes[0];
+      for (var i = 1; i < match.length; i++) {
+        if (match[i] !== undefined) { cls = spec.classes[i - 1]; break; }
+      }
+      out += '<span class="tok-' + cls + '">' + escapeHtml(match[0]) + "</span>";
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(code.slice(last));
+  }
+
+  function highlightAll() {
+    var blocks = document.querySelectorAll("pre > code[class]");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var declared = /(?:^|\s)(?:lang|language)-([\w+-]+)/.exec(block.className);
+      if (!declared) { return; }
+      var lang = ALIAS[declared[1].toLowerCase()];
+      if (!lang || !LANGS[lang]) { return; }
+      /* Already coloured by `make docs-style` (build time): leave it, so a
+         viewer that runs no script shows the same colours as one that does. */
+      if (block.querySelector("[class^='tok-']")) {
+        block.parentNode.setAttribute("data-lang", lang);
+        return;
+      }
+      /* textContent, not innerHTML: the source is HTML-escaped, and the DOM has
+         already decoded it — tokenizing the raw entities would match &lt; as a
+         tag opener and re-escaping on emit keeps the listing verbatim. */
+      block.innerHTML = highlight(block.textContent, lang);
+      block.parentNode.setAttribute("data-lang", lang);
+    });
+  }
+
+  function ready(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else { fn(); }
+  }
+
+  if (!HAS_DOM) {
+    if (typeof module === "object" && module.exports) {
+      module.exports = {
+        highlight: highlight,
+        resolve: function (name) {
+          var lang = ALIAS[String(name).toLowerCase()];
+          return lang && LANGS[lang] ? lang : null;
+        }
+      };
+    }
+    return;
+  }
+
+  /* --- contents sidebar: mark the section being read ----------------------
+     Progressive enhancement over the generated <nav class="toc-side">: the
+     link of the last heading above the top third of the viewport gets
+     aria-current="true". Without script the sidebar still works, unmarked. */
+  function trackSections() {
+    var nav = document.querySelector(".toc-side");
+    if (!nav || !("IntersectionObserver" in window)) { return; }
+    var links = {};
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      links[decodeURIComponent(a.getAttribute("href").slice(1))] = a;
+    });
+    var heads = Array.prototype.filter.call(
+      document.querySelectorAll("main h2[id], main h3[id]"),
+      function (h) { return links[h.id]; }
+    );
+    if (!heads.length) { return; }
+    var current = null;
+    function mark() {
+      var line = window.innerHeight / 3, active = heads[0];
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= line) { active = heads[i]; } else { break; }
+      }
+      if (active === current) { return; }
+      if (current) { links[current.id].removeAttribute("aria-current"); }
+      current = active;
+      links[current.id].setAttribute("aria-current", "true");
+    }
+    var observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66% 0px" });
+    heads.forEach(function (h) { observer.observe(h); });
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
+  /* --- copy buttons --------------------------------------------------------
+     A "Copy" button on every code listing (not Mermaid sources). Built here,
+     so without script there is no dead button and guides need no markup. The
+     listing is wrapped in .codebox so the button stays put while a long
+     listing scrolls sideways. Copies the plain text (no colour markup).
+     navigator.clipboard works over file:// in Chrome (a secure context); the
+     execCommand fallback covers browsers that refuse it. One polite live
+     region announces the result to screen readers. */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed"; area.style.opacity = "0"; area.style.top = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) { resolve(); } else { reject(new Error("copy refused")); }
+    });
+  }
+
+  function addCopyButtons() {
+    var blocks = document.querySelectorAll("pre:not(.mermaid) > code");
+    if (!blocks.length) { return; }
+    var status = document.createElement("span");
+    status.className = "copy-status";
+    status.setAttribute("aria-live", "polite");
+    document.body.appendChild(status);
+
+    Array.prototype.forEach.call(blocks, function (code) {
+      var pre = code.parentNode;
+      if (pre.parentNode.classList && pre.parentNode.classList.contains("codebox")) { return; }
+      var box = document.createElement("div");
+      box.className = "codebox";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-btn";
+      button.textContent = "Copy";
+      var lang = pre.getAttribute("data-lang");
+      button.setAttribute("aria-label", lang ? "Copy " + lang + " code" : "Copy code");
+      box.appendChild(button);
+
+      var timer = null;
+      button.addEventListener("click", function () {
+        copyText(code.textContent.replace(/\n$/, "")).then(function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-state", "ok");
+          status.textContent = "Code copied to the clipboard";
+        }, function () {
+          button.textContent = "Press Ctrl+C";
+          button.setAttribute("data-state", "fail");
+          status.textContent = "Copy failed; the code is selected, press Ctrl+C";
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = "Copy";
+          button.removeAttribute("data-state");
+          status.textContent = "";
+        }, 1800);
+      });
+    });
+  }
+
+  ready(function () {
+    buildSwitch();
+    highlightAll();
+    trackSections();
+    addCopyButtons();
+  });
+})();
+/* MUON-DOC-JS:END */
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Muon Accounting Sync · 1.0.0 · settings reference</div>
+    <h1>Settings, permissions and commands</h1>
+    <p class="lede">For administrators: every setting with its path, scope and default, and all permissions, console commands, cron jobs and limits.</p>
+  </div>
+<!-- MUON-DOC-TOC:BEGIN -->
+<nav class="toc-side" aria-label="Contents">
+<p class="toc-title">Contents</p>
+<ul class="toc">
+<li><a href="#use">How to use this page</a><ul>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#server">Set a value on the server</a></li>
+</ul></li>
+<li><a href="#s-core">Accounting Sync settings</a><ul>
+<li><a href="#s-general">General</a></li>
+<li><a href="#s-parties">Customers</a></li>
+<li><a href="#s-items">Products</a></li>
+<li><a href="#s-sales">Sales</a></li>
+<li><a href="#s-terms">Sales on Terms</a></li>
+<li><a href="#s-refunds">Refunds and Cancellations</a></li>
+<li><a href="#s-dimensions">Class and Location</a></li>
+<li><a href="#s-queue">Queue and Worker</a></li>
+<li><a href="#s-log">Log</a></li>
+<li><a href="#s-alerts">Alerts</a></li>
+<li><a href="#s-backfill">Backfill</a></li>
+<li><a href="#s-reconciliation">Reconciliation</a></li>
+<li><a href="#s-payouts">Payouts</a></li>
+<li><a href="#s-summary">Daily Summaries</a></li>
+<li><a href="#s-inbound">Changes from the Accounting System</a></li>
+</ul></li>
+<li><a href="#s-qbo">QuickBooks Online settings</a><ul>
+<li><a href="#s_qbo-app">Intuit App</a></li>
+<li><a href="#s_qbo-api">API</a></li>
+<li><a href="#s_qbo-tax">Tax</a></li>
+<li><a href="#s_qbo-invoice">Invoices</a></li>
+</ul></li>
+<li><a href="#s-payout">Payout add-on settings</a><ul>
+<li><a href="#stripe-payouts">Stripe Payouts</a></li>
+<li><a href="#paypal-payouts">PayPal Payouts</a></li>
+<li><a href="#mollie-payouts">Mollie Payouts</a></li>
+</ul></li>
+<li><a href="#mappings">Choices that are not settings</a></li>
+<li><a href="#permissions">Permissions</a></li>
+<li><a href="#commands">Commands</a><ul>
+<li><a href="#commands-everyday">Commands: everyday</a></li>
+<li><a href="#commands-backfill-and-reconciliation">Commands: backfill and reconciliation</a></li>
+<li><a href="#commands-payouts-and-daily-summaries">Commands: payouts and daily summaries</a></li>
+<li><a href="#commands-changes-from-quickbooks">Commands: changes from QuickBooks</a></li>
+<li><a href="#commands-quickbooks-connection">Commands: QuickBooks connection</a></li>
+</ul></li>
+<li><a href="#cron">Cron jobs</a><ul>
+<li><a href="#queue-consumer">Queue consumer</a></li>
+</ul></li>
+<li><a href="#rest">REST routes</a></li>
+<li><a href="#limits">Limits</a><ul>
+<li><a href="#limits-numbers">Numbers</a></li>
+<li><a href="#limits-functions">What the module does not do</a></li>
+<li><a href="#limits-tests">What was not tested with real services</a></li>
+</ul></li>
+</ul>
+</nav>
+<!-- MUON-DOC-TOC:END -->
+
+  <h2 id="use">How to use this page</h2>
+  <p>This page lists every setting, permission, command and cron job of Accounting Sync. To install the modules and connect a company, use the <a href="setup-guide.html">setup guide</a>. For the daily work, use the <a href="daily-operations-guide.html">daily operations guide</a>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-1">
+    <table>
+      <caption id="cap-1">What is on this page</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Number</th><th scope="col">Where you find it in the admin</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Settings</th><td>112</td><td><strong>Stores → Configuration → Muon</strong>, or <strong>Accounting Sync → Configuration → Settings</strong></td></tr>
+        <tr><th scope="row">Permissions</th><td>22</td><td><strong>System → Permissions → User Roles</strong>, tab Role Resources</td></tr>
+        <tr><th scope="row">Commands</th><td>16</td><td>Command line of the server</td></tr>
+        <tr><th scope="row">Cron jobs</th><td>12</td><td>They run by themselves</td></tr>
+        <tr><th scope="row">REST routes</th><td>11</td><td>For developers</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="scope">Scope</h3>
+  <p>The scope says for whom a value counts. No setting can have a value for a single store view.</p>
+  <ul>
+    <li><strong>Global</strong>: one value for the whole store (37 settings).</li>
+    <li><strong>Website</strong>: each website can have its own value (75 settings). This matters when a website has its own QuickBooks company. Choose the website at the top left of the configuration page and clear "Use Default".</li>
+  </ul>
+  <h3 id="server">Set a value on the server</h3>
+  <p>The path below each setting is for the command line. With <code>--lock-env</code> the value is stored in <code>app/etc/env.php</code>. The admin then shows it and does not let anybody change it.</p>
+  <pre data-lang="bash"><code class="nohighlight">bin/magento config:set muon_accountingsync/queue/batch_size <span class="tok-num">200</span>
+bin/magento config:set<span class="tok-opt"> --scope</span>=websites<span class="tok-opt"> --scope-code</span>=<span class="tok-punct">&lt;</span>website code<span class="tok-punct">&gt;</span> muon_accountingsync/sales/start_date <span class="tok-num">2027</span>-<span class="tok-num">01</span>-<span class="tok-num">01</span>
+bin/magento config:set<span class="tok-opt"> --lock-env</span> muon_accountingsync_qbo/app/environment production
+bin/magento cache:flush</code></pre>
+  <div class="warn"><p><strong>Keys on the command line</strong> — A key that you type is kept in the history of the shell. Enter it in the admin, or read it from an environment variable. The keys and tokens of all modules are left out of <code>config.php</code> when you run <code>app:config:dump</code>.</p></div>
+
+  <h2 id="s-core">Accounting Sync settings</h2>
+  <p><strong>Stores → Configuration → Muon → Accounting Sync.</strong> A role needs the permission "Accounting Sync Settings". The groups are in the order of the page. Words in brackets, such as <code>on_save</code>, are the values for the command line.</p>
+  <h3 id="s-general">General</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-2">
+    <table>
+      <caption id="cap-2">Accounting Sync: General</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Enable Sync</strong><br><code>muon_accountingsync/general/enabled</code></th><td>Global</td><td>No (<code>0</code>)</td><td>The main switch, for all companies. While it is off, nothing is posted and new changes are not queued. Entries already in the outbox wait. The same is true while a company is paused, disconnected or has lost its login. Post what was missed with a backfill. The Setup page switches it on.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-parties">Customers</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-3">
+    <table>
+      <caption id="cap-3">Accounting Sync: Customers</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Send Customers and Products</strong><br><code>muon_accountingsync/parties/sync_mode</code></th><td>Website</td><td>On save (<code>on_save</code>)</td><td><strong>On save</strong>: a customer or product is queued when you save it. <strong>On first sale</strong> (<code>on_first_sale</code>): it is queued with the first order that needs it. Later edits are then not sent, except that a linked product was deactivated.</td></tr>
+        <tr><th scope="row"><strong>Customer Display Name</strong><br><code>muon_accountingsync/parties/name_format</code></th><td>Website</td><td>First name, last name (<code>first_last</code>)</td><td>How the name is written. Also: Last name, first name (<code>last_first</code>), or Company, then name (<code>company_first</code>). The last one uses the company name when there is one.</td></tr>
+        <tr><th scope="row"><strong>Guest Buyers</strong><br><code>muon_accountingsync/parties/guest_rule</code></th><td>Website</td><td>One customer per guest email (<code>one_each</code>)</td><td>A guest is a buyer without an account. Choose One shared customer (<code>shared</code>) to book all guests on one customer.</td></tr>
+        <tr><th scope="row"><strong>Shared Guest Customer Name</strong><br><code>muon_accountingsync/parties/shared_guest_name</code></th><td>Website</td><td>Web guest</td><td>The name of the shared customer. Shown only with "One shared customer". Required there.</td></tr>
+        <tr><th scope="row"><strong>Tax-exempt Customer Groups</strong><br><code>muon_accountingsync/parties/tax_exempt_groups</code></th><td>Website</td><td>Empty</td><td>Customers of the chosen groups are sent as not taxable. With US automated sales tax, a new customer gets the exemption reason "Other"; a reason that you choose in QuickBooks is kept.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-items">Products</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-4">
+    <table>
+      <caption id="cap-4">Accounting Sync: Products</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Item Kind of Simple Products</strong><br><code>muon_accountingsync/items/type_simple</code></th><td>Website</td><td>Non-stocked item (<code>non_inventory</code>)</td><td>The kind of item that is created. Also: Service (<code>service</code>), Stocked item (<code>inventory</code>). A stocked item needs an income account of the detail type "Sales of Product Income" in QuickBooks, an asset account and an expense account. An item keeps its kind after it was created.</td></tr>
+        <tr><th scope="row"><strong>Item Kind of Virtual Products</strong><br><code>muon_accountingsync/items/type_virtual</code></th><td>Website</td><td>Service (<code>service</code>)</td><td>The same choices, for virtual products.</td></tr>
+        <tr><th scope="row"><strong>Item Kind of Downloadable Products</strong><br><code>muon_accountingsync/items/type_downloadable</code></th><td>Website</td><td>Service (<code>service</code>)</td><td>The same choices, for downloadable products.</td></tr>
+        <tr><th scope="row"><strong>Item Kind of Fixed-price Bundles</strong><br><code>muon_accountingsync/items/type_bundle_fixed</code></th><td>Website</td><td>Non-stocked item (<code>non_inventory</code>)</td><td>The same choices, for bundles with a fixed price. Such a bundle is one item. Its parts are listed in the text of the line.</td></tr>
+        <tr><th scope="row"><strong>Track Quantity</strong><br><code>muon_accountingsync/items/track_quantity</code></th><td>Website</td><td>No (<code>no</code>)</td><td><strong>Send start quantity</strong> (<code>start_quantity</code>): a new stocked item gets the current stock once. Its start date in QuickBooks is the start date of your sales, or the first day after the closing date. QuickBooks refuses older sales of the item, so set the start date of your sales before products are sent. Sales that are posted later reduce the quantity in QuickBooks. Later stock changes in the store are not sent. Stock comes back only with "Update Stock Quantities".</td></tr>
+        <tr><th scope="row"><strong>Purchase Cost Attribute</strong><br><code>muon_accountingsync/items/cost_attribute</code></th><td>Website</td><td>cost</td><td>The product attribute that holds the purchase cost.</td></tr>
+        <tr><th scope="row"><strong>Account Mapping Attribute</strong><br><code>muon_accountingsync/items/mapping_attribute</code></th><td>Website</td><td>Empty</td><td>The value of this product attribute picks the accounts of an item, as set on Account Mapping. Use it when product groups go to different income accounts.</td></tr>
+        <tr><th scope="row"><strong>Deactivate Disabled Products</strong><br><code>muon_accountingsync/items/deactivate_disabled</code></th><td>Website</td><td>No (<code>0</code>)</td><td><strong>Yes</strong>: a disabled or deleted product makes its item inactive in QuickBooks.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-sales">Sales</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-5">
+    <table>
+      <caption id="cap-5">Accounting Sync: Sales</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Post Sales</strong><br><code>muon_accountingsync/sales/enabled</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>Sales are queued and posted. Needs "Enable Sync". Set it to No for one website to stop the sales of its company only.</td></tr>
+        <tr><th scope="row"><strong>Document Type</strong><br><code>muon_accountingsync/sales/document_type</code></th><td>Website</td><td>Paid sale (<code>paid_sale</code>)</td><td><strong>Paid sale</strong>: one sales receipt, when the invoice is paid. <strong>Invoice and payment</strong> (<code>on_terms</code>): an open invoice first, a payment later. Used for every payment method without a rule in "Sales on Terms".</td></tr>
+        <tr><th scope="row"><strong>Post When</strong><br><code>muon_accountingsync/sales/trigger</code></th><td>Website</td><td>Invoice created (<code>invoice</code>)</td><td>Shown only with "Invoice and payment". <strong>Order placed</strong> (<code>order</code>): one QuickBooks invoice for the whole order. <strong>Invoice created</strong>: one for each Magento invoice. An order of a guest always waits for its invoice.</td></tr>
+        <tr><th scope="row"><strong>Start Date</strong><br><code>muon_accountingsync/sales/start_date</code></th><td>Website</td><td>Empty</td><td>YYYY-MM-DD. Sales dated earlier are never posted by the live sync. Empty: the day the company was connected. The Setup page saves your date here. A backfill uses its own From date.</td></tr>
+        <tr><th scope="row"><strong>Document Date</strong><br><code>muon_accountingsync/sales/document_date</code></th><td>Website</td><td>Invoice date (<code>invoice</code>)</td><td>The date on the document, in the time zone of the store. Also: Order date (<code>order</code>).</td></tr>
+        <tr><th scope="row"><strong>Document Number</strong><br><code>muon_accountingsync/sales/document_number</code></th><td>Website</td><td>Order number (<code>order</code>)</td><td>Also: Invoice number (<code>invoice</code>). A second invoice of an order gets <code>-2</code>, the third <code>-3</code>. The number is sent only when custom transaction numbers are on in QuickBooks. It has at most 21 characters.</td></tr>
+        <tr><th scope="row"><strong>Document Currency</strong><br><code>muon_accountingsync/sales/document_currency</code></th><td>Website</td><td>Store currency (<code>store</code>)</td><td><strong>Order currency</strong> (<code>order</code>): the document has the amounts the customer saw and the exchange rate of the order. Needs Multicurrency in QuickBooks. Daily summaries, and currencies without exactly two decimals, stay in the store currency.</td></tr>
+        <tr><th scope="row"><strong>Memo</strong><br><code>muon_accountingsync/sales/memo</code></th><td>Website</td><td>Magento order {order}, invoice {invoice}</td><td>Text on the document. Placeholders: <code>{order}</code>, <code>{invoice}</code>, <code>{store}</code>, <code>{payment}</code>, <code>{order_currency}</code>. The store always adds its own Ref line.</td></tr>
+        <tr><th scope="row"><strong>Zero-total Invoices</strong><br><code>muon_accountingsync/sales/zero_total</code></th><td>Website</td><td>Post them (<code>post</code>)</td><td>Invoices with a total of 0, such as a 100 % discount. <strong>Skip them</strong> (<code>skip</code>): QuickBooks never learns that these units left the shelf, so stock taken from QuickBooks puts them back.</td></tr>
+        <tr><th scope="row"><strong>Allowed Difference</strong><br><code>muon_accountingsync/sales/variance_tolerance</code></th><td>Website</td><td>0.01</td><td>The largest accepted difference of total and tax between the store and QuickBooks, in the base currency, 0 or more. A larger difference opens a "Variance" issue.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-terms">Sales on Terms</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-6">
+    <table>
+      <caption id="cap-6">Accounting Sync: Sales on Terms</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Rules by Payment Method</strong><br><code>muon_accountingsync/terms/method_rules</code></th><td>Website</td><td>Empty</td><td>One row for each payment method: which document, and when it is posted. A rule replaces "Document Type" and "Post When" of the group Sales. A method can have one row only.</td></tr>
+        <tr><th scope="row"><strong>Payment Memo</strong><br><code>muon_accountingsync/terms/payment_memo</code></th><td>Website</td><td>Magento order {order}, payment of invoice {invoice}</td><td>Text on the payment. Placeholders: <code>{order}</code>, <code>{invoice}</code>, <code>{store}</code>, <code>{payment}</code>, <code>{order_currency}</code>.</td></tr>
+        <tr><th scope="row"><strong>Attach Magento Invoice PDF</strong><br><code>muon_accountingsync/terms/attach_pdf</code></th><td>Website</td><td>No (<code>0</code>)</td><td><strong>Yes</strong>: the PDF of the Magento invoice is uploaded to its QuickBooks invoice. The PDF holds the name and the addresses of the customer. At most 20 MB for each file.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-refunds">Refunds and Cancellations</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-7">
+    <table>
+      <caption id="cap-7">Accounting Sync: Refunds and Cancellations</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Post Refunded Credit Memos</strong><br><code>muon_accountingsync/refunds/enabled</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>Refunded credit memos are queued and posted. Needs "Enable Sync".</td></tr>
+        <tr><th scope="row"><strong>Refund Document Type</strong><br><code>muon_accountingsync/refunds/document_type</code></th><td>Website</td><td>Same as the original sale (<code>by_original</code>)</td><td><strong>Same as the original sale</strong>: a paid sale is refunded as money paid back, an open invoice gets a credit. <strong>Always a credit memo (kept on account)</strong> (<code>credit_memo</code>): the amount always stays on the account of the customer.</td></tr>
+        <tr><th scope="row"><strong>Refund Document Number</strong><br><code>muon_accountingsync/refunds/document_number</code></th><td>Website</td><td>Credit memo number (<code>creditmemo</code>)</td><td>Also: Order number with a refund suffix (<code>order</code>). The second refund of an order is then <code>{order}-R2</code>. The number is shortened to the limit of QuickBooks, and the suffix is kept.</td></tr>
+        <tr><th scope="row"><strong>Refund Memo</strong><br><code>muon_accountingsync/refunds/memo</code></th><td>Website</td><td>Magento order {order}, credit memo {creditmemo}</td><td>Placeholders: <code>{order}</code>, <code>{creditmemo}</code>, <code>{invoice}</code>, <code>{store}</code>, <code>{payment}</code>, <code>{order_currency}</code>.</td></tr>
+        <tr><th scope="row"><strong>Void Cancelled Invoices</strong><br><code>muon_accountingsync/refunds/void_cancelled</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>A posted sale whose invoice is cancelled is voided in QuickBooks: its amounts become 0.</td></tr>
+        <tr><th scope="row"><strong>Hold Documents in Closed Periods</strong><br><code>muon_accountingsync/refunds/closed_period_guard</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>A document dated on or before the closing date of QuickBooks waits as a "Closed period" issue. Leave it on.</td></tr>
+        <tr><th scope="row"><strong>Books-closed Date Cache (minutes)</strong><br><code>muon_accountingsync/refunds/closed_period_ttl</code></th><td>Website</td><td>60</td><td>How long the store remembers the closing date, 5 to 1440 minutes. After you change the date in QuickBooks, the store can need this long to notice. Shown only when the hold is on.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-dimensions">Class and Location</h3>
+  <p>Gives sales, refunds and daily summaries a class and a location. What is not mapped is left out. A sale keeps what applied when it was queued, and its refunds use the same.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-8">
+    <table>
+      <caption id="cap-8">Accounting Sync: Class and Location</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Class From</strong><br><code>muon_accountingsync/dimensions/class_source</code></th><td>Website</td><td>No class (<code>none</code>)</td><td>Where the class of a line comes from: Store view (<code>store</code>), Product attribute (<code>attribute</code>) or Product category (<code>category</code>). The last two need "One to each row in transaction" in QuickBooks. A line without a class of its own gets that of the store view, else of the website, else the default.</td></tr>
+        <tr><th scope="row"><strong>Product Attribute</strong><br><code>muon_accountingsync/dimensions/class_attribute</code></th><td>Website</td><td>Empty</td><td>Shown only with "Product attribute". The option of the product decides the class. Only attributes with one choice are listed.</td></tr>
+        <tr><th scope="row"><strong>Location From</strong><br><code>muon_accountingsync/dimensions/location_source</code></th><td>Website</td><td>No location (<code>none</code>)</td><td><strong>Store view</strong> (<code>store</code>): the document gets the location of the store view, else of the website, else the default. A document has one location.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-queue">Queue and Worker</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-9">
+    <table>
+      <caption id="cap-9">Accounting Sync: Queue and Worker</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Entries per Worker Pass</strong><br><code>muon_accountingsync/queue/batch_size</code></th><td>Global</td><td>50</td><td>1 to 1000. The most entries that one pass handles. A pass runs every minute. Raise it for a large backfill, together with "Open Entries per Run".</td></tr>
+        <tr><th scope="row"><strong>Time Limit per Pass (seconds)</strong><br><code>muon_accountingsync/queue/time_limit</code></th><td>Global</td><td>50</td><td>5 to 3600. A pass stops after this time. Keep it below 60, because cron starts a pass every minute.</td></tr>
+        <tr><th scope="row"><strong>Attempts Before an Issue</strong><br><code>muon_accountingsync/queue/max_attempts</code></th><td>Global</td><td>8</td><td>1 to 100. A temporary error is tried again this many times. Then it becomes an issue. An entry that stops the worker counts an attempt each time, too.</td></tr>
+        <tr><th scope="row"><strong>Retry Delays (minutes)</strong><br><code>muon_accountingsync/queue/retry_schedule</code></th><td>Global</td><td>1,5,15,60,180,360</td><td>The waiting time before each new try, separated by commas and growing. The last one repeats.</td></tr>
+        <tr><th scope="row"><strong>Release Stuck Entries After (minutes)</strong><br><code>muon_accountingsync/queue/stale_lock_minutes</code></th><td>Global</td><td>15</td><td>1 to 1440. When a worker stops in the middle of its work, its entries go back to the queue after this time. Only the entry it was busy with counts an attempt. That entry is tried again alone. Other entries of the same or a higher priority go first, but not for longer than this time.</td></tr>
+        <tr><th scope="row"><strong>Send Wake-up Messages</strong><br><code>muon_accountingsync/queue/wakeup_enabled</code></th><td>Global</td><td>No (<code>0</code>)</td><td><strong>Yes</strong>: sends a message for each due entry, so that a running queue consumer handles it within seconds. Cron still runs. See <a href="#queue-consumer">Queue consumer</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-log">Log</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-10">
+    <table>
+      <caption id="cap-10">Accounting Sync: Log</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Log Calls</strong><br><code>muon_accountingsync/log/level</code></th><td>Global</td><td>All calls (<code>all</code>)</td><td>Also: Failed calls only (<code>errors</code>). Personal data is masked before it is stored.</td></tr>
+        <tr><th scope="row"><strong>Keep Call Log (days)</strong><br><code>muon_accountingsync/log/retention_days</code></th><td>Global</td><td>30</td><td>1 to 3650. How long the call log is kept. Cleared alerts are kept as long.</td></tr>
+        <tr><th scope="row"><strong>Keep Finished Outbox Entries (days)</strong><br><code>muon_accountingsync/log/outbox_retention_days</code></th><td>Global</td><td>7</td><td>1 to 3650. How long finished outbox entries are kept.</td></tr>
+        <tr><th scope="row"><strong>Keep Inbound Events (days)</strong><br><code>muon_accountingsync/log/inbound_retention_days</code></th><td>Global</td><td>30</td><td>1 to 3650. How long processed or ignored changes from the accounting system are kept.</td></tr>
+        <tr><th scope="row"><strong>Keep Closed Issues (days)</strong><br><code>muon_accountingsync/log/issue_retention_days</code></th><td>Global</td><td>180</td><td>0 to 3650. How long resolved or ignored issues are kept. 0 keeps them all. Issues with a decision that the sync still needs always stay.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-alerts">Alerts</h3>
+  <p>The six alerts are listed in the <a href="daily-operations-guide.html">daily operations guide</a>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-11">
+    <table>
+      <caption id="cap-11">Accounting Sync: Alerts</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Enable Alerts</strong><br><code>muon_accountingsync/alerts/enabled</code></th><td>Global</td><td>Yes (<code>1</code>)</td><td>Checks each connection every 5 minutes. You get one message when a problem starts and one when it ends.</td></tr>
+        <tr><th scope="row"><strong>Alert Email Recipient</strong><br><code>muon_accountingsync/alerts/recipient</code></th><td>Global</td><td>Empty</td><td>One email address. Empty: no email, only the notice in the admin. For several people use a shared mailbox.</td></tr>
+        <tr><th scope="row"><strong>Alert Email Sender</strong><br><code>muon_accountingsync/alerts/email_identity</code></th><td>Global</td><td>General Contact (<code>general</code>)</td><td>The sender of the email, one of the store email identities.</td></tr>
+        <tr><th scope="row"><strong>Alert Email Template</strong><br><code>muon_accountingsync/alerts/email_template</code></th><td>Global</td><td>Accounting Sync Alert (Default)</td><td>Choose another template only when you made your own.</td></tr>
+        <tr><th scope="row"><strong>Email When an Alert Clears</strong><br><code>muon_accountingsync/alerts/send_cleared</code></th><td>Global</td><td>Yes (<code>1</code>)</td><td>Also sends an email when the problem is gone.</td></tr>
+        <tr><th scope="row"><strong>Open Issues Threshold</strong><br><code>muon_accountingsync/alerts/issue_threshold</code></th><td>Global</td><td>25</td><td>1 to 100000. Alert when a connection has at least this many open issues.</td></tr>
+        <tr><th scope="row"><strong>Queue Stall (minutes)</strong><br><code>muon_accountingsync/alerts/stall_minutes</code></th><td>Global</td><td>30</td><td>5 to 1440. Alert when entries are due but nothing moved for this long. The usual cause is cron. There is no alert while QuickBooks limits the calls: the store then goes on by itself.</td></tr>
+        <tr><th scope="row"><strong>Paused Connection (minutes)</strong><br><code>muon_accountingsync/alerts/paused_minutes</code></th><td>Global</td><td>60</td><td>5 to 1440. Alert when a connection is paused for this long.</td></tr>
+        <tr><th scope="row"><strong>Warn Before Authorization Expires (days)</strong><br><code>muon_accountingsync/alerts/expiry_warning_days</code></th><td>Global</td><td>30</td><td>1 to 365. Alert this many days before the login to QuickBooks ends. Shown also when alerts are off, but without alerts no message is sent.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-backfill">Backfill</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-12">
+    <table>
+      <caption id="cap-12">Accounting Sync: Backfill</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Open Entries per Run</strong><br><code>muon_accountingsync/backfill/window</code></th><td>Global</td><td>100</td><td>10 to 1000. The most entries of one backfill that wait in the outbox at a time. New orders always go first.</td></tr>
+        <tr><th scope="row"><strong>Documents Read per Pass</strong><br><code>muon_accountingsync/backfill/feed_batch</code></th><td>Global</td><td>200</td><td>10 to 1000. The most documents that the backfill reads each minute.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-reconciliation">Reconciliation</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-13">
+    <table>
+      <caption id="cap-13">Accounting Sync: Reconciliation</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Nightly Reconciliation</strong><br><code>muon_accountingsync/reconciliation/enabled</code></th><td>Global</td><td>Yes (<code>1</code>)</td><td>Every night at 02:30 the store compares its documents with what was posted. This makes no call to QuickBooks.</td></tr>
+        <tr><th scope="row"><strong>Days Re-checked</strong><br><code>muon_accountingsync/reconciliation/days_back</code></th><td>Global</td><td>7</td><td>1 to 62. Yesterday and the days before it, checked again each night. Raise it when the connection was down for longer.</td></tr>
+        <tr><th scope="row"><strong>Keep Reconciliation Results (days)</strong><br><code>muon_accountingsync/reconciliation/retention_days</code></th><td>Global</td><td>400</td><td>31 to 3650. How long the results are kept.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-payouts">Payouts</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-14">
+    <table>
+      <caption id="cap-14">Accounting Sync: Payouts</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Accept Payouts</strong><br><code>muon_accountingsync/payouts/enabled</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>Accepts payouts from CSV files, REST and the provider add-ons. <strong>No</strong>: none is imported or fetched.</td></tr>
+        <tr><th scope="row"><strong>Post Ready Payouts Automatically</strong><br><code>muon_accountingsync/payouts/auto_post</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>A payout whose transactions all match is posted by itself. <strong>No</strong>: a person posts each one on the Payouts page. After a change of the company, and after the source or the company was switched off, paused or disconnected for longer than Fetch Window Overlap, old payouts of the first fetch always wait for a person. After an outage of the provider they are posted by themselves.</td></tr>
+        <tr><th scope="row"><strong>Hold Payouts with Unknown Transactions</strong><br><code>muon_accountingsync/payouts/hold_unknown</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>A transaction that matches no sale or refund holds the payout until someone presses Post Anyway. <strong>No</strong>: such amounts go to the unmatched account at once.</td></tr>
+        <tr><th scope="row"><strong>Start Date</strong><br><code>muon_accountingsync/payouts/start_date</code></th><td>Website</td><td>Empty</td><td>YYYY-MM-DD. Older payouts are stored and matched, but never posted. Empty: the start date of Sales.</td></tr>
+        <tr><th scope="row"><strong>Fetch Window Overlap (days)</strong><br><code>muon_accountingsync/payouts/fetch_overlap_days</code></th><td>Website</td><td>3</td><td>1 to 31. Each fetch reads this many days again, so that late payouts are not missed. Unchanged payouts are skipped. If you accept eChecks or bank payments in PayPal, use 10 or more: they can take that long to complete.</td></tr>
+        <tr><th scope="row"><strong>Check Clearing Balances Nightly</strong><br><code>muon_accountingsync/payouts/clearing_check</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>The nightly job also compares each clearing account with QuickBooks. This is one metered call a night. It is skipped when the metered calls of the month have reached the warning value.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-summary">Daily Summaries</h3>
+  <p>Used on days whose posting mode is "daily summary". The mode itself is not a setting: change it on <strong>Accounting Sync → Accounting → Daily Summaries</strong>, button <strong>Change Posting Mode</strong>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-15">
+    <table>
+      <caption id="cap-15">Accounting Sync: Daily Summaries</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Lines of a Summary</strong><br><code>muon_accountingsync/summary/line_detail</code></th><td>Website</td><td>One line per product (<code>product</code>)</td><td><strong>One line per income account</strong> (<code>account</code>) gives shorter documents, but needs an item for each income account on Sales Mapping. Products whose stock QuickBooks counts keep a line of their own.</td></tr>
+        <tr><th scope="row"><strong>Cut-off Time</strong><br><code>muon_accountingsync/summary/cut_off</code></th><td>Website</td><td>00:00</td><td>HH:MM. Sales and refunds from this time on belong to the next day.</td></tr>
+        <tr><th scope="row"><strong>Time Zone</strong><br><code>muon_accountingsync/summary/timezone</code></th><td>Website</td><td>Time zone of each store (<code>store</code>)</td><td>Or one time zone for all stores. A document that already has its day keeps it.</td></tr>
+        <tr><th scope="row"><strong>Waiting Time Before a Day Is Closed (minutes)</strong><br><code>muon_accountingsync/summary/close_delay</code></th><td>Website</td><td>60</td><td>0 to 1440. A day is posted this long after it has ended in every store, so that late payments are included.</td></tr>
+        <tr><th scope="row"><strong>Late Documents</strong><br><code>muon_accountingsync/summary/late_documents</code></th><td>Website</td><td>Additional summary on its own day (<code>reopen</code>)</td><td>For documents whose day is already closed. Also: Into the day that is open now (<code>next_day</code>). In a closed period they always go into the first open day.</td></tr>
+        <tr><th scope="row"><strong>Customer Name</strong><br><code>muon_accountingsync/summary/customer_name</code></th><td>Website</td><td>Daily Sales</td><td>The customer on all summaries. Once it exists, rename it in QuickBooks: a new name here does not create a second one.</td></tr>
+        <tr><th scope="row"><strong>Memo</strong><br><code>muon_accountingsync/summary/memo</code></th><td>Website</td><td>Daily sales {day}, {method}, {count} documents</td><td>Placeholders: <code>{day}</code>, <code>{method}</code>, <code>{count}</code>. The default text says "Daily refunds" on refunds. A text of your own is used for both.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s-inbound">Changes from the Accounting System</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-16">
+    <table>
+      <caption id="cap-16">Accounting Sync: Changes from the Accounting System</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Accept Changes from the Accounting System</strong><br><code>muon_accountingsync/inbound/enabled</code></th><td>Website</td><td>No (<code>0</code>)</td><td>The main switch for the way back from QuickBooks. Also needs "Enable Sync".</td></tr>
+        <tr><th scope="row"><strong>Check for Changes Every</strong><br><code>muon_accountingsync/inbound/poll_interval</code></th><td>Website</td><td>Daily (<code>1440</code>)</td><td>How often the store asks QuickBooks what has changed: 15 minutes (<code>15</code>), 1 hour (<code>60</code>), 6 hours (<code>360</code>) or Daily.</td></tr>
+        <tr><th scope="row"><strong>Mark Invoices Paid</strong><br><code>muon_accountingsync/inbound/payments</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>A payment received in QuickBooks marks the matching Magento invoice as paid. No money is charged.</td></tr>
+        <tr><th scope="row"><strong>Email the Invoice to the Customer</strong><br><code>muon_accountingsync/inbound/notify_customer</code></th><td>Website</td><td>No (<code>0</code>)</td><td>Sends the usual invoice email when such a payment creates the invoice. Shown only with "Mark Invoices Paid".</td></tr>
+        <tr><th scope="row"><strong>Repair Records Changed in the Accounting System</strong><br><code>muon_accountingsync/inbound/repair</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>Follows customers and products that were merged, deleted or made inactive in QuickBooks, or opens an issue.</td></tr>
+        <tr><th scope="row"><strong>Report Differences</strong><br><code>muon_accountingsync/inbound/drift</code></th><td>Website</td><td>Yes (<code>1</code>)</td><td>Opens an issue when a document that the store posted is changed, voided or deleted in QuickBooks.</td></tr>
+        <tr><th scope="row"><strong>Update Stock Quantities</strong><br><code>muon_accountingsync/inbound/stock_mode</code></th><td>Website</td><td>Off (<code>off</code>)</td><td><strong>Once a day</strong> (<code>scheduled</code>): all linked products whose quantity QuickBooks tracks. <strong>After each change</strong> (<code>on_change</code>): as changes arrive, plus the daily run. The first full update starts within an hour. Do a dry run first.</td></tr>
+        <tr><th scope="row"><strong>Stock Source to Update</strong><br><code>muon_accountingsync/inbound/stock_source</code></th><td>Website</td><td>default</td><td>The one inventory source that gets the quantity. Stock in other sources would be counted twice.</td></tr>
+        <tr><th scope="row"><strong>Daily Stock Run at (hour)</strong><br><code>muon_accountingsync/inbound/stock_time</code></th><td>Website</td><td>3</td><td>0 to 23, in the store time zone. The run starts a few minutes after this hour. Shown only when stock updates are on.</td></tr>
+        <tr><th scope="row"><strong>Hold a Quantity Drop Above (percent)</strong><br><code>muon_accountingsync/inbound/stock_max_drop</code></th><td>Website</td><td>50</td><td>1 to 100. A product whose quantity would fall by more than this, and by at least 10 units, waits for your confirmation.</td></tr>
+        <tr><th scope="row"><strong>Stop the Daily Run Above (percent sold out)</strong><br><code>muon_accountingsync/inbound/stock_max_zero</code></th><td>Website</td><td>20</td><td>1 to 100. When more than this share of the compared products, and at least 5 of them, would drop to zero, the daily run changes nothing and opens one issue.</td></tr>
+        <tr><th scope="row"><strong>Update Prices</strong><br><code>muon_accountingsync/inbound/price</code></th><td>Website</td><td>No (<code>0</code>)</td><td><strong>Yes</strong>: the sales price in QuickBooks becomes the base price of the product. Price changes made in Magento are then no longer sent for items that exist.</td></tr>
+        <tr><th scope="row"><strong>Hold a Price Change Above (percent)</strong><br><code>muon_accountingsync/inbound/price_max_change</code></th><td>Website</td><td>50</td><td>1 to 1000. A price that would rise or fall by more than this waits for your confirmation. Shown only with "Update Prices".</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s-qbo">QuickBooks Online settings</h2>
+  <p><strong>Stores → Configuration → Muon → QuickBooks Online.</strong> A role needs the permission "Manage, Test and Remove Connections". One Intuit app serves all companies, so the keys are global.</p>
+  <h3 id="s_qbo-app">Intuit App</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-17">
+    <table>
+      <caption id="cap-17">QuickBooks Online: Intuit App</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Environment</strong><br><code>muon_accountingsync_qbo/app/environment</code></th><td>Global</td><td>Sandbox (<code>sandbox</code>)</td><td>Which keys Connect uses. Sandbox: the development keys and a test company. <strong>Production</strong> (<code>production</code>): the production keys and your real company.</td></tr>
+        <tr><th scope="row"><strong>Development Client ID</strong><br><code>muon_accountingsync_qbo/app/sandbox_client_id</code></th><td>Global</td><td>Empty</td><td>Client ID of the development keys at Intuit.</td></tr>
+        <tr><th scope="row"><strong>Development Client Secret</strong><br><code>muon_accountingsync_qbo/app/sandbox_client_secret</code></th><td>Global</td><td>Empty</td><td>Client secret of the development keys. Stored encrypted.</td></tr>
+        <tr><th scope="row"><strong>Production Client ID</strong><br><code>muon_accountingsync_qbo/app/production_client_id</code></th><td>Global</td><td>Empty</td><td>Client ID of the production keys at Intuit.</td></tr>
+        <tr><th scope="row"><strong>Production Client Secret</strong><br><code>muon_accountingsync_qbo/app/production_client_secret</code></th><td>Global</td><td>Empty</td><td>Client secret of the production keys. Stored encrypted.</td></tr>
+        <tr><th scope="row"><strong>Store Callback URL</strong><br><code>muon_accountingsync_qbo/app/redirect_uri</code></th><td>Global</td><td>Made by the store</td><td>Read-only. The address to which Intuit sends the browser back. Register exactly this address at Intuit. It cannot be set.</td></tr>
+        <tr><th scope="row"><strong>Redirect URI Override</strong><br><code>muon_accountingsync_qbo/app/redirect_uri_override</code></th><td>Global</td><td>Empty</td><td>Only when Intuit does not accept the address above, for example for a local store. Enter an address that you registered at Intuit and that forwards the browser to the store, with the query string. It starts with http or https and has no query string of its own.</td></tr>
+        <tr><th scope="row"><strong>Development Webhook Verifier Token</strong><br><code>muon_accountingsync_qbo/app/sandbox_webhook_verifier</code></th><td>Global</td><td>Empty</td><td>Proves that a notification for a test company comes from Intuit. Without it such notifications are refused. Stored encrypted.</td></tr>
+        <tr><th scope="row"><strong>Production Webhook Verifier Token</strong><br><code>muon_accountingsync_qbo/app/production_webhook_verifier</code></th><td>Global</td><td>Empty</td><td>The same for real companies. It must differ from the development token. When both are the same, every notification is refused.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s_qbo-api">API</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-18">
+    <table>
+      <caption id="cap-18">QuickBooks Online: API</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Request Timeout (seconds)</strong><br><code>muon_accountingsync_qbo/api/request_timeout</code></th><td>Global</td><td>20</td><td>5 to 44. Intuit itself ends a request after 45 seconds.</td></tr>
+        <tr><th scope="row"><strong>Monthly Metered Calls Warning</strong><br><code>muon_accountingsync_qbo/api/metered_warning</code></th><td>Global</td><td>400000</td><td>A metered call is a read request that Intuit counts for each month. You get an alert when one company reaches this number. With several companies, enter the share of one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s_qbo-tax">Tax</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-19">
+    <table>
+      <caption id="cap-19">QuickBooks Online: Tax</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Tax Strategy</strong><br><code>muon_accountingsync_qbo/tax/strategy</code></th><td>Website</td><td>Automatic (<code>auto</code>)</td><td>Follows the company check. Others: US automated sales tax (<code>us_automated</code>), US manual sales tax (<code>us_manual</code>), Tax codes, non-US (<code>tax_codes</code>). A choice that the company cannot use is refused with an issue. Press Test after a change.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="s_qbo-invoice">Invoices</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-20">
+    <table>
+      <caption id="cap-20">QuickBooks Online: Invoices</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>PO Number Field</strong><br><code>muon_accountingsync_qbo/invoice/po_custom_field</code></th><td>Website</td><td>P.O. Number</td><td>The name of the custom field in QuickBooks that takes the purchase order number, at most 100 characters. Without such a field, or with a number of more than 31 characters, the number goes to the message on the invoice. Press Test after a change.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s-payout">Payout add-on settings</h2>
+  <p>Each add-on is a separate package with its own section below <strong>Stores → Configuration → Muon</strong>. A role needs the permission "Manage, Test and Remove Connections". Give each QuickBooks company its own login: two companies cannot fetch with the same one.</p>
+  <h3 id="stripe-payouts">Stripe Payouts</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-21">
+    <table>
+      <caption id="cap-21">Stripe Payouts: Stripe Payouts</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Enabled</strong><br><code>muon_accountingsync_payout_stripe/general/enabled</code></th><td>Website</td><td>No (<code>0</code>)</td><td>Fetches the payouts of Stripe every hour.</td></tr>
+        <tr><th scope="row"><strong>Secret Key</strong><br><code>muon_accountingsync_payout_stripe/general/secret_key</code></th><td>Website</td><td>Empty</td><td>A restricted key (<code>rk_...</code>) with read access to Balance, Payouts, and Charges and refunds. A secret key (<code>sk_...</code>) also works. Never a publishable key. Stored encrypted.</td></tr>
+        <tr><th scope="row"><strong>Fetch Payouts From</strong><br><code>muon_accountingsync_payout_stripe/general/fetch_from</code></th><td>Website</td><td>Empty</td><td>YYYY-MM-DD (UTC). Payouts that arrived earlier are not fetched.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="paypal-payouts">PayPal Payouts</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-22">
+    <table>
+      <caption id="cap-22">PayPal Payouts: PayPal Transaction Search</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Enabled</strong><br><code>muon_accountingsync_payout_paypal/general/enabled</code></th><td>Website</td><td>No (<code>0</code>)</td><td>Builds one payout for each day (UTC) and currency from the PayPal transactions.</td></tr>
+        <tr><th scope="row"><strong>Environment</strong><br><code>muon_accountingsync_payout_paypal/general/environment</code></th><td>Website</td><td>Sandbox (<code>sandbox</code>)</td><td>Sandbox for tests, Live (<code>live</code>) for the real account.</td></tr>
+        <tr><th scope="row"><strong>Client ID</strong><br><code>muon_accountingsync_payout_paypal/general/client_id</code></th><td>Website</td><td>Empty</td><td>Client ID of your REST app at PayPal. The app needs the feature Transaction Search.</td></tr>
+        <tr><th scope="row"><strong>Client Secret</strong><br><code>muon_accountingsync_payout_paypal/general/client_secret</code></th><td>Website</td><td>Empty</td><td>Secret of the same app. Stored encrypted.</td></tr>
+        <tr><th scope="row"><strong>Fetch From</strong><br><code>muon_accountingsync_payout_paypal/general/fetch_from</code></th><td>Website</td><td>Empty</td><td>YYYY-MM-DD (UTC). The first day to settle. Empty: the normal window of each fetch decides.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="mollie-payouts">Mollie Payouts</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-23">
+    <table>
+      <caption id="cap-23">Mollie Payouts: Settlements</caption>
+      <thead><tr><th scope="col">Setting and path</th><th scope="col">Scope</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><strong>Enabled</strong><br><code>muon_accountingsync_payout_mollie/general/enabled</code></th><td>Website</td><td>No (<code>0</code>)</td><td>Fetches settlements that Mollie has paid out.</td></tr>
+        <tr><th scope="row"><strong>Organization Access Token</strong><br><code>muon_accountingsync_payout_mollie/general/access_token</code></th><td>Website</td><td>Empty</td><td>An organization access token with the rights <code>settlements.read</code>, <code>payments.read</code> and <code>refunds.read</code>. A normal API key cannot read settlements. Stored encrypted.</td></tr>
+        <tr><th scope="row"><strong>Fetch Settlements Settled From</strong><br><code>muon_accountingsync_payout_mollie/general/fetch_from</code></th><td>Website</td><td>Empty</td><td>YYYY-MM-DD. Earlier settlements are not imported.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="mappings">Choices that are not settings</h2>
+  <p>These choices belong to one company and are stored as mappings. All pages are in the group <strong>Accounting Sync → Mapping</strong>. The <a href="setup-guide.html">setup guide</a> explains them.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-24">
+    <table>
+      <caption id="cap-24">Mapping pages and their fields</caption>
+      <thead><tr><th scope="col">Page</th><th scope="col">What you choose</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Account Mapping</th><td>Income, asset and expense account. Overrides for a product type, an attribute set or an attribute value</td></tr>
+        <tr><th scope="row">Tax Mapping</th><td>Tax code for lines without tax. One tax code for each tax rate, or for rates that apply together</td></tr>
+        <tr><th scope="row">Sales Mapping</th><td>Deposit account; shipping, fallback, adjustment, refund adjustment and refund fee item; default term. For each payment method: payment method in QuickBooks, deposit account, term. Clearing accounts per currency, liability items, items for daily summaries</td></tr>
+        <tr><th scope="row">Payout Mapping</th><td>For each provider: bank, default clearing, fee, chargeback, adjustment, reserve and unmatched account</td></tr>
+        <tr><th scope="row">Classes and Locations</th><td>A default, and a choice for each website and store view. Classes for the options of a product attribute, or for categories</td></tr>
+        <tr><th scope="row">Custom Fields</th><td>A value of the order or the customer for each free field and for the memo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="permissions">Permissions</h2>
+  <p>Set them under <strong>System → Permissions → User Roles</strong>, tab Role Resources, below <strong>Accounting Sync</strong>. The menu shows a role only the groups with a page that it may open. A permission counts for all companies. Ready examples for typical roles are in the <a href="setup-guide.html">setup guide</a>.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-25">
+    <table>
+      <caption id="cap-25">All permissions</caption>
+      <thead><tr><th scope="col">Permission</th><th scope="col">Name for developers</th><th scope="col">What it allows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Accounting Sync</th><td><code>Muon_AccountingSync::top</code></td><td>The parent of all others. Tick it for every role. It opens no page of its own.</td></tr>
+        <tr><th scope="row">Dashboard</th><td><code>Muon_AccountingSync::dashboard</code></td><td>See the Dashboard. REST: read the status.</td></tr>
+        <tr><th scope="row">Setup</th><td><code>Muon_AccountingSync::setup</code></td><td>Open the Setup page. Saving a step also needs the permission of what is saved. Without "Manage, Test and Remove Connections" the page only says which keys are stored. It does not show the client ID.</td></tr>
+        <tr><th scope="row">Connections and Keys</th><td><code>Muon_AccountingSync::connection</code></td><td>See the Connections page and the Accounting Sync sections and columns on orders, invoices, credit memos, customers and products.</td></tr>
+        <tr><th scope="row">Manage, Test and Remove Connections</th><td><code>Muon_AccountingSync::connection_manage</code></td><td>Connect, test, refresh reference data, pause, resume, disconnect and remove. Change the settings QuickBooks Online, Stripe Payouts, PayPal Payouts and Mollie Payouts.</td></tr>
+        <tr><th scope="row">Outbox and Runs</th><td><code>Muon_AccountingSync::queue</code></td><td>See the Outbox. REST: read the links.</td></tr>
+        <tr><th scope="row">Run, Retry and Cancel Entries</th><td><code>Muon_AccountingSync::sync_actions</code></td><td>Sync now, Sync to accounting, retry and cancel in the Outbox, step 6 of the Setup. REST: queue a record; this also needs the permission of the record, for example "Invoices" for an invoice.</td></tr>
+        <tr><th scope="row">Issues</th><td><code>Muon_AccountingSync::issues</code></td><td>See and export issues. REST: read issues.</td></tr>
+        <tr><th scope="row">Retry and Ignore Issues</th><td><code>Muon_AccountingSync::issues_manage</code></td><td>Every button that solves an issue. REST: retry and ignore.</td></tr>
+        <tr><th scope="row">Call Log</th><td><code>Muon_AccountingSync::logs</code></td><td>See the calls to QuickBooks with their masked content.</td></tr>
+        <tr><th scope="row">Account Mapping</th><td><code>Muon_AccountingSync::mapping</code></td><td>All six pages of the group Mapping, and step 4 of the Setup.</td></tr>
+        <tr><th scope="row">Backfill</th><td><code>Muon_AccountingSync::backfill</code></td><td>See the backfills and their progress.</td></tr>
+        <tr><th scope="row">Start, Pause, Resume and Cancel</th><td><code>Muon_AccountingSync::backfill_manage</code></td><td>Estimate, start and steer a backfill.</td></tr>
+        <tr><th scope="row">Reconciliation</th><td><code>Muon_AccountingSync::reconciliation</code></td><td>See and export the days and their documents.</td></tr>
+        <tr><th scope="row">Reconcile, Check Accounting System and Re-queue</th><td><code>Muon_AccountingSync::reconciliation_manage</code></td><td>Compare again, read QuickBooks (metered calls), check balances, re-queue, re-post, accept a loss.</td></tr>
+        <tr><th scope="row">Payouts</th><td><code>Muon_AccountingSync::payouts</code></td><td>See and export payouts. REST: read payouts.</td></tr>
+        <tr><th scope="row">Import, Post and Ignore Payouts</th><td><code>Muon_AccountingSync::payouts_manage</code></td><td>Import files, fetch now, post, post anyway, match again, ignore, release, and the page Payout Profiles. REST: send a payout.</td></tr>
+        <tr><th scope="row">Daily Summaries</th><td><code>Muon_AccountingSync::summaries</code></td><td>See and export the summaries and the posting mode.</td></tr>
+        <tr><th scope="row">Close Days, Post Again, Change Posting Mode</th><td><code>Muon_AccountingSync::summaries_manage</code></td><td>Preview and close a day, post, post again, accept a loss, change the posting mode.</td></tr>
+        <tr><th scope="row">Changes from the Accounting System</th><td><code>Muon_AccountingSync::inbound</code></td><td>See the list of changes. The block on the Connections page also needs "Connections and Keys".</td></tr>
+        <tr><th scope="row">Retry, Ignore, Check, Test and Sync Stock</th><td><code>Muon_AccountingSync::inbound_manage</code></td><td>Retry or ignore a change, check now, send a test delivery, dry run and stock run.</td></tr>
+        <tr><th scope="row">Accounting Sync Settings</th><td><code>Muon_AccountingSync::config</code></td><td>The settings page Accounting Sync, and step 5 of the Setup. In the tree of permissions it is below Stores, Settings, Configuration.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Sync now</strong> needs a second permission of Magento, the one for the record. The action Sync to accounting in the grids of customers and products needs it too, and is hidden without it:</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-26">
+    <table>
+      <caption id="cap-26">Permissions for Sync now, besides "Run, Retry and Cancel Entries"</caption>
+      <thead><tr><th scope="col">Button on</th><th scope="col">Permission of Magento</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Order</th><td><code>Magento_Sales::actions_view</code></td></tr>
+        <tr><th scope="row">Invoice</th><td><code>Magento_Sales::sales_invoice</code></td></tr>
+        <tr><th scope="row">Credit memo</th><td><code>Magento_Sales::sales_creditmemo</code></td></tr>
+        <tr><th scope="row">Customer</th><td><code>Magento_Customer::manage</code></td></tr>
+        <tr><th scope="row">Product</th><td><code>Magento_Catalog::products</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="commands">Commands</h2>
+  <p>Run the commands in the Magento root folder. Each name starts with <code>bin/magento accounting-sync:</code>. The tables show only the part after it. Dates are written as YYYY-MM-DD.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-27">
+    <table>
+      <caption id="cap-27">Exit codes that all commands share</caption>
+      <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>Done</td></tr>
+        <tr><th scope="row">1</th><td>Failed or refused. The reason is printed</td></tr>
+        <tr><th scope="row">2</th><td>Wrong input, for example an unknown option value or company</td></tr>
+        <tr><th scope="row">3</th><td>Only <code>reconcile</code> and <code>summary:close</code>: the command worked, but it found differences</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><code>--connection</code> is the ID of the company, as <code>accounting-sync:status</code> shows it. You can leave it out when there is only one. With several companies, <code>run</code>, <code>inbound:run</code> and <code>sync</code> work without it. <code>payout:import --dry-run</code>, and <code>backfill</code> with <code>--run</code>, do too. All others ask for it.</p>
+  <h3 id="commands-everyday">Commands: everyday</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-28">
+    <table>
+      <caption id="cap-28">Everyday</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col">Exit codes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>status</code></th><td>None</td><td>Shows the connections, the outbox, open issues, calls of the month, active alerts and backfills, and what is missing before sales can be posted. When QuickBooks limits the calls, it also shows until when they are paused. It shows no keys, but it shows the company name and number.</td><td>0, 1</td></tr>
+        <tr><th scope="row"><code>run</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code>: only this company<br><code>--limit=&lt;n&gt;</code>, <code>-l</code>: most entries, default "Entries per Worker Pass"<br><code>--entry=&lt;id&gt;</code>, <code>-e</code>: only this outbox entry</td><td>Sends the waiting entries now. Without <code>-c</code> it works through all companies.</td><td>0<br>1: also when the sync is off<br>2</td></tr>
+        <tr><th scope="row"><code>sync &lt;type&gt; &lt;id&gt;</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--now</code>: send at once, do not wait for cron</td><td>Queues one record. Types: <code>customer</code>, <code>product</code>, <code>invoice</code>, <code>creditmemo</code>, <code>order</code>, <code>payment</code>, <code>payout</code>, <code>summary</code>. The ID is the internal ID in Magento, not the number. For <code>payment</code> it is the ID of the paid invoice. Without <code>-c</code> the command finds the company of the record by itself.</td><td>0: queued, or done with <code>--now</code><br>1: skipped or failed, with the reason<br>2: also when the sync refuses it</td></tr>
+        <tr><th scope="row"><code>connection:test</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--queue</code>: put a test entry into the outbox instead<br><code>--simulate-failure=&lt;kind&gt;</code>: only with <code>--queue</code> and not in production mode, <code>temporary</code> or <code>rejected</code></td><td>Tests the connection and reads the company settings again (the company check).</td><td>0, 1, 2</td></tr>
+        <tr><th scope="row"><code>reference:refresh</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--type=&lt;type&gt;</code>, <code>-t</code>: only this list, can be repeated. For QuickBooks: <code>account</code>, <code>tax_code</code>, <code>tax_rate</code>, <code>payment_method</code>, <code>term</code>, <code>class</code>, <code>location</code>, <code>item</code>, <code>sales_custom_field</code></td><td>Reads accounts, items, tax codes and the other lists again.</td><td>0, 1, 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="commands-backfill-and-reconciliation">Commands: backfill and reconciliation</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-29">
+    <table>
+      <caption id="cap-29">Backfill and reconciliation</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col">Exit codes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>backfill</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--from=&lt;date&gt;</code>: needed to start or estimate<br><code>--to=&lt;date&gt;</code>: default today<br><code>--type=&lt;type&gt;</code>, <code>-t</code>: <code>invoice</code> or <code>creditmemo</code>, can be repeated, default both<br><code>--estimate</code>, <code>--status</code>, <code>--pause</code>, <code>--resume</code>, <code>--cancel</code>: one of them<br><code>--run=&lt;id&gt;</code>: with pause, resume or cancel</td><td>Without an action it starts a backfill. Cron then posts the documents. Posted documents stay when you cancel.</td><td>0<br>1: also when another backfill is active or the company is not connected<br>2</td></tr>
+        <tr><th scope="row"><code>reconcile</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--from=&lt;date&gt;</code>: default the day of <code>--to</code><br><code>--to=&lt;date&gt;</code>: default yesterday<br><code>--ledger</code>: also read QuickBooks, at most 31 days<br><code>--clearing</code>: also compare the clearing accounts<br><code>--format=&lt;format&gt;</code>: <code>table</code> (default) or <code>csv</code><br><code>--requeue-missing</code>: queue what was never posted</td><td>Compares days. <code>--ledger</code> and <code>--clearing</code> use metered calls and ask first. <code>--no-interaction</code> answers yes. With <code>csv</code> the messages go to the error output.</td><td>0: no differences<br>1: also when you answer no<br>2<br>3: differences found</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="commands-payouts-and-daily-summaries">Commands: payouts and daily summaries</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-30">
+    <table>
+      <caption id="cap-30">Payouts and daily summaries</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col">Exit codes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>payout:import &lt;file&gt;</code></th><td><code>--profile=&lt;id or name&gt;</code>, <code>-p</code>: needed<br><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--dry-run</code>: only check the file</td><td>Imports a <code>.csv</code> or <code>.txt</code> file of at most 10 MB.</td><td>0<br>1: also when a row has an error or a payout is refused<br>2</td></tr>
+        <tr><th scope="row"><code>payout:fetch</code></th><td><code>--source=&lt;code&gt;</code>, <code>-s</code>: <code>stripe</code>, <code>paypal</code> or <code>mollie</code>, default all that are on<br><code>--from=&lt;date&gt;</code>, <code>--to=&lt;date&gt;</code>: UTC, both days included<br><code>--connection=&lt;id&gt;</code>, <code>-c</code></td><td>Fetches payouts now. Without dates it uses the normal window. With a date it imports only these days: the next hourly fetch still starts where the last complete one began, and the alert "Payout fetch failing" stays.</td><td>0: also when no add-on is on<br>1: also when a source was busy or a payout was refused<br>2</td></tr>
+        <tr><th scope="row"><code>summary:mode</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--set=&lt;mode&gt;</code>: <code>per_order</code> or <code>summary</code><br><code>--from=&lt;date&gt;</code>: first day of the new mode, default the next one, only with <code>--set</code></td><td>Shows how sales are posted, or changes it.</td><td>0, 1, 2</td></tr>
+        <tr><th scope="row"><code>summary:close</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--day=&lt;date&gt;</code>: default every day that is due<br><code>--dry-run</code>: only show the result</td><td>Closes business days and queues their summaries. <strong>A closed day cannot be opened again.</strong></td><td>0, 1<br>2: wrong connection<br>3: something stayed open, or the sums differ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="commands-changes-from-quickbooks">Commands: changes from QuickBooks</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-31">
+    <table>
+      <caption id="cap-31">Changes from QuickBooks</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col">Exit codes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>inbound:poll</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--since=&lt;time&gt;</code>: <code>YYYY-MM-DD</code> or <code>YYYY-MM-DD HH:MM</code> in UTC, at most 30 days back, default the last successful check</td><td>Asks QuickBooks for changes now.</td><td>0<br>1: also when changes are off<br>2</td></tr>
+        <tr><th scope="row"><code>inbound:run</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--limit=&lt;n&gt;</code>, <code>-l</code>: default 200</td><td>Processes the stored changes now. Without <code>-c</code> for all companies.</td><td>0<br>1: also when changes are off<br>2</td></tr>
+        <tr><th scope="row"><code>inbound:stock</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--sku=&lt;sku&gt;</code>, <code>-s</code>: only this product, can be repeated<br><code>--dry-run</code>: only show what would change</td><td>Updates the stock from QuickBooks now. The dry run works while stock updates are off, but "Accept Changes" must be on.</td><td>0<br>1: also when the run was stopped<br>2: also for an unknown SKU</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="commands-quickbooks-connection">Commands: QuickBooks connection</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-32">
+    <table>
+      <caption id="cap-32">QuickBooks connection</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col">Exit codes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>qbo:webhook:test</code></th><td><code>--connection=&lt;id&gt;</code>, <code>-c</code><br><code>--type=&lt;type&gt;</code> with <code>--id=&lt;id&gt;</code>: a QuickBooks record, for example <code>Item</code></td><td>Sends a signed notification to the store itself. With a record it is handled like a real one.</td><td>0: arrived and stored<br>1: not stored<br>2</td></tr>
+        <tr><th scope="row"><code>qbo:token:import</code></th><td><code>--realm-id=&lt;company ID&gt;</code>: needed<br><code>--environment=&lt;name&gt;</code>: <code>production</code> (default) or <code>sandbox</code><br><code>--website=&lt;code&gt;</code>: a company for this website only<br><code>--from-env=&lt;name&gt;</code>: read the token from this environment variable</td><td>Connects a company with an existing refresh token, for a store to which Intuit cannot send the browser back. The token is read from the standard input or the variable, never from the command line.</td><td>0, 1, 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <pre data-lang="bash"><code class="nohighlight"><span class="tok-comment"># What a backfill of one month would post, without posting it</span>
+bin/magento accounting-sync:backfill<span class="tok-opt"> --estimate</span><span class="tok-opt"> --from</span>=<span class="tok-num">2027</span>-<span class="tok-num">01</span>-<span class="tok-num">01</span><span class="tok-opt"> --to</span>=<span class="tok-num">2027</span>-<span class="tok-num">01</span>-<span class="tok-num">31</span>
+
+<span class="tok-comment"># Compare one week and write a file; the exit code is 3 when there are differences</span>
+bin/magento accounting-sync:reconcile<span class="tok-opt"> --from</span>=<span class="tok-num">2027</span>-<span class="tok-num">01</span>-<span class="tok-num">04</span><span class="tok-opt"> --to</span>=<span class="tok-num">2027</span>-<span class="tok-num">01</span>-<span class="tok-num">10</span><span class="tok-opt"> --format</span>=csv <span class="tok-punct">&gt;</span> days.csv
+
+<span class="tok-comment"># Send one invoice again, now</span>
+bin/magento accounting-sync:sync invoice <span class="tok-num">123</span><span class="tok-opt"> --now</span>
+
+<span class="tok-comment"># Connect with an existing token</span>
+printf <span class="tok-str">'%s'</span> <span class="tok-str">"$TOKEN"</span> <span class="tok-punct">|</span> bin/magento accounting-sync:qbo:token:import<span class="tok-opt"> --realm-id</span>=<span class="tok-punct">&lt;</span>company ID<span class="tok-punct">&gt;</span><span class="tok-opt"> --environment</span>=sandbox</code></pre>
+
+  <h2 id="cron">Cron jobs</h2>
+  <p>There are two cron groups, each with its own process: <code>muon_accountingsync_payouts</code> for the payout fetch, and <code>muon_accountingsync</code> for all other jobs. They need the normal Magento cron, every minute. The times use the clock and time zone in which Magento plans cron jobs.</p>
+  <div class="warn"><p><strong>Cron per group</strong> — a server that runs <code>bin/magento cron:run --group=...</code> must run both groups. Without <code>muon_accountingsync_payouts</code> no payouts are fetched, and no alert tells you.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-33">
+    <table>
+      <caption id="cap-33">All cron jobs</caption>
+      <thead><tr><th scope="col">Job</th><th scope="col">When</th><th scope="col">Schedule</th><th scope="col">What it does</th><th scope="col">Settings that switch it off</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>muon_accountingsync_worker</code></th><td>Every minute</td><td><code>* * * * *</code></td><td>Sends the waiting entries to QuickBooks.</td><td>Enable Sync</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_retry_due</code></th><td>Every minute</td><td><code>* * * * *</code></td><td>Tries documents again that waited for a customer, a product or a sale, when there were too many to do at once.</td><td>Enable Sync</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_backfill_feed</code></th><td>Every minute</td><td><code>* * * * *</code></td><td>Adds the documents of a running backfill to the outbox, a part at a time.</td><td>Enable Sync</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_inbound_worker</code></th><td>Every minute</td><td><code>* * * * *</code></td><td>Processes the changes that came from QuickBooks.</td><td>Enable Sync, Accept Changes</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_alerts</code></th><td>Every 5 minutes</td><td><code>*/5 * * * *</code></td><td>Checks the alert conditions and sends messages.</td><td>Enable Alerts</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_inbound_poll</code></th><td>Every 15 minutes</td><td><code>*/15 * * * *</code></td><td>Asks QuickBooks for changes, for each company whose interval has passed.</td><td>Enable Sync, Accept Changes</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_summary_close</code></th><td>Every 15 minutes</td><td><code>*/15 * * * *</code></td><td>Closes the days that have ended and queues their summaries.</td><td>Enable Sync, posting mode</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_stock_sync</code></th><td>Hourly, minute 5</td><td><code>5 * * * *</code></td><td>Starts the daily stock run when its hour has come, or goes on with it.</td><td>Enable Sync, Accept Changes, Update Stock Quantities</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_payout_fetch</code></th><td>Hourly, minute 15</td><td><code>15 * * * *</code></td><td>Fetches payouts from the provider add-ons that are switched on. Cron group <code>muon_accountingsync_payouts</code>.</td><td>Accept Payouts, Enabled of the add-on</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_qbo_token_keepalive</code></th><td>Hourly, minute 17</td><td><code>17 * * * *</code></td><td>Renews the login to QuickBooks before it ends.</td><td>Enable Sync</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_reconcile</code></th><td>Daily, 02:30</td><td><code>30 2 * * *</code></td><td>Compares the last days with what was posted. Checks the clearing balances. Before that it repairs payouts that are stuck as queued, asks about held invoices that were missed, and voids a forgotten test sale; these three run also when the setting is off.</td><td>Nightly Reconciliation, Check Clearing Balances Nightly</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_cleanup</code></th><td>Daily, 03:15</td><td><code>15 3 * * *</code></td><td>Deletes old data, after the days set in Log and Reconciliation.</td><td>None</td></tr>
+        <tr><th scope="row"><code>muon_accountingsync_expiry_check</code></th><td>Daily, 08:00</td><td><code>0 8 * * *</code></td><td>Marks a connection whose login has ended.</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="queue-consumer">Queue consumer</h3>
+  <p>The consumer is optional. It makes the sync faster: an entry is sent within seconds. Set "Send Wake-up Messages" to Yes and run the consumer. It uses the message broker of the store (<code>queue/default_connection</code> in <code>app/etc/env.php</code>). Limit the number of messages, because Magento keeps loaded orders in memory until the process ends.</p>
+  <pre data-lang="bash"><code class="nohighlight">bin/magento queue:consumers:start muon.accountingsync.outbox.wakeup<span class="tok-opt"> --max-messages</span>=<span class="tok-num">1000</span></code></pre>
+
+  <h2 id="rest">REST routes</h2>
+  <p>All routes start with <code>/rest/V1/muon-accounting-sync/</code> and need an admin or integration token with the permission. The <a href="developer-guide.html">developer guide</a> has requests, answers and errors. There is no GraphQL API.</p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-34">
+    <table>
+      <caption id="cap-34">REST routes</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">Route</th><th scope="col">Permission</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GET</th><td><code>status</code></td><td>Dashboard</td><td>State of the connections, the queue and the issues</td></tr>
+        <tr><th scope="row">GET</th><td><code>links</code></td><td>Outbox and Runs</td><td>Search which record is posted where</td></tr>
+        <tr><th scope="row">GET</th><td><code>links/:linkId</code></td><td>Outbox and Runs</td><td>One link</td></tr>
+        <tr><th scope="row">GET</th><td><code>issues</code></td><td>Issues</td><td>Search issues</td></tr>
+        <tr><th scope="row">GET</th><td><code>issues/:issueId</code></td><td>Issues</td><td>One issue</td></tr>
+        <tr><th scope="row">POST</th><td><code>issues/:issueId/retry</code></td><td>Retry and Ignore Issues</td><td>Retry the record</td></tr>
+        <tr><th scope="row">POST</th><td><code>issues/:issueId/ignore</code></td><td>Retry and Ignore Issues</td><td>Close the issue without sending</td></tr>
+        <tr><th scope="row">POST</th><td><code>sync</code></td><td>Run, Retry and Cancel Entries</td><td>Queue one record</td></tr>
+        <tr><th scope="row">GET</th><td><code>payouts</code></td><td>Payouts</td><td>Search payouts, at most 100 a page</td></tr>
+        <tr><th scope="row">GET</th><td><code>payouts/:payoutId</code></td><td>Payouts</td><td>One payout</td></tr>
+        <tr><th scope="row">POST</th><td><code>payouts</code></td><td>Import, Post and Ignore Payouts</td><td>Send one payout, at most 5,000 lines</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="limits">Limits</h2>
+  <h3 id="limits-numbers">Numbers</h3>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-35">
+    <table>
+      <caption id="cap-35">Limits of size and speed</caption>
+      <thead><tr><th scope="col">Subject</th><th scope="col">Limit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Requests to QuickBooks</th><td>5 a second and 300 a minute for each company</td></tr>
+        <tr><th scope="row">Entries in one worker pass</th><td>50 by default, 1000 at most. One pass a minute</td></tr>
+        <tr><th scope="row">Reconcile in the admin</th><td>31 days at a time</td></tr>
+        <tr><th scope="row">Check Accounting System</th><td>7 days in the admin, 31 days with the command. At least 4 metered calls for each day</td></tr>
+        <tr><th scope="row">Backfill</th><td>One active backfill for each company</td></tr>
+        <tr><th scope="row">Changes from QuickBooks</th><td>QuickBooks lists the last 30 days only</td></tr>
+        <tr><th scope="row">Check for changes</th><td>One metered call or more each time: about 2,900 a month at 15 minutes, about 30 a month daily</td></tr>
+        <tr><th scope="row">Notification of Intuit</th><td>1 MB</td></tr>
+        <tr><th scope="row">Payout file</th><td>10 MB, <code>.csv</code> or <code>.txt</code>. The preview is valid for 1 hour. Import a very large file with the command</td></tr>
+        <tr><th scope="row">Lines of a payout</th><td>5,000 from a file or over REST, 50,000 from an add-on</td></tr>
+        <tr><th scope="row">Fetch Now for payouts</th><td>20 seconds. The hourly job and the command have no limit</td></tr>
+        <tr><th scope="row">Actions for selected rows</th><td>1,000 rows at once: Outbox, issues, payouts, changes, customers and products</td></tr>
+        <tr><th scope="row">Lines of a daily summary</th><td>500. A larger day is split into several documents</td></tr>
+        <tr><th scope="row">Payments on one QuickBooks invoice</th><td>50 are checked. Above that the store sends nothing and tells you</td></tr>
+        <tr><th scope="row">Attached PDF</th><td>20 MB</td></tr>
+        <tr><th scope="row">Document number</th><td>21 characters</td></tr>
+        <tr><th scope="row">Custom field</th><td>31 characters. The memo takes up to 1,000 characters of a mapped value</td></tr>
+        <tr><th scope="row">Item name and SKU</th><td>100 characters. Longer names are shortened</td></tr>
+        <tr><th scope="row">REST search</th><td>100 records a page, 20 by default</td></tr>
+        <tr><th scope="row">Sign-in at Intuit</th><td>10 minutes, in the same browser</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="limits-functions">What the module does not do</h3>
+  <ul>
+    <li>It works with QuickBooks Online, not with QuickBooks Desktop.</li>
+    <li>It does not calculate tax. It sends the tax of Magento.</li>
+    <li>It creates no Magento orders from QuickBooks, and it handles no bills, vendors, purchases or payroll.</li>
+    <li>The home currency of the company must be the base currency of the website.</li>
+    <li>Payouts in another currency are held. Exchange gains and losses are not posted.</li>
+    <li>A company can be set for a website, not for a single store view.</li>
+    <li>A field that you empty in Magento keeps its old value in QuickBooks.</li>
+    <li>QuickBooks cannot void a credit memo. Cancel it there by hand.</li>
+    <li>Prices come from QuickBooks only when an item changes there. Website prices are not changed. A product that is linked in two companies gets neither stock nor price.</li>
+    <li>The admin texts are in English only.</li>
+  </ul>
+  <h3 id="limits-tests">What was not tested with real services</h3>
+  <ul>
+    <li>Notifications (webhooks) sent by Intuit. They were tested with signed test calls. Keep the regular check on.</li>
+    <li>A real closing date in QuickBooks.</li>
+    <li>Stripe, PayPal and Mollie with a live account. Compare the first payout of each provider with the bank statement.</li>
+    <li>Tax rates other than 20 % VAT in the United Kingdom, 10 % GST in Australia, 13 % HST in Canada, and US automated sales tax. Check others with your accountant.</li>
+    <li>MySQL 8 and Adobe Commerce.</li>
+  </ul>
+
+</main>
+
+<footer class="meta">
+  <p>Muon Accounting Sync 1.0.0 · checked against the code on 2026-12-29</p>
+</footer>
+
+</body>
+</html>
+

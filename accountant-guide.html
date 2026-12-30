@@ -1,0 +1,2257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- charset MUST stay first: these guides are opened over file://, where a
+     missing charset renders every em dash as "â€”". -->
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Sync for accountants and bookkeepers</title>
+<style>
+/* MUON-DOC-STYLE:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical stylesheet
+   Source of truth. Inline this file into every generated guide's <style>
+   block; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Visual system: system font stacks (no web-font request; works offline);
+   code in the locally installed Nordwand Mono, falling back to Cascadia Code / Consolas
+   Colour: the MUON brand, "Spark and Night" (final logo direction). Spark: ink
+   #0A0A0A and blue #2F5BFF on white. Night: white and cyan #4FD1FF on navy
+   #0B1026. Every text and code-token colour clears 4.5:1 on its own ground in
+   light, dark and print. --logo-mark is the bar-M mark in the theme's colours.
+   ========================================================================== */
+
+:root {
+  /* ground + ink — Spark */
+  --ground:#FFFFFF;
+  --surface:#F7F8FC;
+  --surface-2:#EEF1F8;
+  --code-bg:#F3F5FA;
+  --ink:#0A0A0A;
+  --ink-2:#3A3A3A;
+  --muted:#5B6070;
+  --rule:#D8DCE6;
+  --rule-soft:#E8EBF2;
+
+  /* brand — Spark blue; semantic colours stay distinct from it */
+  --accent:#2F5BFF;
+  --accent-deep:#2443D6;    --accent-soft:rgba(47,91,255,.09);
+  --info:#00708F;      --info-soft:rgba(0,112,143,.09);
+  --warn:#8A5A00;      --warn-soft:rgba(138,90,0,.11);
+  --danger:#B3261E;    --danger-soft:rgba(179,38,30,.09);
+  --ok:#1E7A46;        --ok-soft:rgba(30,122,70,.10);
+
+  /* code tokens — stored by `make docs-style` (bin/docs-highlight.mjs) or emitted by
+     doc-behavior.js. Every one clears 4.5:1 on --code-bg: tightest light 4.9 (str), dark 6.8 (comment), print 7.1. */
+  --tok-comment:#5B6070;  --tok-punct:#5B6070;
+  --tok-str:#1E7A46;      --tok-num:#B3401E;
+  --tok-key:#2443D6;      --tok-fn:#00708F;
+  --tok-cls:#6A3FC8;      --tok-tag:#2443D6;
+  --tok-attr:#8A5A00;     --tok-opt:#8A5A00;
+  --tok-var:#A3326E;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Nordwand Mono",ui-monospace,SFMono-Regular,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+
+  /* tells the UA to theme its own chrome: focus rings, scrollbars, selection */
+  color-scheme:light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0B1026;
+    --surface:#111836;
+    --surface-2:#18204A;
+    --code-bg:#070B1C;
+    --ink:#F4F6FC;
+    --ink-2:#C9CEE6;
+    --muted:#9AA2C6;
+    --rule:#2A3360;
+    --rule-soft:#1C2448;
+    --accent:#4FD1FF;
+    --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+    --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+    --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+    --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+    --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+    --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+    --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+    --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+    --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+    --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+    --tok-var:#FF8FC8;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:#0B1026;
+  --surface:#111836;
+  --surface-2:#18204A;
+  --code-bg:#070B1C;
+  --ink:#F4F6FC;
+  --ink-2:#C9CEE6;
+  --muted:#9AA2C6;
+  --rule:#2A3360;
+  --rule-soft:#1C2448;
+  --accent:#4FD1FF;
+  --accent-deep:#4FD1FF;    --accent-soft:rgba(79,209,255,.09);
+  --info:#8FB4FF;      --info-soft:rgba(143,180,255,.09);
+  --warn:#F2C46B;      --warn-soft:rgba(242,196,107,.11);
+  --danger:#FF8A7A;    --danger-soft:rgba(255,138,122,.09);
+  --ok:#6EDC9F;        --ok-soft:rgba(110,220,159,.10);
+  --tok-comment:#8E97BD;  --tok-punct:#8E97BD;
+  --tok-str:#7EE2A8;      --tok-num:#FF9E80;
+  --tok-key:#4FD1FF;      --tok-fn:#8FB4FF;
+  --tok-cls:#C4A7FF;      --tok-tag:#4FD1FF;
+  --tok-attr:#F2C46B;     --tok-opt:#F2C46B;
+  --tok-var:#FF8FC8;
+  --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%234FD1FF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* --- page ---------------------------------------------------------------- */
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:clamp(2.25rem,5vw,4rem) clamp(1.1rem,4vw,2.5rem) 5rem;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* One column, one left edge. Code, tables, diagrams and figures fill it (up to
+   1280px on a wide screen); prose keeps the reading measure (p/ul 90ch, lede
+   75ch, callouts 94ch), so lines stay readable while wide blocks stop scrolling. */
+main, .wrap { max-width:1280px; margin:0 auto; }
+
+/* --- headings ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family:var(--display);
+  color:var(--ink);
+  text-wrap:balance;
+  margin:0;
+}
+h1 { font-weight:700; font-size:clamp(2rem,5vw,2.9rem); line-height:1.05; letter-spacing:-.028em; }
+h2 {
+  font-weight:700; font-size:1.42rem; line-height:1.2; letter-spacing:-.016em;
+  margin:3rem 0 .9rem; padding-top:1.3rem; border-top:1px solid var(--rule);
+}
+h3 { font-weight:600; font-size:1.08rem; letter-spacing:-.006em; margin:2rem 0 .55rem; }
+/* the masthead already closes with a rule — don't stack a second one under it */
+.hero + h2, h2:first-child { border-top:0; padding-top:0; margin-top:2.25rem; }
+h4 { font-weight:600; font-size:.95rem; letter-spacing:-.002em; margin:1.5rem 0 .4rem; }
+
+/* --- masthead ------------------------------------------------------------ */
+
+.eyebrow, .crumb {
+  font-family:var(--mono);
+  font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  margin:0 0 .55rem;
+}
+.crumb a { color:var(--muted); }
+/* MUON bar-M mark before the masthead eyebrow, in the theme's colours (--logo-mark).
+   Pure CSS: no markup to author, no script, and empty content is not announced. */
+.hero .eyebrow::before {
+  content:""; display:inline-block;
+  width:20px; height:20px; margin-right:.55rem; vertical-align:-6px;
+  background:var(--logo-mark) center / contain no-repeat;
+}
+.hero {
+  display:flow-root;   /* contains the .theme-switch float */
+  padding-bottom:1.6rem; border-bottom:1px solid var(--ink); margin-bottom:2.25rem;
+}
+.lede, .lead {
+  font-size:1.14rem; color:var(--ink-2);
+  max-width:75ch; margin:1rem 0 0;
+}
+.sub { font-size:.95rem; color:var(--muted); margin:.35rem 0 0; }
+
+/* --- theme switch ---------------------------------------------------------
+   Built by doc-behavior.js, never authored into a guide — so it exists only
+   when JS ran, and a reader with JS off gets no dead control instead of a
+   button that does nothing. Floats top-right of the masthead; the eyebrow
+   flows alongside it, and long headings wrap around rather than collide.   */
+
+.theme-switch {
+  float:right;
+  display:flex;
+  margin:0 0 .6rem 1.25rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.theme-switch button {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  /* all-small-caps, never text-transform — the latter rewrites the accessible
+     name, so these would announce as "LIGHT"/"SYSTEM"/"DARK" (see rule 6). */
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  background:none;
+  border:0; border-left:1px solid var(--rule);
+  padding:.36em .72em .3em;
+  line-height:1.4;
+  cursor:pointer;
+}
+.theme-switch button:first-child { border-left:0; }
+.theme-switch button:hover { color:var(--ink); }
+.theme-switch button[aria-pressed="true"] { color:var(--accent); background:var(--accent-soft); }
+.theme-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* --- prose --------------------------------------------------------------- */
+
+/* Reading measure: 90ch (lede 75ch, callouts 94ch) in the 1280px column. */
+/* No word may push the page wide (WCAG 1.4.10 reflow at 320px): a long module
+   name in a link or heading breaks only when it cannot fit on a line. */
+main { overflow-wrap:break-word; }
+/* Images never wider than the column, figure or not. */
+main img { max-width:100%; height:auto; }
+p { margin:1rem 0; max-width:90ch; }
+ul, ol { margin:1rem 0; padding-left:1.4rem; max-width:90ch; }
+li { margin:.35em 0; color:var(--ink-2); }
+li::marker { color:var(--muted); }
+p, li { color:var(--ink-2); }
+strong { font-weight:600; color:var(--ink); }
+hr, .rule { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* Scroll containers take keyboard focus (Chrome does it for free, other engines
+   need tabindex="0"). The UA ring is ~1:1 on the dark ground, so paint our own. */
+pre:focus-visible, .scroll:focus-visible, .table-wrap:focus-visible,
+.figbox:focus-visible, .mermaid:focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+.steps { counter-reset:step; list-style:none; padding-left:0; }
+.steps > li {
+  counter-increment:step; position:relative;
+  padding-left:2.1rem; margin:.85em 0;
+}
+.steps > li::before {
+  content:counter(step);
+  position:absolute; left:0; top:.12em;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  color:var(--accent);
+  border:1px solid var(--accent); border-radius:2px;
+  min-width:1.45rem; padding:.1em 0;
+  text-align:center;
+}
+
+.toc, .links { list-style:none; padding-left:0; }
+.toc li, .links li { margin:.3em 0; }
+
+/* --- code ---------------------------------------------------------------- */
+
+code {
+  font-family:var(--mono); font-size:.82em; font-weight:400;
+  background:var(--surface-2); color:var(--ink);
+  padding:.1em .34em; border-radius:2px;
+  /* A long identifier must break rather than push the page wide (WCAG 1.4.10).
+     break-word, not anywhere: it moves a name to the next line whole and splits
+     it only when it cannot fit on a line at all (anywhere, or word-break:
+     break-word, split names mid-word where they would have fitted, and
+     squeezed table columns). */
+  overflow-wrap:break-word;
+}
+pre {
+  background:var(--code-bg);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1rem 1.1rem;
+  margin:1.3rem 0;
+  overflow-x:auto;
+  font-family:var(--mono); font-size:.82rem; line-height:1.6;
+  color:var(--ink);
+}
+/* inside a <pre> the block scrolls instead — never break the listing */
+pre code { background:none; padding:0; font-size:inherit; color:inherit;
+           overflow-wrap:normal; word-break:normal; }
+kbd {
+  font-family:var(--mono); font-size:.76em;
+  border:1px solid var(--rule); border-bottom-width:2px; border-radius:3px;
+  padding:.1em .4em; background:var(--surface);
+}
+
+/* Syntax colour is opt-in per block — <pre><code class="lang-xml"> — and
+   doc-behavior.js leaves a listing with no lang-* class completely alone.
+   Colour is decorative here: it never carries meaning the code doesn't
+   already state, so a reader who can't see it loses nothing (WCAG 1.4.1). */
+.tok-comment { color:var(--tok-comment); font-style:italic; }
+.tok-punct   { color:var(--tok-punct); }
+.tok-str     { color:var(--tok-str); }
+.tok-num     { color:var(--tok-num); }
+.tok-key     { color:var(--tok-key); font-weight:500; }
+.tok-fn      { color:var(--tok-fn); }
+.tok-cls     { color:var(--tok-cls); }
+.tok-tag     { color:var(--tok-tag); }
+.tok-attr    { color:var(--tok-attr); }
+.tok-opt     { color:var(--tok-opt); }
+.tok-var     { color:var(--tok-var); }
+
+/* Micro-labels (eyebrow, captions, Contents, callout labels, badges, buttons)
+   are 12px minimum (.75rem) with at most .04em tracking: readable small caps. */
+
+/* --- tables -------------------------------------------------------------- */
+
+.scroll, .table-wrap { overflow-x:auto; margin:1.3rem 0; }
+table {
+  border-collapse:collapse; width:100%; min-width:520px;
+  font-size:.94rem; font-variant-numeric:tabular-nums;
+  margin:1.3rem 0;
+}
+.scroll table, .table-wrap table { margin:0; }
+caption {
+  caption-side:top; text-align:left;
+  font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.04em; font-variant-caps:all-small-caps; color:var(--muted);
+  padding-bottom:.65rem;
+}
+th {
+  text-align:left; vertical-align:bottom;
+  font-family:var(--display); font-weight:600;
+  font-size:.78rem; letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted);
+  padding:0 1rem .5rem 0;
+  border-bottom:1px solid var(--ink);
+}
+td {
+  padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+  vertical-align:top; color:var(--ink-2);
+}
+td:first-child { color:var(--ink); }
+th:last-child, td:last-child { padding-right:0; }
+/* A row header (<th scope="row"> leading a body row) is content, not a column
+   label: body size and case, the row's own thin rule, bold to mark the row. */
+tbody th[scope="row"] {
+  font-family:inherit; font-size:inherit; letter-spacing:normal;
+  font-variant-caps:normal; font-weight:600; color:var(--ink);
+  vertical-align:top; padding:.7rem 1rem .7rem 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+/* Header row: a full-width rule above as well as below. On every cell of the
+   header row (thead, or a leading all-th row), never a lone th, so the line
+   always spans the table. */
+thead > tr:first-child > th,
+table > tbody:first-child > tr:first-child:not(:has(> td)) > th {
+  border-top:1px solid var(--ink); padding-top:.5rem;
+}
+
+/* --- callouts ------------------------------------------------------------
+   Base first, colour modifiers after, so `class="note warn"` resolves to warn
+   on source order without a specificity war.                                */
+
+.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout {
+  margin:1.4rem 0;
+  padding:.95rem 1.1rem;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  color:var(--ink-2);
+  max-width:94ch;
+}
+.note > :first-child, .warn > :first-child, .danger > :first-child,
+.ok > :first-child, .bad > :first-child, .callout > :first-child { margin-top:0; }
+.note > :last-child, .warn > :last-child, .danger > :last-child,
+.ok > :last-child, .bad > :last-child, .callout > :last-child { margin-bottom:0; }
+
+/* Links and menu paths on a tinted callout use --accent-deep: the brand blue reaches only
+   4.4:1 on the light warn/danger tints (needs 4.5). Same as --accent in dark. */
+:is(.note, .warn, .danger, .stop, .crit, .ok, .good, .bad, .callout) :is(a, .path) { color:var(--accent-deep); }
+.note { border-color:var(--info); background:var(--info-soft); }
+.note strong, .note .callout__label { color:var(--info); }
+
+.ok, .good, .callout--good { border-color:var(--ok); background:var(--ok-soft); }
+.ok strong, .good strong, .callout--good strong,
+.ok .callout__label, .good .callout__label { color:var(--ok); }
+
+.warn, .callout--warn { border-color:var(--warn); background:var(--warn-soft); }
+.warn strong, .callout--warn strong,
+.warn .callout__label, .callout--warn .callout__label { color:var(--warn); }
+
+.danger, .stop, .crit, .bad, .callout--stop {
+  border-color:var(--danger); background:var(--danger-soft);
+}
+.danger strong, .stop strong, .crit strong, .bad strong, .callout--stop strong,
+.danger .callout__label, .callout--stop .callout__label { color:var(--danger); }
+
+.callout__label {
+  display:block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  margin-bottom:.4rem;
+}
+
+/* --- cards + grids ------------------------------------------------------- */
+
+.card, .sheet, .shell {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.15rem 1.25rem;
+}
+.card > :first-child, .sheet > :first-child { margin-top:0; }
+.card > :last-child, .sheet > :last-child { margin-bottom:0; }
+
+.cards, .grid, .grid2, .cols, .compare {
+  display:grid; gap:1rem; margin:1.4rem 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+.grid2, .compare { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.column { min-width:0; }
+
+/* --- inline marks -------------------------------------------------------- */
+
+.path, .mono {
+  font-family:var(--mono); font-size:.82em;
+  color:var(--accent);
+  /* long Magento paths must reflow at 320px (WCAG 1.4.10), not push the page
+     wide; split only when a path cannot fit on a line (see code) */
+  overflow-wrap:break-word;
+}
+.mono { color:var(--ink); }
+.muted { color:var(--muted); }
+.mark { background:var(--accent-soft); padding:.05em .25em; border-radius:2px; }
+
+/* :not(pre *): a browser-side highlighter (Prism emits class="token tag") must
+   never turn code into badges. */
+:is(.chip, .tag, .pill, .badge):not(pre *) {
+  display:inline-block;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  padding:.22em .5em .18em;
+  border:1px solid var(--rule); border-radius:2px;
+  color:var(--muted); white-space:nowrap; vertical-align:.08em;
+}
+.chip-os, .chip-ok { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.chip-ee, .chip-warn { color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+.chip-bad { color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+
+.num { font-family:var(--mono); font-size:.82em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.v { font-family:var(--mono); font-size:.82em; color:var(--ok); }
+.v-hit { color:var(--ok); }
+.v-none, .v-miss { color:var(--muted); }
+.v-bad { color:var(--danger); }
+
+/* --- media --------------------------------------------------------------- */
+
+figure { margin:1.7rem 0; display:flex; flex-direction:column; gap:.75rem; }
+figure img, .shot, .mock {
+  max-width:100%; height:auto; display:block;
+  border:1px solid var(--rule); border-radius:3px;
+  background:var(--surface);
+}
+figcaption { font-size:.9rem; color:var(--muted); max-width:80ch; margin:0; }
+svg { max-width:100%; height:auto; }
+.mermaid { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:1rem; overflow-x:auto; }
+
+/* --- diagrams -------------------------------------------------------------
+   Hand-authored inline SVG. Neutral marks use currentColor so they follow the
+   theme; --accent is reserved for the one element carrying the claim.
+   Marker ids must be unique per page.                                        */
+
+.figbox {
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:1.5rem 1.25rem;
+  overflow-x:auto;
+}
+.dgm { display:block; width:100%; max-width:720px; height:auto; margin:0 auto; color:var(--ink-2); }
+.dgm .box       { fill:var(--surface-2); stroke:currentColor; stroke-opacity:.32; stroke-width:1; }
+.dgm .box-hl    { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+.dgm .box-ghost { fill:none; stroke:var(--accent); stroke-width:1.2; stroke-dasharray:5 4; }
+.dgm .t         { font-family:var(--display); font-size:13px; font-weight:600; fill:var(--ink); }
+.dgm .t-a       { fill:var(--accent); }
+.dgm .s         { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .edge      { stroke:currentColor; stroke-opacity:.5; stroke-width:1.2; fill:none; }
+.dgm .edge-a    { stroke:var(--accent); stroke-width:1.4; stroke-dasharray:5 4; fill:none; }
+.dgm .lbl       { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+.dgm .lbl-a     { fill:var(--accent); }
+.dgm .head-n    { fill:currentColor; fill-opacity:.5; }
+.dgm .head-a    { fill:var(--accent); }
+
+/* --- copy buttons -------------------------------------------------------------
+   Built by doc-behavior.js around each listing (.codebox > pre + .copy-btn);
+   absent without script. Sits in the listing's top-right corner and does not
+   scroll with a wide listing. The wrapper carries the listing's vertical margin
+   and the pre has none: a pre margin would collapse through .codebox (no border
+   or padding), so an offset based on it put the button 1.3rem too low. */
+.codebox { position:relative; margin:1.3rem 0; }
+.codebox > pre { margin:0; }
+.copy-btn {
+  position:absolute; top:.45rem; right:.45rem;
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); background:var(--surface);
+  border:1px solid var(--rule); border-radius:3px;
+  padding:.2em .6em .15em; line-height:1.5; cursor:pointer;
+  opacity:.85;
+}
+.copy-btn:hover, .copy-btn:focus-visible { opacity:1; color:var(--accent); border-color:var(--accent); }
+.copy-btn[data-state="ok"] { color:var(--ok); border-color:var(--ok); opacity:1; }
+.copy-btn[data-state="fail"] { color:var(--danger); border-color:var(--danger); opacity:1; }
+/* keep the first line of code clear of the button */
+.codebox > pre { padding-right:5.5rem; }
+.copy-status {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+
+/* --- contents sidebar ---------------------------------------------------------
+   <nav class="toc-side"> is generated by bin/docs-style.sh from the h2/h3
+   headings. Narrow screens: an inline list under the masthead. From 1180px: a
+   sticky sidebar left of the column, always on screen. CSS only, no script.
+   The nav keeps zero height in the flow (its list overflows into main's left
+   padding), so sticky holds it for the whole page without pushing content. */
+:root { --side:15rem; --side-gap:2.5rem; }
+.toc-side { margin:0 0 2rem; font-family:var(--display); }
+.toc-title {
+  font-family:var(--mono); font-size:.75rem; font-weight:500;
+  letter-spacing:.04em; font-variant-caps:all-small-caps;
+  color:var(--muted); margin:0 0 .5rem; max-width:none;
+}
+.toc-side ul { list-style:none; margin:0; padding:0; max-width:none; }
+.toc-side li { margin:0; }
+.toc-side ul ul { padding-left:.9rem; border-left:1px solid var(--rule-soft); margin:.1rem 0 .35rem .15rem; }
+.toc-side a {
+  display:block; padding:.22rem .5rem; border-radius:3px;
+  font-size:.9rem; line-height:1.35; color:var(--ink-2); text-decoration:none;
+}
+.toc-side ul ul a { font-size:.84rem; color:var(--muted); }
+.toc-side a:hover { color:var(--accent); background:var(--accent-soft); }
+.toc-side a[aria-current="true"] { color:var(--accent); background:var(--accent-soft); font-weight:600; }
+
+@media (min-width:1180px) {
+  main:has(> .toc-side) {
+    box-sizing:border-box;
+    max-width:calc(1280px + var(--side) + var(--side-gap));
+    padding-left:calc(var(--side) + var(--side-gap));
+  }
+  main > .toc-side {
+    position:sticky; top:1.5rem; z-index:1;
+    height:0; margin:0 0 0 calc(-1 * (var(--side) + var(--side-gap)));
+    width:var(--side);
+  }
+  main > .toc-side > ul {
+    max-height:calc(100vh - 5rem); overflow-y:auto; overscroll-behavior:contain;
+  }
+  /* headings scrolled to from the sidebar land below the top edge */
+  main h2[id], main h3[id] { scroll-margin-top:1.5rem; }
+}
+
+/* --- footer -------------------------------------------------------------- */
+
+.meta, footer {
+  margin-top:3.5rem; padding-top:1.1rem;
+  border-top:1px solid var(--rule);
+  font-size:.85rem; color:var(--muted);
+}
+.meta p, footer p { color:var(--muted); }
+
+/* --- print --------------------------------------------------------------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2:var(--ink);
+    --muted:#40444F;
+    --rule:#7C8296; --rule-soft:#7C8296;
+  }
+  a { text-decoration-thickness:2px; }
+  a:focus-visible { outline-width:3px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0;
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] { --muted:#C2C8E2; --rule:#6A73A0; --rule-soft:#6A73A0; }
+}
+
+@media print {
+  /* a dark-mode OS otherwise prints dark-theme ink onto this white ground */
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --ground:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F1F1F1;
+    --code-bg:#F5F5F5;
+    --ink:#000000;
+    --ink-2:#1A1A1A;
+    --muted:#4A4A4A;
+    --rule:#B0B0B0;
+    --rule-soft:#D4D4D4;
+    --accent:#1F3FCC;
+    --accent-deep:#1F3FCC;    --accent-soft:rgba(31,63,204,.09);
+    --info:#005A73;      --info-soft:rgba(0,90,115,.09);
+    --warn:#6E4800;      --warn-soft:rgba(110,72,0,.11);
+    --danger:#8F1E18;    --danger-soft:rgba(143,30,24,.09);
+    --ok:#175F37;        --ok-soft:rgba(23,95,55,.10);
+    --tok-comment:#4A4A4A;  --tok-punct:#4A4A4A;
+    --tok-str:#175F37;      --tok-num:#8F3318;
+    --tok-key:#1F3FCC;      --tok-fn:#005A73;
+    --tok-cls:#5530A6;      --tok-tag:#1F3FCC;
+    --tok-attr:#6E4800;     --tok-opt:#6E4800;
+    --tok-var:#842858;
+    --logo-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E");
+    color-scheme:light;
+  }
+  .theme-switch, .toc-side, .copy-btn { display:none; }
+  body { background:#fff; color:#000; padding:0; font-size:11pt; }
+  h2 { break-after:avoid; }
+  pre, table, figure, .note, .warn, .danger, .ok, .card { break-inside:avoid; }
+  a { color:#000; text-decoration:underline; }
+  a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.75em; color:#555; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition:text-decoration-color .15s ease; }
+  a:hover { text-decoration-color:currentColor; }
+}
+/* MUON-DOC-STYLE:END */
+</style>
+<script>
+/* MUON-DOC-JS:BEGIN v1 */
+/* ==========================================================================
+   Muon project documentation — canonical behaviour
+   Source of truth. Inlined into every generated guide's <script> block in
+   <head>; see .docs/assets/guide-template.html and `bin/docs-style.sh`.
+
+   Two features, both progressive enhancements — a guide with JS disabled
+   renders exactly as it did before this file existed:
+
+     1. Theme switcher — a Light/System/Dark control driving :root[data-theme],
+        which .docs/assets/doc-style.css already implements as three states.
+     2. Opt-in syntax highlighting for <pre><code class="lang-*"> blocks, and a
+        Copy button on every listing
+        (bash, php, xml/html, json, css/less, js, graphql, yaml, sql, http, diff, ini).
+
+   Inlined rather than <script src>: a relative src resolves over file:// only
+   while a guide sits at exactly .docs/<Module>/guides/, and breaks the moment
+   one is moved or sent to someone on its own. Guides must stay self-contained.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* --- theme --------------------------------------------------------------
+     Three states, matching the stylesheet exactly:
+       "light"  -> :root[data-theme="light"]
+       "dark"   -> :root[data-theme="dark"]
+       "system" -> no attribute; @media (prefers-color-scheme) decides
+     localStorage is wrapped throughout: Chrome throws SecurityError for it on
+     file://, and a guide must still render there.                          */
+
+  var KEY = "muon-doc-theme";
+  /* Also loaded by bin/docs-highlight.mjs under Node (no DOM): there it only
+     exports the tokenizer, so `make docs-style` colours listings at build time
+     with exactly these rules. */
+  var HAS_DOM = typeof document !== "undefined";
+  var root = HAS_DOM ? document.documentElement : null;
+
+  function readTheme() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function writeTheme(value) {
+    try {
+      if (value === "system") { localStorage.removeItem(KEY); }
+      else { localStorage.setItem(KEY, value); }
+    } catch (e) { /* private mode, file://, storage disabled — non-fatal */ }
+  }
+  function applyTheme(value) {
+    if (value === "light" || value === "dark") { root.setAttribute("data-theme", value); }
+    else { root.removeAttribute("data-theme"); }
+  }
+
+  /* Runs at parse time, before first paint: a stored dark preference must not
+     flash the light ground first. This is why the block sits in <head>. */
+  if (HAS_DOM) { applyTheme(readTheme()); }
+
+  var THEMES = [
+    ["light",  "Light"],
+    ["system", "System"],
+    ["dark",   "Dark"]
+  ];
+
+  function buildSwitch() {
+    /* The control is built here rather than authored into each guide, so the
+       markup has exactly one definition and no-JS never sees a dead button. */
+    if (document.querySelector(".theme-switch")) { return; }
+
+    var current = readTheme();
+    if (current !== "light" && current !== "dark") { current = "system"; }
+
+    var group = document.createElement("div");
+    group.className = "theme-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Colour theme");
+
+    var buttons = THEMES.map(function (spec) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = spec[1];
+      button.setAttribute("data-theme-set", spec[0]);
+      button.setAttribute("aria-pressed", String(spec[0] === current));
+      group.appendChild(button);
+      return button;
+    });
+
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-theme-set]");
+      if (!button) { return; }
+      var chosen = button.getAttribute("data-theme-set");
+      applyTheme(chosen);
+      writeTheme(chosen);
+      buttons.forEach(function (other) {
+        other.setAttribute(
+          "aria-pressed",
+          String(other.getAttribute("data-theme-set") === chosen)
+        );
+      });
+    });
+
+    /* Floats at the top-right of the masthead; .hero is display:flow-root so
+       it contains the float, and the eyebrow flows alongside it. */
+    var hero = document.querySelector(".hero");
+    if (hero) { hero.insertBefore(group, hero.firstChild); return; }
+    var main = document.querySelector("main") || document.body;
+    main.insertBefore(group, main.firstChild);
+  }
+
+  /* --- syntax highlighting -------------------------------------------------
+     Opt in per block: <pre><code class="lang-xml">. A bare <pre><code> is left
+     alone, so every listing written before this file keeps rendering as-is.
+     `make docs-style` (bin/docs-highlight.mjs) runs this same tokenizer at build
+     time and stores the spans in the guide; at runtime such blocks are skipped.
+
+     One ordered alternation per language, tokenized in a single left-to-right
+     pass. Deliberately NOT a chain of .replace() calls — the second call would
+     match inside the markup the first emitted and corrupt the listing.
+
+     Two rules for the patterns below:
+       - No capturing groups inside a pattern; use (?:...). build() wraps each
+         rule in exactly one group and identifies the match by group index.
+       - A rule may swallow the whitespace before its token — (?:^|\s) is how a
+         shell flag or keyword anchors to a word boundary without lookbehind.
+         Leading whitespace inside a coloured span is invisible, so this is
+         safe; leading punctuation would not be, hence \s and never [\s;|&].  */
+
+  var LANGS = {
+    bash: [
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["comment", /#[^\n]*/],
+      ["punct",   /^\$(?= )/],
+      ["var",     /\$(?:\{[^}]*\}|[A-Za-z_]\w*|[0-9@*?$!#])/],
+      ["key",     /(?:^|[ \t])(?:if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|exit|break|continue|local|readonly|export|source|set|unset|echo|cd|shift|trap|eval)\b/],
+      ["opt",     /(?:^|[ \t])--?[A-Za-z][\w-]*/],
+      ["num",     /\b\d+\b/],
+      ["punct",   /[|&;<>]+/]
+    ],
+    php: [
+      ["comment", /\/\/[^\n]*|#(?!\[)[^\n]*|\/\*[\s\S]*?\*\//],
+      ["attr",    /#\[[^\]\n]*\]/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["tag",     /<\?(?:php)?|\?>/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["key",     /\b(?:abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|empty|enum|extends|final|finally|fn|for|foreach|function|global|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|yield|null|true|false|void|never|mixed|iterable|object|self|parent|int|float|string|bool)\b/],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /->|=>|::|[{}()[\];,]/]
+    ],
+    xml: [
+      ["comment", /<!--[\s\S]*?-->/],
+      ["str",     /<!\[CDATA\[[\s\S]*?\]\]>/],
+      ["tag",     /<[?!\/]?[A-Za-z_][\w.:-]*|\/?>|\?>/],
+      ["attr",    /\b[A-Za-z_][\w.:-]*(?=\s*=)/],
+      ["str",     /"[^"]*"|'[^']*'/],
+      ["var",     /&[\w#]+;/]
+    ],
+    json: [
+      ["attr",    /"(?:[^"\\]|\\[\s\S])*"(?=\s*:)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:true|false|null)\b/],
+      ["num",     /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    css: [
+      ["comment", /\/\*[\s\S]*?\*\/|(?:^|[ \t])\/\/[^\n]*/],
+      ["str",     /\burl\([^)\n]*\)|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'/],
+      ["var",     /--[\w-]+/],
+      ["key",     /@[\w-]+/],
+      ["num",     /#[0-9a-fA-F]{3,8}\b/],
+      ["fn",      /[.#][A-Za-z_][\w-]*|&[\w-]*|\b[a-z-]+(?=\()/],
+      ["attr",    /\b[a-z-]+(?=\s*:)/],
+      ["num",     /\b\d*\.?\d+(?:px|rem|em|%|s|ms|vw|vh|ch|fr|deg)?\b/],
+      ["punct",   /[{};:,]/]
+    ],
+    js: [
+      ["comment", /\/\/[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`/],
+      ["key",     /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|get|if|import|in|instanceof|let|new|of|return|set|static|switch|this|throw|try|typeof|var|void|while|yield|null|undefined|true|false)\b/],
+      ["fn",      /\b[A-Za-z_$][\w$]*(?=\s*\()/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["num",     /\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b/],
+      ["punct",   /=>|\.\.\.|[{}()[\];,]/]
+    ],
+    graphql: [
+      ["comment", /#[^\n]*/],
+      ["str",     /"""[\s\S]*?"""|"(?:[^"\\]|\\[\s\S])*"/],
+      ["key",     /\b(?:query|mutation|subscription|fragment|on|type|input|interface|union|enum|scalar|schema|extend|implements|directive|true|false|null)\b/],
+      ["var",     /\$[A-Za-z_]\w*/],
+      ["attr",    /@[A-Za-z_]\w*/],
+      ["cls",     /\b[A-Z]\w*/],
+      ["fn",      /\b[a-z_]\w*(?=\s*[(:{])/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}()[\]:!=|,]|\.\.\./]
+    ],
+    yaml: [
+      ["comment", /(?:^|[ \t])#[^\n]*/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'(?:[^']|'')*'/],
+      ["attr",    /^[ \t]*-?[ \t]*[A-Za-z_][\w.\/-]*(?=[ \t]*:(?:[ \t]|$))/],
+      ["key",     /\b(?:true|false|null|yes|no|on|off)\b|~/],
+      ["var",     /[&*][\w-]+|![\w!\/-]+/],
+      ["num",     /-?\b\d+(?:\.\d+)?\b/],
+      ["punct",   /^---|^\.\.\.|[:\-|>[\]{},]/]
+    ],
+    sql: [
+      ["comment", /--[^\n]*|\/\*[\s\S]*?\*\//],
+      ["str",     /'(?:[^']|'')*'|`[^`]*`/],
+      ["key",     /\b(?:SELECT|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|DISTINCT|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS|COUNT|SUM|MIN|MAX|AVG|ASC|DESC|TRUE|FALSE)\b/i],
+      ["fn",      /\b[A-Za-z_]\w*(?=\s*\()/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[(),;=<>*.]/]
+    ],
+    http: [
+      ["comment", /^(?:#|\/\/)[^\n]*/],
+      ["key",     /^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b|^HTTP\/[\d.]+/],
+      ["attr",    /^[A-Za-z][\w-]*(?=:[ \t])/],
+      ["var",     /\{\{[^}\n]*\}\}/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"/],
+      ["num",     /\b\d{3}\b|\b\d+(?:\.\d+)?\b/],
+      ["punct",   /[{}[\],:]/]
+    ],
+    diff: [
+      ["comment", /^(?:diff |index |@@)[^\n]*/],
+      ["attr",    /^(?:\+\+\+|---)[^\n]*/],
+      ["str",     /^\+[^\n]*/],
+      ["key",     /^-[^\n]*/]
+    ],
+    ini: [
+      ["comment", /^[ \t]*[;#][^\n]*/],
+      ["tag",     /^[ \t]*\[[^\]\n]+\]/],
+      ["attr",    /^[ \t]*[A-Za-z_][\w.-]*(?=[ \t]*=)/],
+      ["str",     /"(?:[^"\\]|\\[\s\S])*"|'[^']*'/],
+      ["num",     /\b\d+(?:\.\d+)?\b/],
+      ["punct",   /=/]
+    ]
+  };
+
+  var ALIAS = {
+    sh: "bash", shell: "bash", console: "bash", terminal: "bash",
+    html: "xml", xhtml: "xml", svg: "xml",
+    less: "css", scss: "css", sass: "css",
+    jsonc: "json",
+    javascript: "js", ts: "js", typescript: "js", mjs: "js",
+    phtml: "php", gql: "graphql", graphqls: "graphql", yml: "yaml", mysql: "sql", mariadb: "sql",
+    rest: "http", patch: "diff", env: "ini", conf: "ini", toml: "ini", neon: "yaml",
+    php: "php", bash: "bash", xml: "xml", json: "json", css: "css", js: "js",
+    graphql: "graphql", yaml: "yaml", sql: "sql", http: "http", diff: "diff", ini: "ini"
+  };
+
+  var compiled = {};
+
+  function compile(lang) {
+    if (compiled[lang]) { return compiled[lang]; }
+    var rules = LANGS[lang];
+    var source = rules.map(function (rule) { return "(" + rule[1].source + ")"; }).join("|");
+    compiled[lang] = {
+      re: new RegExp(source, "gm"),
+      classes: rules.map(function (rule) { return rule[0]; })
+    };
+    return compiled[lang];
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlight(code, lang) {
+    var spec = compile(lang);
+    var re = spec.re;
+    var out = "";
+    var last = 0;
+    var match;
+
+    re.lastIndex = 0;
+    while ((match = re.exec(code)) !== null) {
+      if (match[0] === "") { re.lastIndex++; continue; }
+      if (match.index > last) { out += escapeHtml(code.slice(last, match.index)); }
+      var cls = spec.classes[0];
+      for (var i = 1; i < match.length; i++) {
+        if (match[i] !== undefined) { cls = spec.classes[i - 1]; break; }
+      }
+      out += '<span class="tok-' + cls + '">' + escapeHtml(match[0]) + "</span>";
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(code.slice(last));
+  }
+
+  function highlightAll() {
+    var blocks = document.querySelectorAll("pre > code[class]");
+    Array.prototype.forEach.call(blocks, function (block) {
+      var declared = /(?:^|\s)(?:lang|language)-([\w+-]+)/.exec(block.className);
+      if (!declared) { return; }
+      var lang = ALIAS[declared[1].toLowerCase()];
+      if (!lang || !LANGS[lang]) { return; }
+      /* Already coloured by `make docs-style` (build time): leave it, so a
+         viewer that runs no script shows the same colours as one that does. */
+      if (block.querySelector("[class^='tok-']")) {
+        block.parentNode.setAttribute("data-lang", lang);
+        return;
+      }
+      /* textContent, not innerHTML: the source is HTML-escaped, and the DOM has
+         already decoded it — tokenizing the raw entities would match &lt; as a
+         tag opener and re-escaping on emit keeps the listing verbatim. */
+      block.innerHTML = highlight(block.textContent, lang);
+      block.parentNode.setAttribute("data-lang", lang);
+    });
+  }
+
+  function ready(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else { fn(); }
+  }
+
+  if (!HAS_DOM) {
+    if (typeof module === "object" && module.exports) {
+      module.exports = {
+        highlight: highlight,
+        resolve: function (name) {
+          var lang = ALIAS[String(name).toLowerCase()];
+          return lang && LANGS[lang] ? lang : null;
+        }
+      };
+    }
+    return;
+  }
+
+  /* --- contents sidebar: mark the section being read ----------------------
+     Progressive enhancement over the generated <nav class="toc-side">: the
+     link of the last heading above the top third of the viewport gets
+     aria-current="true". Without script the sidebar still works, unmarked. */
+  function trackSections() {
+    var nav = document.querySelector(".toc-side");
+    if (!nav || !("IntersectionObserver" in window)) { return; }
+    var links = {};
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
+      links[decodeURIComponent(a.getAttribute("href").slice(1))] = a;
+    });
+    var heads = Array.prototype.filter.call(
+      document.querySelectorAll("main h2[id], main h3[id]"),
+      function (h) { return links[h.id]; }
+    );
+    if (!heads.length) { return; }
+    var current = null;
+    function mark() {
+      var line = window.innerHeight / 3, active = heads[0];
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= line) { active = heads[i]; } else { break; }
+      }
+      if (active === current) { return; }
+      if (current) { links[current.id].removeAttribute("aria-current"); }
+      current = active;
+      links[current.id].setAttribute("aria-current", "true");
+    }
+    var observer = new IntersectionObserver(mark, { rootMargin: "0px 0px -66% 0px" });
+    heads.forEach(function (h) { observer.observe(h); });
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
+  /* --- copy buttons --------------------------------------------------------
+     A "Copy" button on every code listing (not Mermaid sources). Built here,
+     so without script there is no dead button and guides need no markup. The
+     listing is wrapped in .codebox so the button stays put while a long
+     listing scrolls sideways. Copies the plain text (no colour markup).
+     navigator.clipboard works over file:// in Chrome (a secure context); the
+     execCommand fallback covers browsers that refuse it. One polite live
+     region announces the result to screen readers. */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed"; area.style.opacity = "0"; area.style.top = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) { resolve(); } else { reject(new Error("copy refused")); }
+    });
+  }
+
+  function addCopyButtons() {
+    var blocks = document.querySelectorAll("pre:not(.mermaid) > code");
+    if (!blocks.length) { return; }
+    var status = document.createElement("span");
+    status.className = "copy-status";
+    status.setAttribute("aria-live", "polite");
+    document.body.appendChild(status);
+
+    Array.prototype.forEach.call(blocks, function (code) {
+      var pre = code.parentNode;
+      if (pre.parentNode.classList && pre.parentNode.classList.contains("codebox")) { return; }
+      var box = document.createElement("div");
+      box.className = "codebox";
+      pre.parentNode.insertBefore(box, pre);
+      box.appendChild(pre);
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-btn";
+      button.textContent = "Copy";
+      var lang = pre.getAttribute("data-lang");
+      button.setAttribute("aria-label", lang ? "Copy " + lang + " code" : "Copy code");
+      box.appendChild(button);
+
+      var timer = null;
+      button.addEventListener("click", function () {
+        copyText(code.textContent.replace(/\n$/, "")).then(function () {
+          button.textContent = "Copied";
+          button.setAttribute("data-state", "ok");
+          status.textContent = "Code copied to the clipboard";
+        }, function () {
+          button.textContent = "Press Ctrl+C";
+          button.setAttribute("data-state", "fail");
+          status.textContent = "Copy failed; the code is selected, press Ctrl+C";
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = "Copy";
+          button.removeAttribute("data-state");
+          status.textContent = "";
+        }, 1800);
+      });
+    });
+  }
+
+  ready(function () {
+    buildSwitch();
+    highlightAll();
+    trackSections();
+    addCopyButtons();
+  });
+})();
+/* MUON-DOC-JS:END */
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28.88 0 28 28'%3E%3Crect x='33.22' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3Crect x='41.08' y='3' width='3.6' height='13' fill='%232F5BFF'/%3E%3Crect x='48.94' y='3' width='3.6' height='22' fill='%230A0A0A'/%3E%3C/svg%3E">
+</head>
+<body>
+<main><!-- MUON-DOC-TOC:BEGIN -->
+<nav class="toc-side" aria-label="Contents">
+<p class="toc-title">Contents</p>
+<ul class="toc">
+<li><a href="#the-short-version">The short version</a></li>
+<li><a href="#decisions">Decisions the accountant must confirm</a></li>
+<li><a href="#which-document-each-store-event-makes">Which document each store event makes</a><ul>
+<li><a href="#the-memo-and-the-ref-line">The memo and the Ref line</a></li>
+<li><a href="#lines-and-accounts-of-a-sale">Lines and accounts of a sale</a></li>
+<li><a href="#customers-and-items">Customers and items</a></li>
+</ul></li>
+<li><a href="#worked-examples">Worked examples</a><ul>
+<li><a href="#example-1-a-paid-order">Example 1: a paid order</a></li>
+<li><a href="#example-2-a-partial-refund">Example 2: a partial refund</a></li>
+<li><a href="#example-3-an-order-on-terms-paid-in-two-parts">Example 3: an order on terms, paid in two parts</a></li>
+<li><a href="#example-4-a-cancellation">Example 4: a cancellation</a></li>
+<li><a href="#example-5-a-payout-with-a-fee">Example 5: a payout with a fee</a></li>
+<li><a href="#example-6-a-foreign-order-with-rounding">Example 6: a foreign order with rounding</a></li>
+<li><a href="#example-7-a-daily-summary">Example 7: a daily summary</a></li>
+</ul></li>
+<li><a href="#the-clearing-account">The clearing account</a><ul>
+<li><a href="#rules-for-the-account">Rules for the account</a></li>
+<li><a href="#when-it-returns-to-zero">When it returns to zero</a></li>
+<li><a href="#the-clearing-balance-check">The clearing balance check</a></li>
+</ul></li>
+<li><a href="#payouts-and-bank-matching">Payouts and bank matching</a><ul>
+<li><a href="#read-a-deposit">Read a deposit</a></li>
+<li><a href="#match-the-bank-feed">Match the bank feed</a></li>
+<li><a href="#held-payouts">Held payouts</a></li>
+<li><a href="#good-to-know-about-providers">Good to know about providers</a></li>
+</ul></li>
+<li><a href="#sales-on-terms-invoices-payments-and-credits">Sales on terms: invoices, payments and credits</a><ul>
+<li><a href="#record-the-money-in-one-place">Record the money in one place</a></li>
+<li><a href="#refund-of-a-sale-on-terms">Refund of a sale on terms</a></li>
+<li><a href="#issues-that-ask-for-your-decision">Issues that ask for your decision</a></li>
+</ul></li>
+<li><a href="#tax-by-region">Tax by region</a><ul>
+<li><a href="#united-states-automated-sales-tax">United States, automated sales tax</a></li>
+<li><a href="#united-states-manual-sales-tax">United States, manual sales tax</a></li>
+<li><a href="#united-kingdom-and-eu">United Kingdom and EU</a></li>
+<li><a href="#canada">Canada</a></li>
+<li><a href="#australia">Australia</a></li>
+<li><a href="#sales-without-tax">Sales without tax</a></li>
+</ul></li>
+<li><a href="#discounts-shipping-rounding-gift-cards-and-store-credit">Discounts, shipping, rounding, gift cards and store credit</a><ul>
+<li><a href="#discounts-shipping-and-rounding">Discounts, shipping and rounding</a></li>
+<li><a href="#gift-cards-store-credit-and-reward-points-that-are-used">Gift cards, store credit and reward points that are used</a></li>
+</ul></li>
+<li><a href="#foreign-currency">Foreign currency</a><ul>
+<li><a href="#exchange-gains-and-losses">Exchange gains and losses</a></li>
+</ul></li>
+<li><a href="#classes-and-locations">Classes and locations</a></li>
+<li><a href="#daily-summaries">Daily summaries</a><ul>
+<li><a href="#what-a-summary-contains">What a summary contains</a></li>
+<li><a href="#trace-one-order">Trace one order</a></li>
+<li><a href="#late-sales-and-cancellations">Late sales and cancellations</a></li>
+</ul></li>
+<li><a href="#reconciliation">Reconciliation</a></li>
+<li><a href="#closed-periods">Closed periods</a></li>
+<li><a href="#changes-made-in-quickbooks">Changes made in QuickBooks</a><ul>
+<li><a href="#stock-counts">Stock counts</a></li>
+</ul></li>
+<li><a href="#corrections">Corrections: what to edit, and where</a><ul>
+<li><a href="#you-changed-something-by-mistake">You changed something by mistake</a></li>
+</ul></li>
+<li><a href="#month-end-checklist">Month-end checklist</a></li>
+<li><a href="#questions-for-the-store-owner">Questions for the store owner</a><ul>
+<li><a href="#before-the-start">Before the start</a></li>
+<li><a href="#every-month">Every month</a></li>
+</ul></li>
+</ul>
+</nav>
+<!-- MUON-DOC-TOC:END -->
+
+
+<div class="hero">
+  <div class="eyebrow">Muon Accounting Sync · 1.0.0 · accountant guide</div>
+  <h1>Accounting Sync for accountants and bookkeepers</h1>
+  <p class="lede">What the store posts to QuickBooks Online, with debits and credits. How to match the bank, close a month, and correct a mistake without breaking the books.</p>
+</div>
+
+<h2 id="the-short-version">The short version</h2>
+
+<ul>
+  <li>The store runs on Magento. Its module Accounting Sync posts sales, payments, refunds and payouts to QuickBooks Online for you.</li>
+  <li>Every document it makes has a line in the memo that starts with <code>Ref: magento-</code>.</li>
+  <li>Card and wallet payments go to a <strong>clearing account</strong> first. One deposit per payout moves the money to the bank and books the fees.</li>
+  <li>Match the bank feed to these deposits. Do not add the bank line as new income.</li>
+  <li>Do not edit, void or delete a posted document. The order is corrected in the store, and the correction is posted.</li>
+</ul>
+
+<p>You can do most of this work without a login to the store. For some checks you need a list or a picture from the store owner. If you have a login, the menu paths in this guide show where to look.</p>
+
+<div class="note"><p><strong>No tax, legal or accounting advice</strong> — this guide says what the software does. You decide whether it is right for these books. The choices that need your decision are listed in <a href="#decisions">Decisions the accountant must confirm</a>.</p></div>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-1">
+  <table>
+    <caption id="cap-1">Words used in this guide</caption>
+    <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Store</th><td>The online shop and its Magento software</td></tr>
+      <tr><th scope="row">Invoice in Magento</th><td>The store’s own invoice. It can become a sales receipt, an invoice, or only a payment in QuickBooks</td></tr>
+      <tr><th scope="row">Credit memo in Magento</th><td>Any refund in the store. In QuickBooks it becomes a refund receipt or a credit memo</td></tr>
+      <tr><th scope="row">On terms</th><td>The customer pays later, for example by bank transfer, check or purchase order</td></tr>
+      <tr><th scope="row">Provider</th><td>The company that collects payments, for example Stripe, PayPal or Mollie</td></tr>
+      <tr><th scope="row">Payout</th><td>The transfer from the provider to the bank: many sales in one amount, less fees</td></tr>
+      <tr><th scope="row">Clearing account</th><td>A balance sheet account that holds money the provider has collected but not paid out yet</td></tr>
+      <tr><th scope="row">Mapping</th><td>The choice of QuickBooks accounts, items and tax codes, made in the store</td></tr>
+      <tr><th scope="row">Issue</th><td>A problem in the store that a person must solve. Until then the document may be missing in QuickBooks</td></tr>
+      <tr><th scope="row">Home currency</th><td>The main currency of the QuickBooks company. It must be the base currency of the store</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="decisions">Decisions the accountant must confirm</h2>
+
+<p>The software never invents an account or a tax code. Somebody chooses them, and many of these choices are accounting decisions. Confirm this list with the store owner before the first real document is posted. What to set up in QuickBooks itself, before the store is connected, is in <a href="prepare-quickbooks-guide.html">Prepare QuickBooks Online</a>.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-2">
+  <table>
+    <caption id="cap-2">Accounting decisions and where they are set</caption>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Default or behaviour</th><th scope="col">Set in the store under</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">First day to post. Which sales are in the books already?</th><td>The day the company was connected</td><td>Settings → Sales → Start Date</td></tr>
+      <tr><th scope="row">Date of a sale: invoice date or order date</th><td>Invoice date, in the time zone of the store</td><td>Settings → Sales → Document Date</td></tr>
+      <tr><th scope="row">Which payment methods are paid later (an open invoice)</th><td>None: every sale is a paid sale</td><td>Settings → Sales on Terms → Rules by Payment Method</td></tr>
+      <tr><th scope="row">Income accounts for products, shipping and rounding</th><td>You choose them</td><td>Mapping → Account Mapping and Sales Mapping</td></tr>
+      <tr><th scope="row">Clearing account of each payment method</th><td>Without a choice, a sale goes to Undeposited Funds</td><td>Mapping → Sales Mapping</td></tr>
+      <tr><th scope="row">Tax code of each tax rate, and the code for sales without tax</th><td>No guess. Without a needed code nothing is posted</td><td>Mapping → Tax Mapping</td></tr>
+      <tr><th scope="row">Accounts for fees, chargebacks, adjustments, reserves and unknown money</th><td>You choose them for each provider</td><td>Mapping → Payout Mapping</td></tr>
+      <tr><th scope="row">Liability accounts for gift cards, store credit and reward points</th><td>You choose them</td><td>Mapping → Sales Mapping → Liability Items</td></tr>
+      <tr><th scope="row">One document per order, or daily summaries</th><td>One document per order</td><td>Accounting → Daily Summaries → Change Posting Mode</td></tr>
+      <tr><th scope="row">Post foreign orders in the order currency</th><td>No: in the currency of the store</td><td>Settings → Sales → Document Currency</td></tr>
+      <tr><th scope="row">Refund of a paid sale: money back or credit on account</th><td>Money back</td><td>Settings → Refunds and Cancellations → Refund Document Type</td></tr>
+      <tr><th scope="row">Where payments of open invoices are recorded: store or QuickBooks</th><td>In the store</td><td>Settings → Changes from the Accounting System</td></tr>
+      <tr><th scope="row">Classes and locations</th><td>Off</td><td>Settings → Class and Location</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>All paths start with <strong>Accounting Sync →</strong>. “Settings” is Accounting Sync → Configuration → Settings. The administrator finds each field in the <a href="settings-reference.html">settings reference</a>, and the first setup in the <a href="setup-guide.html">setup guide</a>.</p>
+
+<h2 id="which-document-each-store-event-makes">Which document each store event makes</h2>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-3">
+  <table>
+    <caption id="cap-3">Store events and QuickBooks documents, with the default settings</caption>
+    <thead><tr><th scope="col">In the store</th><th scope="col">In QuickBooks</th><th scope="col">Date</th><th scope="col">Number</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">An order is paid at once, by card or wallet</th><td>Sales receipt</td><td>Date of the store invoice</td><td>Order number</td></tr>
+      <tr><th scope="row">An order on terms is placed (rule “Order placed”)</th><td>Invoice for the whole order</td><td>Order date</td><td>Order number</td></tr>
+      <tr><th scope="row">A store invoice is created on terms (rule “Invoice created”)</th><td>Invoice</td><td>Date of the store invoice</td><td>Order number</td></tr>
+      <tr><th scope="row">A payment is recorded for an open sale</th><td>Payment, linked to the invoice</td><td>Day of the payment if the store knows it, else the date of the store invoice</td><td>None. Reference no. has the payment number of the provider</td></tr>
+      <tr><th scope="row">A paid sale is refunded</th><td>Refund receipt</td><td>Date of the store credit memo</td><td>Number of the store credit memo</td></tr>
+      <tr><th scope="row">An unpaid invoice is credited</th><td>Credit memo, and a payment of 0.00 that applies it to the invoice</td><td>Date of the store credit memo</td><td>Number of the store credit memo</td></tr>
+      <tr><th scope="row">An unpaid order is cancelled</th><td>The invoice is voided: it stays, with amounts of 0.00</td><td>Unchanged</td><td>Unchanged</td></tr>
+      <tr><th scope="row">A provider pays out</th><td>Deposit into the bank account</td><td>Payout date</td><td>None</td></tr>
+      <tr><th scope="row">Daily summaries are on</th><td>One sales receipt for sales and one refund receipt for refunds, for each payment method and day</td><td>The business day</td><td><code>DS-</code> or <code>DR-</code>, the day and a number, for example <code>DS-270104-12</code></td></tr>
+      <tr><th scope="row">The setup is tested</th><td>A small sales receipt that is voided at once</td><td>Day of the test</td><td><code>TEST-</code> and a number</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li>A normal document arrives within a minute or two. Checkout never waits for QuickBooks.</li>
+  <li>An order can have several store invoices. The second document then has <code>-2</code> after the order number, the third <code>-3</code>.</li>
+  <li>Numbers are sent only when <strong>Custom transaction numbers</strong> is on in QuickBooks. Otherwise QuickBooks gives its own numbers, and you find the order by the memo. A number has at most 21 characters.</li>
+  <li>An order that is on hold, in review or waiting for an online payment is not posted before its release.</li>
+  <li>A guest order on terms always waits for its store invoice, because nobody checks the email address that a guest types.</li>
+  <li>Invoices with a total of 0.00 are posted by default. The store owner can switch this off.</li>
+</ul>
+
+<h3 id="the-memo-and-the-ref-line">The memo and the Ref line</h3>
+
+<p>The memo is your way from QuickBooks back to the store. This is the memo of an invoice in a test company:</p>
+
+<pre><code class="lang-text">Magento order 9000000020, invoice 9000000020
+Flat Rate - Fixed
+Ref: magento-invoice-324</code></pre>
+
+<ul>
+  <li>Line 1 names the order and the invoice. The store owner can change this text. An invoice for a whole order names only the order.</li>
+  <li>Lines in the middle are optional: a value the store owner chose, a purchase order number (<code>PO number:</code>), or the full payment number (<code>Transaction:</code>).</li>
+  <li>The last line is the Ref line. Its number is an internal number of the store, often not the invoice number.</li>
+</ul>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-4">
+  <table>
+    <caption id="cap-4">What the Ref line tells you</caption>
+    <thead><tr><th scope="col">Starts with</th><th scope="col">Document</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>Ref: magento-invoice-</code></th><td>A sale, posted for one store invoice</td></tr>
+      <tr><th scope="row"><code>Ref: magento-order-</code></th><td>A sale on terms, posted for the whole order</td></tr>
+      <tr><th scope="row"><code>Ref: magento-payment-</code></th><td>A payment for an open invoice</td></tr>
+      <tr><th scope="row"><code>Ref: magento-creditmemo-</code></th><td>A refund or credit</td></tr>
+      <tr><th scope="row"><code>Ref: magento-credit-application-</code></th><td>A credit applied to an invoice</td></tr>
+      <tr><th scope="row"><code>Ref: magento-payout-</code></th><td>A deposit of a payout</td></tr>
+      <tr><th scope="row"><code>Ref: magento-summary-</code></th><td>A daily summary</td></tr>
+      <tr><th scope="row"><code>Ref: magento-setup_test-</code></th><td>The test sale of the setup</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="danger"><p><strong>Keep the Ref line</strong> — do not remove or change it. The store uses it to find the document again. Without it, the store cannot void the document, and a repeated posting can create a second one. Add your own notes above it.</p></div>
+
+<h3 id="lines-and-accounts-of-a-sale">Lines and accounts of a sale</h3>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-5">
+  <table>
+    <caption id="cap-5">What is on a sales receipt or invoice, and where it is booked</caption>
+    <thead><tr><th scope="col">Part</th><th scope="col">How it is sent</th><th scope="col">Account</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Product</th><td>One line per product: quantity, unit price, amount without tax and before discount</td><td>Income account of the QuickBooks item</td></tr>
+      <tr><th scope="row">Product variant</th><td>One line on the variant that was sold, with the chosen options in the description</td><td>Income account of the item</td></tr>
+      <tr><th scope="row">Bundle</th><td>With a fixed price: one line, with its parts in the description. Otherwise one line per part</td><td>Income account of the item or items</td></tr>
+      <tr><th scope="row">Deleted product</th><td>A line on the Fallback Item, with the old name and SKU</td><td>Income account of that item</td></tr>
+      <tr><th scope="row">Shipping</th><td>One line without tax</td><td>The shipping account of QuickBooks, or the account of the Shipping Item when shipping is off in QuickBooks</td></tr>
+      <tr><th scope="row">Discount</th><td>One discount line for the document. When discounts are off in QuickBooks, each line is reduced instead</td><td>The discount account of QuickBooks, or no separate account</td></tr>
+      <tr><th scope="row">Rounding</th><td>A line of at most 0.05, only when the parts do not add up to the total</td><td>Account of the Adjustment Item, for example “Rounding Adjustment”</td></tr>
+      <tr><th scope="row">Gift card, store credit or reward points used</th><td>A negative line without tax</td><td>A liability account, through the item for this kind</td></tr>
+      <tr><th scope="row">Tax</th><td>The amount calculated by the store</td><td>The tax accounts of QuickBooks</td></tr>
+      <tr><th scope="row">Total of a paid sale</th><td>“Deposit to” on the receipt</td><td>Clearing account of the payment method</td></tr>
+      <tr><th scope="row">Total of a sale on terms</th><td>Open balance of the invoice</td><td>Accounts receivable</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li>If the parts and the total differ by more than 0.05, nothing is sent and an issue opens.</li>
+  <li>A unit price can have up to 6 decimals, so that price × quantity gives the exact amount. In a rare case the line has quantity 1 and the real quantity is in the description.</li>
+  <li>For items that QuickBooks counts as <strong>inventory</strong>, QuickBooks itself books the cost of goods sold and the stock value. The store sends no cost entry. By default, simple products are created as non-inventory items, so there is no such booking.</li>
+</ul>
+
+<h3 id="customers-and-items">Customers and items</h3>
+
+<ul>
+  <li>The store looks for a customer by email address. It uses your record when exactly one matches. The same name alone is not enough. If your customer has no email address in QuickBooks, the store creates a second one, for example “Jane Doe (jane@example.com)”.</li>
+  <li>It looks for an item by SKU (article number), then by name, if your item has no SKU. What it does not find, it creates.</li>
+  <li>Guests get one customer per email address, or all share one customer named “Web guest”. This is a setting.</li>
+  <li>Daily summaries are on one customer, “Daily Sales”. They show no names of buyers.</li>
+</ul>
+
+<h2 id="worked-examples">Worked examples</h2>
+
+<p>The examples belong together. All use 20 % tax, prices without tax, and one home currency. Each entry shows what the document does in the general ledger. The account names are examples. Yours can differ.</p>
+
+<h3 id="example-1-a-paid-order">Example 1: a paid order</h3>
+
+<p>Order 1001: two mugs at 40.00 and one coaster at 20.00. The products have a discount of 10 %. Shipping is 10.00. The tax is 20 % of 100.00 − 10.00 + 10.00 = 100.00, so 20.00. The customer pays 120.00 by card.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-6">
+  <table>
+    <caption id="cap-6">Sales receipt 1001, total 120.00</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Card clearing</th><td>120.00</td><td></td><td>Total of the receipt</td></tr>
+      <tr><th scope="row">Sales discounts</th><td>10.00</td><td></td><td>Discount line</td></tr>
+      <tr><th scope="row">Product income</th><td></td><td>100.00</td><td>2 × 40.00 + 1 × 20.00</td></tr>
+      <tr><th scope="row">Shipping income</th><td></td><td>10.00</td><td>Shipping line</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td></td><td>20.00</td><td>Tax of the store</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>130.00</strong></td><td><strong>130.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The bank account does not change yet. The provider owes the store 120.00.</p>
+
+<h3 id="example-2-a-partial-refund">Example 2: a partial refund</h3>
+
+<p>The customer sends the coaster back. The store refunds 20.00 less its 10 % discount, plus the tax on 18.00.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-7">
+  <table>
+    <caption id="cap-7">Refund receipt for order 1001, total 21.60</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Product income</th><td>20.00</td><td></td><td>1 × 20.00</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td>3.60</td><td></td><td>20 % of 18.00</td></tr>
+      <tr><th scope="row">Sales discounts</th><td></td><td>2.00</td><td>10 % of 20.00</td></tr>
+      <tr><th scope="row">Card clearing</th><td></td><td>21.60</td><td>Money paid back</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>23.60</strong></td><td><strong>23.60</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The refund has its own date and its own number. It does not change the sales receipt. A second refund makes a second document.</p>
+
+<h3 id="example-3-an-order-on-terms-paid-in-two-parts">Example 3: an order on terms, paid in two parts</h3>
+
+<p>Order 1003: four chairs at 50.00, shipping 15.00, net 30 days. The tax is 20 % of 215.00 = 43.00. The invoice for the whole order is posted when the order is placed.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-8">
+  <table>
+    <caption id="cap-8">Invoice 1003, total 258.00</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Accounts receivable</th><td>258.00</td><td></td><td>Open balance, with the due date</td></tr>
+      <tr><th scope="row">Product income</th><td></td><td>200.00</td><td>4 × 50.00</td></tr>
+      <tr><th scope="row">Shipping income</th><td></td><td>15.00</td><td>Shipping line</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td></td><td>43.00</td><td>Tax of the store</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>258.00</strong></td><td><strong>258.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The customer first pays for one chair and the shipping, and later for the other three. Each time the store owner creates an invoice in the store, and the store posts a payment.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-9">
+  <table>
+    <caption id="cap-9">Payment 1: one chair and shipping, 78.00</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bank transfers received</th><td>78.00</td><td></td><td>“Deposit to” account of the payment method</td></tr>
+      <tr><th scope="row">Accounts receivable</th><td></td><td>78.00</td><td>Applied to invoice 1003; 180.00 stays open</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>78.00</strong></td><td><strong>78.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-10">
+  <table>
+    <caption id="cap-10">Payment 2: three chairs, 180.00</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bank transfers received</th><td>180.00</td><td></td><td>“Deposit to” account of the payment method</td></tr>
+      <tr><th scope="row">Accounts receivable</th><td></td><td>180.00</td><td>Applied to invoice 1003; 0.00 stays open</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>180.00</strong></td><td><strong>180.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure>
+  <img src="images/accountant-guide-order-on-terms.png" alt="Tables Invoices and Payments and Applied Credits of an order on terms. The invoice is paid, its open balance is zero, and one payment is posted.">
+  <figcaption>A paid sale on terms on the order page of the store: the invoice above, its payment below. This picture is from a Canadian test company.</figcaption>
+</figure>
+
+<h3 id="example-4-a-cancellation">Example 4: a cancellation</h3>
+
+<p><strong>Nothing was paid.</strong> Order 1003 is cancelled before any payment. The store voids the invoice. Its amounts become 0.00 and the memo starts with “Voided - ”. The effect is the reverse of the entry above:</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-11">
+  <table>
+    <caption id="cap-11">Effect of voiding invoice 1003</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Product income</th><td>200.00</td><td></td><td>Removed</td></tr>
+      <tr><th scope="row">Shipping income</th><td>15.00</td><td></td><td>Removed</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td>43.00</td><td></td><td>Removed</td></tr>
+      <tr><th scope="row">Accounts receivable</th><td></td><td>258.00</td><td>Removed</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>258.00</strong></td><td><strong>258.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>A void has no date of its own. It changes the day of the original document, not the day of the cancellation.</p>
+
+<p><strong>A part was paid.</strong> The customer paid 78.00, and then the order is cancelled. The invoice cannot be voided, because a payment is on it. The store opens the issue “Cancelled remainder” with the open amount of 180.00. This amount is 150.00 net and 30.00 tax. You reduce the open amount in QuickBooks in your usual way and decide how the tax part is treated. Then the store owner presses <strong>Ignore</strong> on the issue.</p>
+
+<h3 id="example-5-a-payout-with-a-fee">Example 5: a payout with a fee</h3>
+
+<p>Order 1002 was a second card sale: 50.00 net, 10.00 tax, total 60.00. The provider now pays out both card sales and the refund. It keeps a fee of 4.20.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-12">
+  <table>
+    <caption id="cap-12">Deposit for the payout, 154.20</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bank</th><td>154.20</td><td></td><td>The line on the bank statement</td></tr>
+      <tr><th scope="row">Provider fees</th><td>4.20</td><td></td><td>Line “Fees”, −4.20</td></tr>
+      <tr><th scope="row">Card clearing</th><td></td><td>158.40</td><td>Line “Sales and refunds paid out”: 120.00 + 60.00 − 21.60</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>158.40</strong></td><td><strong>158.40</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-13">
+  <table>
+    <caption id="cap-13">All accounts after examples 1, 2 and 5</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Calculation</th><th scope="col">Balance</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Card clearing</th><td>120.00 + 60.00 − 21.60 − 158.40</td><td>0.00</td></tr>
+      <tr><th scope="row">Bank</th><td></td><td>154.20</td></tr>
+      <tr><th scope="row">Product income</th><td>100.00 + 50.00 − 20.00</td><td>130.00</td></tr>
+      <tr><th scope="row">Sales discounts</th><td>10.00 − 2.00</td><td>−8.00</td></tr>
+      <tr><th scope="row">Shipping income</th><td></td><td>10.00</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td>20.00 + 10.00 − 3.60</td><td>26.40</td></tr>
+      <tr><th scope="row">Provider fees</th><td></td><td>−4.20</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="ok"><p><strong>Check</strong> — income 130.00 − 8.00 + 10.00 = 132.00. Plus tax 26.40 and less fees 4.20 this is 154.20, the amount in the bank.</p></div>
+
+<h3 id="example-6-a-foreign-order-with-rounding">Example 6: a foreign order with rounding</h3>
+
+<p>The home currency is USD. A customer orders in EUR, and the setting Document Currency is “Order currency”. The store’s exchange rate is 1.0823 USD for 1 EUR. The parts were converted one by one, so they add up to 112.00 EUR. The customer paid 111.99 EUR. A rounding line of −0.01 closes the gap.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-14">
+  <table>
+    <caption id="cap-14">Sales receipt in EUR and its value in USD</caption>
+    <thead><tr><th scope="col">Line</th><th scope="col">EUR</th><th scope="col">× 1.0823 = USD</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Products</th><td>88.33</td><td>95.60</td></tr>
+      <tr><th scope="row">Shipping</th><td>5.00</td><td>5.41</td></tr>
+      <tr><th scope="row">Rounding Adjustment</th><td>−0.01</td><td>−0.01</td></tr>
+      <tr><th scope="row">Tax 20 %</th><td>18.67</td><td>20.21</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>111.99</strong></td><td><strong>121.21</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-15">
+  <table>
+    <caption id="cap-15">The same receipt in the ledger, in USD</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Card clearing</th><td>121.21</td><td></td><td>111.99 EUR × 1.0823</td></tr>
+      <tr><th scope="row">Rounding</th><td>0.01</td><td></td><td>Rounding line</td></tr>
+      <tr><th scope="row">Product income</th><td></td><td>95.60</td><td>88.33 EUR</td></tr>
+      <tr><th scope="row">Shipping income</th><td></td><td>5.41</td><td>5.00 EUR</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td></td><td>20.21</td><td>18.67 EUR</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>121.22</strong></td><td><strong>121.22</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The provider pays out in USD at its own rate: 120.50 for this sale, less a fee of 3.00. The posted value was 121.21, so 0.71 is a difference.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-16">
+  <table>
+    <caption id="cap-16">Deposit for this payout, 117.50</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bank</th><td>117.50</td><td></td><td>The line on the bank statement</td></tr>
+      <tr><th scope="row">Provider fees</th><td>3.00</td><td></td><td>Line “Fees”, −3.00</td></tr>
+      <tr><th scope="row">Payout adjustments</th><td>0.71</td><td></td><td>Line “Differences to the posted amounts”, −0.71</td></tr>
+      <tr><th scope="row">Card clearing</th><td></td><td>121.21</td><td>Line “Sales and refunds paid out”</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>121.21</strong></td><td><strong>121.21</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The clearing account is back at 0.00. The 0.71 is on the adjustment account. The store does not call it an exchange loss. If you want it on an exchange account, move it.</p>
+
+<h3 id="example-7-a-daily-summary">Example 7: a daily summary</h3>
+
+<p>With daily summaries, the store adds up all paid sales of one day and one payment method. Three orders are paid by card on 4 January 2027:</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-17">
+  <table>
+    <caption id="cap-17">Three orders of one day</caption>
+    <thead><tr><th scope="col">Order</th><th scope="col">Products</th><th scope="col">Shipping</th><th scope="col">Discount</th><th scope="col">Tax</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1010: 2 mugs at 40.00</th><td>80.00</td><td>10.00</td><td>0.00</td><td>18.00</td><td>108.00</td></tr>
+      <tr><th scope="row">1011: 1 mug at 40.00, 2 candles at 15.00</th><td>70.00</td><td>10.00</td><td>−7.00</td><td>14.60</td><td>87.60</td></tr>
+      <tr><th scope="row">1012: 4 candles at 15.00</th><td>60.00</td><td>0.00</td><td>0.00</td><td>12.00</td><td>72.00</td></tr>
+      <tr><th scope="row"><strong>Sum</strong></th><td><strong>210.00</strong></td><td><strong>20.00</strong></td><td><strong>−7.00</strong></td><td><strong>44.60</strong></td><td><strong>267.60</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-18">
+  <table>
+    <caption id="cap-18">One sales receipt on the customer “Daily Sales”, total 267.60</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Card clearing</th><td>267.60</td><td></td><td>108.00 + 87.60 + 72.00</td></tr>
+      <tr><th scope="row">Sales discounts</th><td>7.00</td><td></td><td>Sum of the discounts</td></tr>
+      <tr><th scope="row">Product income</th><td></td><td>210.00</td><td>Mugs 3 × 40.00 = 120.00; candles 6 × 15.00 = 90.00</td></tr>
+      <tr><th scope="row">Shipping income</th><td></td><td>20.00</td><td>Sum of the shipping</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td></td><td>44.60</td><td>Sum of the tax, not calculated again</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>274.60</strong></td><td><strong>274.60</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>On the same day one candle of an earlier order is refunded: 15.00 plus 3.00 tax. This is not taken off the sales. It becomes a separate refund receipt:</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-19">
+  <table>
+    <caption id="cap-19">One refund receipt of the same day, total 18.00</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Product income</th><td>15.00</td><td></td><td>1 × 15.00</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td>3.00</td><td></td><td>20 % of 15.00</td></tr>
+      <tr><th scope="row">Card clearing</th><td></td><td>18.00</td><td>Money paid back</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>18.00</strong></td><td><strong>18.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="the-clearing-account">The clearing account</h2>
+
+<p>The clearing account answers one question: how much money does the provider still owe the store? Sales raise it and refunds lower it. The deposit for the payout empties it.</p>
+
+<pre class="mermaid">
+---
+config:
+  layout: elk
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: BRANDES_KOEPF
+---
+flowchart LR
+  A["Sales receipts (+)"] --&gt; C["Clearing account"]
+  B["Refund receipts (−)"] --&gt; C
+  C --&gt; D["Deposit for the payout"]
+  D --&gt; E["Bank account"]
+  D --&gt; F["Fee account"]
+</pre>
+
+<h3 id="rules-for-the-account">Rules for the account</h3>
+
+<ul>
+  <li>Use one account for each provider or payment method, for example “Stripe clearing”. The type Other Current Asset fits. The setup can create one account named “Magento Clearing”.</li>
+  <li>Use it for nothing else. Then its balance has a clear meaning.</li>
+  <li>Do not use <strong>Undeposited Funds</strong> for a payment method with payouts. QuickBooks does not allow these deposits to draw from it. Sales that are there already stay there, and you deposit them by hand.</li>
+  <li>If the store does not use payouts, nothing empties the account for you. Post the deposits yourself.</li>
+</ul>
+
+<h3 id="when-it-returns-to-zero">When it returns to zero</h3>
+
+<p>It is rarely zero on a normal day, because the provider pays some days later. The right balance is the sum of the sales, less refunds, that are not paid out yet. When every sale is paid out and every deposit is posted, it is 0.00, as in example 5.</p>
+
+<h3 id="the-clearing-balance-check">The clearing balance check</h3>
+
+<p>Open Accounting Sync → Accounting → Reconciliation. The block <strong>Clearing accounts</strong> shows for each account what the store expects and what QuickBooks has. <strong>Check balances</strong> reads QuickBooks now. By default the check also runs every night.</p>
+
+<pre><code class="lang-text">Expected = sales and payments posted to the account
+         − refunds paid back from it
+         − amounts drawn from it by posted payouts</code></pre>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-20">
+  <table>
+    <caption id="cap-20">Usual reasons for a difference</caption>
+    <thead><tr><th scope="col">Reason</th><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">An old balance from before the start</th><td>A difference that stays the same</td><td>Clear it once with a journal entry. The store never corrects it</td></tr>
+      <tr><th scope="row">Somebody booked by hand to this account</th><td>A difference of the same amount</td><td>Check the entry. Move it if it is wrong</td></tr>
+      <tr><th scope="row">The account is used for other things</th><td>A large difference</td><td>Use a separate account</td></tr>
+      <tr><th scope="row">A document was edited, voided or deleted in QuickBooks</th><td>A sudden difference</td><td>See <a href="#corrections">Corrections</a></td></tr>
+      <tr><th scope="row">The row says “estimated”</th><td>The store had no stored account for some sales and used the present mapping</td><td>Compare that period by hand</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>A payout that is held or failed gives <em>no</em> difference in this check: both sides still hold the money. You see it as a balance that is too high for the payouts on their way, and as a bank line without a deposit. A sale that was paid out before it was posted also gives no difference: both sides are lower until it is posted. An account that is mapped only for payments in another currency is left out of the check. Compare it in QuickBooks.</p>
+
+<h2 id="payouts-and-bank-matching">Payouts and bank matching</h2>
+
+<h3 id="read-a-deposit">Read a deposit</h3>
+
+<p>A deposit has one line for each kind of amount and account, not one for each sale. The list of sales behind it is on the payout page in the store.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-21">
+  <table>
+    <caption id="cap-21">Lines of a payout deposit</caption>
+    <thead><tr><th scope="col">Line</th><th scope="col">Account</th><th scope="col">Sign</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sales and refunds paid out</th><td>The clearing account that each sale or refund was posted to</td><td>Plus. Minus when refunds are larger</td></tr>
+      <tr><th scope="row">Fees</th><td>Fee account of the provider</td><td>Minus</td></tr>
+      <tr><th scope="row">Chargebacks: the customer’s bank took the money back</th><td>Chargeback account</td><td>Minus. Plus when the case is won</td></tr>
+      <tr><th scope="row">Adjustments</th><td>Adjustment account</td><td>Plus or minus</td></tr>
+      <tr><th scope="row">Reserve: money the provider holds back</th><td>Reserve account, else the adjustment account</td><td>Minus. Plus when it is released</td></tr>
+      <tr><th scope="row">Differences to the posted amounts</th><td>Adjustment account</td><td>Amount of the provider less the posted amount</td></tr>
+      <tr><th scope="row">Not posted yet</th><td>Default clearing account of the provider</td><td>Plus. It balances when the sale is posted later</td></tr>
+      <tr><th scope="row">Unmatched transactions</th><td>Unmatched account, else the adjustment account</td><td>Only after a person chose Post Anyway, or when the store does not hold unknown transactions</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure>
+  <img src="images/accountant-guide-payout-deposit.png" alt="Totals and Deposit Preview of a payout with five lines: sales and refunds 117.35, fees minus 20.92, chargebacks minus 45.25, not posted yet 33.33, unknown transactions 12.00. The net bank line is 96.51." width="1281" height="788">
+  <figcaption>A payout with many kinds of lines. 117.35 − 20.92 − 45.25 + 33.33 + 12.00 = 96.51, the line on the bank statement. The accounts are from a test company.</figcaption>
+</figure>
+
+<ul>
+  <li>The memo has the provider, the payout number and the number of transactions, for example “Payout stripe po_123, 12 transactions”, and then the Ref line.</li>
+  <li>A <strong>negative deposit</strong> is possible, when refunds and fees are larger than the sales. It matches the withdrawal on the bank statement.</li>
+  <li>A <strong>chargeback</strong> does not change the sale or its tax. Decide whether the sale must be corrected too, for example with a credit memo in the store. A refund in the store takes the amount from the clearing account, so make sure it is not booked twice.</li>
+</ul>
+
+<h3 id="match-the-bank-feed">Match the bank feed</h3>
+
+<ol class="steps">
+  <li>Find the line of the provider in the bank feed.</li>
+  <li>Match it with the deposit of the same amount and a near date.</li>
+  <li>If there is no deposit, do not add one. Give the store owner the amount and the date, so that they can find a held or failed payout under Accounting Sync → Accounting → Payouts.</li>
+  <li>For a bank transfer of a customer, match the line with the payment on the invoice.</li>
+</ol>
+
+<div class="danger"><p><strong>Never add provider money as income</strong> — the sale is already in the books. If you book the bank line as income or as a new deposit, it counts twice.</p></div>
+
+<h3 id="held-payouts">Held payouts</h3>
+
+<p>A held payout waits for a decision, and nothing is in QuickBooks yet. Three cases need your view:</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-22">
+  <table>
+    <caption id="cap-22">Held payouts that concern the accountant</caption>
+    <thead><tr><th scope="col">Reason</th><th scope="col">What to decide</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Transactions match no sale or refund</th><td>Money from another shop, a manual charge or a test. Wait if the sale is only late. Post Anyway puts these lines on the unmatched account, and you move them to the right account later</td></tr>
+      <tr><th scope="row">Transactions were already paid out in another payout</th><td>The same transfer arrived twice. Compare both payouts with the bank statement. The one that is not real is ignored in the store. Post Anyway does not release it</td></tr>
+      <tr><th scope="row">The payout is in another currency</th><td>It is not posted. Enter the deposit by hand. Then the store owner presses Ignore</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>If you entered a payout by hand before the store posted it, tell the store owner to press <strong>Ignore</strong> on it. A posted deposit is never changed by the store. If the provider reports later that the transfer failed, the issue “Payout failed” asks you to void or delete the deposit. The issue “Payout not imported” means that the store could not take over a payout. If the cause cannot be removed, enter the deposit by hand, and the store owner presses Ignore. All buttons are explained in the <a href="daily-operations-guide.html">daily operations guide</a>.</p>
+
+<h3 id="good-to-know-about-providers">Good to know about providers</h3>
+
+<ul>
+  <li><strong>PayPal</strong> keeps the money in your PayPal balance. The store posts one deposit per day into the PayPal balance account, which must be an account of the type Bank. When money moves to the real bank, record a transfer between the two accounts. A payment that was pending for a long time, such as an eCheck, can be missing in the deposit of its day. The issue “Pending payments in a payout” then names the day and the amount.</li>
+  <li><strong>Mollie</strong>: a fee that comes on a separate invoice, and is not taken from the payout, is not in the deposit. Enter it yourself.</li>
+  <li><strong>Stripe</strong>: a payout that was started by hand does not list its transactions, so it is held.</li>
+  <li>Checks and cash on delivery have no payout. Decide which account receives them, and deposit them as usual.</li>
+</ul>
+
+<h2 id="sales-on-terms-invoices-payments-and-credits">Sales on terms: invoices, payments and credits</h2>
+
+<h3 id="record-the-money-in-one-place">Record the money in one place</h3>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-23">
+  <table>
+    <caption id="cap-23">Two ways to record a customer payment: agree on one</caption>
+    <thead><tr><th scope="col">Way</th><th scope="col">What you do</th><th scope="col">Condition</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">In the store</th><td>You tell the store owner that the money is here. They create the invoice in the store, and the store posts the payment. You match it with the bank line</td><td>Works by default</td></tr>
+      <tr><th scope="row">In QuickBooks</th><td>You use Receive payment on the invoice of the store. The store then marks its own invoice as paid. No money is charged</td><td>“Accept Changes from the Accounting System” must be switched on. By default it is off</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>For checks, bank transfers and purchase orders, creating the invoice in the store means “the money is here”. It must not be created earlier just to have a document.</p>
+
+<div class="danger"><p><strong>Never in both places</strong> — the same money can then be in the books twice, or the store reports a conflict and sends nothing.</p></div>
+
+<ul>
+  <li>Do not book the bank line directly to accounts receivable or to income. The invoice would stay open.</li>
+  <li>If a credit is part of a payment, use one payment for each order. QuickBooks does not say which order got the credit.</li>
+  <li>After a part payment in QuickBooks, the store only notes it on the order. The store invoice is marked as paid when everything is paid.</li>
+  <li>Pay attention to the payment date. When the store knows no payment day, it uses the date of the store invoice. Correct the date in QuickBooks only if it matters, and tell the store owner.</li>
+  <li>Switch off <strong>Automatically apply credits</strong> in QuickBooks. Otherwise QuickBooks can use an old credit for a new invoice, and the store reports “Balance differs”.</li>
+  <li>The due date comes from the payment term in the mapping. Without a term, the invoice is due on its own date.</li>
+</ul>
+
+<h3 id="refund-of-a-sale-on-terms">Refund of a sale on terms</h3>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-24">
+  <table>
+    <caption id="cap-24">Which document a refund makes</caption>
+    <thead><tr><th scope="col">Case</th><th scope="col">Document</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The refunded store invoice was paid</th><td>Refund receipt</td><td>Money goes out of the account of the payment method</td></tr>
+      <tr><th scope="row">The refunded store invoice is still open</th><td>Credit memo, applied up to the open balance</td><td>No money moves. A rest stays as credit of the customer</td></tr>
+      <tr><th scope="row">The refund names no store invoice, and the received money covers it</th><td>Refund receipt</td><td>Money goes out</td></tr>
+      <tr><th scope="row">The refund names no store invoice, and the received money does not cover it</th><td>Credit memo for the whole amount</td><td>No money moves. A refund is never split</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>This is the behaviour with “Same as the original sale”. The other choice makes every refund a credit memo on the account of the customer.</p>
+
+<h3 id="issues-that-ask-for-your-decision">Issues that ask for your decision</h3>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-25">
+  <table>
+    <caption id="cap-25">Issues of sales on terms</caption>
+    <thead><tr><th scope="col">Issue</th><th scope="col">What happened</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Conflict on a payment</th><td>A payment that is not from the store already settles the invoice</td><td>Same money and complete: enter nothing. Same money, but a part: enter the rest. Other money: enter the whole payment. <strong>Then</strong> the store owner presses Ignore</td></tr>
+      <tr><th scope="row">Balance differs</th><td>The open amount in QuickBooks is not what the store expects</td><td>Compare payments and credits of the invoice. Correct them, or the store owner presses Ignore when it is intended</td></tr>
+      <tr><th scope="row">Cancelled remainder</th><td>The order was cancelled after a part payment</td><td>Reduce the open amount as in example 4, then Ignore</td></tr>
+      <tr><th scope="row">Sale of a voided order</th><td>The invoice of an order was voided in QuickBooks and this was accepted. Now a new store invoice exists</td><td>Say whether the sale is in the books already. <strong>Post</strong> makes a new document. <strong>Leave out</strong> is final</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="tax-by-region">Tax by region</h2>
+
+<p>The store calculates the tax, and its amount is sent. QuickBooks should not calculate it again. After posting, the store compares total and tax with its own. A difference of more than 0.01 (the default) opens the issue “Variance”.</p>
+
+<ul>
+  <li>Amounts on the lines are always without tax, also when the prices in the store include tax.</li>
+  <li>If a code is missing, inactive or has another percentage, nothing is posted and the issue “Mapping missing” opens.</li>
+  <li>QuickBooks does not report changes of tax codes. Tell the store owner before you change one. They then refresh the reference data and check the Tax Mapping.</li>
+</ul>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-26">
+  <table>
+    <caption id="cap-26">What is sent for each kind of company</caption>
+    <thead><tr><th scope="col">QuickBooks company</th><th scope="col">On the lines</th><th scope="col">For the document</th><th scope="col">You must set up</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">United States, automated sales tax</th><td>Taxable or not taxable</td><td>The total tax of the store</td><td>No codes. Every state where the store collects tax</td></tr>
+      <tr><th scope="row">United States, manual sales tax</th><td>Taxable or not taxable</td><td>One tax rate or group, and the total tax</td><td>A rate or group for each combination of rates, with the same total percentage</td></tr>
+      <tr><th scope="row">United Kingdom, EU countries, Canada, Australia and others</th><td>A tax code on each line</td><td>The tax and the taxable amount for each rate</td><td>A code for each rate or combination, and one for lines without tax. Rates with the same percentage can share a code</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="united-states-automated-sales-tax">United States, automated sales tax</h3>
+
+<ul>
+  <li>Set up each state where the store collects tax in QuickBooks first. For a state that is not set up, QuickBooks keeps the tax amount, but without a rate and with a <strong>taxable amount of 0</strong>. Your tax report then lacks the base.</li>
+  <li>A customer who is not taxable gets the exemption reason “Other”. Choose the right reason in QuickBooks. The store keeps your choice.</li>
+  <li>QuickBooks marks the tax as changed by hand, because the amount comes from the store. This is expected.</li>
+  <li>Tested in a test company: sales receipts with tax for California, an invoice with a payment for New York (not set up), a sale without tax for Oregon, an exempt customer and a partial refund. Daily summaries were not tried with this kind of company.</li>
+</ul>
+
+<h3 id="united-states-manual-sales-tax">United States, manual sales tax</h3>
+
+<ul>
+  <li>One document has one tax rate or group. For a state and a city rate together, use a QuickBooks group with the same total percentage.</li>
+  <li>The store adds up only the rates that it charges on the same line, such as state and city. Products and shipping can have two separate rates of the store, both with 8 %. Then choose the same QuickBooks rate of 8 % for both.</li>
+  <li>If the totals are different, for example 8 % for products and 4 % for shipping, the sale is not sent, because QuickBooks takes one rate for each document. Enter it in QuickBooks by hand, then ignore its issue. The store does not post the sale again then. A later refund of it gets the issue Sale not posted. Enter the refund by hand and ignore this issue, or choose Post refund on its own if all taxed lines of the refund have the same total rate. With daily summaries, refunds are posted separately: enter them by hand only if their own summary gets an issue.</li>
+  <li>A daily summary is divided into one document for each set of tax rates.</li>
+  <li>Sales without tax need no code.</li>
+</ul>
+
+<h3 id="united-kingdom-and-eu">United Kingdom and EU</h3>
+
+<ul>
+  <li>Tested in a UK test company: 20 % VAT with the code “20.0% S”, and “No VAT” for lines without tax. Prices included tax.</li>
+  <li>Other rates, such as 5 %, were not checked. No company of an EU country was tested. These companies use the same method, with tax codes. Check the first documents closely.</li>
+  <li>Sales to other countries, reverse charge and one-stop-shop sales have no special function. The store posts the rate it charged on the code you chose for this rate. Decide whether your codes report them correctly.</li>
+</ul>
+
+<h3 id="canada">Canada</h3>
+
+<ul>
+  <li>Rates that apply together, such as GST 5 % and PST 7 %, need one code that has both rates. The Tax Mapping has one row for this combination.</li>
+  <li>Tested in a Canadian test company: 13 % HST. A code that holds GST and PST together was not tested in a daily summary.</li>
+</ul>
+
+<h3 id="australia">Australia</h3>
+
+<ul>
+  <li>Tested in an Australian test company: 10 % GST with the code “GST”, and “GST free” for lines without tax.</li>
+  <li>Other codes, for example for exports, were not checked.</li>
+</ul>
+
+<h3 id="sales-without-tax">Sales without tax</h3>
+
+<p>Outside the United States, many codes have 0 %: exempt, zero-rated, out of scope, no VAT. They go to different places in a tax return. The store makes no proposal when several fit. There is only <strong>one</strong> code for all lines that have no tax rate in the store. If you need different codes, the store must use separate tax rates of 0 %, each with its own row in the Tax Mapping. Ask the store owner to arrange this.</p>
+
+<h2 id="discounts-shipping-rounding-gift-cards-and-store-credit">Discounts, shipping, rounding, gift cards and store credit</h2>
+
+<h3 id="discounts-shipping-and-rounding">Discounts, shipping and rounding</h3>
+
+<ul>
+  <li>A discount is a positive amount on the discount line, without tax. It is the sum of the discounts on products and shipping.</li>
+  <li>If discounts are switched off in QuickBooks sales forms, you see lower line amounts and no discount account. In example 1 the income would be 90.00 instead of 100.00 less 10.00.</li>
+  <li>A refund adjustment (extra money back) and a refund fee (money kept back) have items of their own. Without them, the Adjustment Item is used. Decide which income or expense account they post to.</li>
+</ul>
+
+<h3 id="gift-cards-store-credit-and-reward-points-that-are-used">Gift cards, store credit and reward points that are used</h3>
+
+<p>The amount paid this way is a negative line on a liability item. Only the rest goes to the clearing account. In example 1, the customer pays 30.00 of the 120.00 with a gift card:</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-27">
+  <table>
+    <caption id="cap-27">Sales receipt with a gift card of 30.00, total 90.00</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Card clearing</th><td>90.00</td><td></td><td>Paid by card</td></tr>
+      <tr><th scope="row">Gift card liability</th><td>30.00</td><td></td><td>Negative line on the liability item</td></tr>
+      <tr><th scope="row">Sales discounts</th><td>10.00</td><td></td><td>As in example 1</td></tr>
+      <tr><th scope="row">Product income</th><td></td><td>100.00</td><td>As in example 1</td></tr>
+      <tr><th scope="row">Shipping income</th><td></td><td>10.00</td><td>As in example 1</td></tr>
+      <tr><th scope="row">Sales tax payable</th><td></td><td>20.00</td><td>As in example 1</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>130.00</strong></td><td><strong>130.00</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li>The store needs one service item for each kind, and its income account must be a liability account. Without it, the document waits as an issue.</li>
+  <li>A refund to store credit raises the liability in the same way: a negative line on the refund.</li>
+  <li><strong>Selling</strong> a gift card is a different event. The Account Mapping offers only income accounts for new items, so check where such a sale is booked and move it to the liability if necessary.</li>
+  <li>This was not tested with a real store credit module. Check the first documents.</li>
+</ul>
+
+<h2 id="foreign-currency">Foreign currency</h2>
+
+<p>By default, every document is in the store currency, which must be the home currency of QuickBooks. The memo can show the amount in the order currency. With Document Currency “Order currency”, a foreign order is posted as in example 6.</p>
+
+<ul>
+  <li><strong>Multicurrency</strong> must be on in QuickBooks. You cannot turn it off again, so decide this together.</li>
+  <li>The exchange rate comes from the order in the store, not from the rate list of QuickBooks.</li>
+  <li>A payment or refund uses the rate of its sale, also when the rate has changed.</li>
+  <li>A customer in QuickBooks has one currency. A buyer who also pays in another currency gets a second record, for example “Jane Doe (EUR)”.</li>
+  <li>The clearing account must be in the home currency or in the currency of the sale. The store can use a separate account for each payment method and currency.</li>
+  <li>Daily summaries stay in the home currency. So do orders in a currency without exactly two decimals, such as JPY.</li>
+</ul>
+
+<h3 id="exchange-gains-and-losses">Exchange gains and losses</h3>
+
+<p>The store never posts an exchange gain or loss. Suppose the 111.99 EUR of example 6 were an invoice on terms. The payment is posted at the rate of the sale: 121.21 USD. The bank credits 122.10 USD. You book the difference of 0.89 yourself:</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-28">
+  <table>
+    <caption id="cap-28">Your entry for the bank line of 122.10</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bank</th><td>122.10</td><td></td><td>Bank statement</td></tr>
+      <tr><th scope="row">Account that received the payment</th><td></td><td>121.21</td><td>Payment posted by the store</td></tr>
+      <tr><th scope="row">Exchange gain or loss</th><td></td><td>0.89</td><td>Difference, a gain</td></tr>
+      <tr><th scope="row"><strong>Total</strong></th><td><strong>122.10</strong></td><td><strong>122.10</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="classes-and-locations">Classes and locations</h2>
+
+<p>They are off by default. When they are on, you can see sales by store, brand or product group.</p>
+
+<ol class="steps">
+  <li>In QuickBooks, open Account and settings → Advanced → Categories. Switch on tracking for classes or locations.</li>
+  <li>For classes by product, choose “One to each row in transaction”.</li>
+  <li>Create the classes and locations.</li>
+  <li>Tell the store owner. They run the company check, refresh the reference data, and choose under Accounting Sync → Mapping → Classes and Locations.</li>
+</ol>
+
+<ul>
+  <li>A class can come from the store view, a product attribute or a product category. A location comes from the store view.</li>
+  <li>Product and shipping lines have a class. The discount line and payments have none.</li>
+  <li>A refund has the class and location of its sale, even when the mapping has changed.</li>
+  <li>Do not make a class or location inactive while the store uses it. New sales would be refused.</li>
+  <li>After you change the tracking in QuickBooks, tell the store owner. QuickBooks drops a class it does not expect, without an error.</li>
+  <li>Classes and locations were tested with a Canadian company only.</li>
+</ul>
+
+<h2 id="daily-summaries">Daily summaries</h2>
+
+<p>Use them when single orders are too many for the books. Paid sales and paid-back refunds go into summaries. Sales on terms, their payments, refunds on account and payouts are still posted one by one.</p>
+
+<h3 id="what-a-summary-contains">What a summary contains</h3>
+
+<ul>
+  <li>One line for each product and price, with the quantities added up. Or one line for each income account, if the store owner chose this. Items that QuickBooks counts as stock keep their own line.</li>
+  <li>Shipping is one line for each tax treatment.</li>
+  <li>Tax, discount and totals are sums of the single documents. Nothing is calculated again.</li>
+</ul>
+
+<p>One day can have several documents for the same payment method: a document has at most 500 lines, sales can arrive late, a tax percentage can change, or a US company with manual sales tax has several sets of rates.</p>
+
+<h3 id="trace-one-order">Trace one order</h3>
+
+<p><strong>From QuickBooks to the orders:</strong></p>
+
+<ol class="steps">
+  <li>Open the document and read the Ref line, for example <code>Ref: magento-summary-12</code>. The number 12 is the ID of the summary.</li>
+  <li>In the store, open Accounting Sync → Accounting → Daily Summaries, find ID 12 and press <strong>View</strong>.</li>
+  <li>The list <strong>Magento Documents</strong> shows every invoice or credit memo. <strong>Download these documents (CSV)</strong> gives the same list as a file.</li>
+</ol>
+
+<p><strong>From an order to QuickBooks:</strong> open the order in the store. The section Accounting Sync says in which daily summary it was posted, with a link.</p>
+
+<figure>
+  <img src="images/accountant-guide-summary-documents.png" alt="Lines of a daily summary, and below them the three Magento documents with order number, net, tax, shipping and total.">
+  <figcaption>A summary in the store: the lines as they are in QuickBooks, and the orders behind them. The totals of the documents, 67.35 + 32.23 + 25.00, are the total of the summary, 124.58.</figcaption>
+</figure>
+
+<p>In the CSV file, net without shipping + tax + shipping = total. Refunds are negative in every file, so you can add up sales and refunds. The file has the payment number of each order for your provider statement, and no names.</p>
+
+<h3 id="late-sales-and-cancellations">Late sales and cancellations</h3>
+
+<ul>
+  <li>A day is closed 60 minutes after it ends (default). An invoice of Monday that is paid on Thursday belongs to Monday: Monday gets an additional document. As a setting, it can go into the day that is open now.</li>
+  <li>A refund counts for its own day, not for the day of the sale.</li>
+  <li>If a sale is cancelled after its summary was made, the summary is not changed. The issue “Daily summary to correct” names the amount and the tax. Take them back in QuickBooks with a separate document. Then the store owner presses <strong>Resolve</strong>.</li>
+</ul>
+
+<div class="danger"><p><strong>Do not void a daily summary to correct one sale</strong> — it holds all sales of that day and payment method.</p></div>
+
+<p>If a summary was voided or deleted by mistake, the store owner can post it again. It has the same lines as the first time, so check your earlier corrections of that day afterwards.</p>
+
+<div class="note"><p><strong>What was tested</strong> — summaries were posted to test companies for the United States (manual sales tax), the United Kingdom, Canada and Australia. Not tested: automated US sales tax, and a code that holds GST and PST together. Check the first documents closely.</p></div>
+
+<h2 id="reconciliation">Reconciliation</h2>
+
+<p>The reconciliation compares each day in the store with what was posted. Open Accounting Sync → Accounting → Reconciliation. It runs every night for the last 7 days and makes no call to QuickBooks. The button <strong>Check Accounting System</strong> also reads QuickBooks, for up to 7 days at a time. It uses calls that Intuit counts, so use it for the days that matter.</p>
+
+<figure>
+  <img src="images/accountant-guide-reconciliation-day.png" alt="Totals of one reconciled day in three columns: Magento, Posted and Accounting System, with counts and totals of invoices and credit memos.">
+  <figcaption>One day, here with differences. Magento is what the store sold, Posted is what was sent, Accounting System is what QuickBooks has. A daily summary counts as one document in QuickBooks, so its number of documents is lower.</figcaption>
+</figure>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-29">
+  <table>
+    <caption id="cap-29">What a difference means</caption>
+    <thead><tr><th scope="col">Kind</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Missing</th><td>The sale or payment was not posted and is not waiting</td><td>The store owner looks at the issues, then uses Re-queue. Do not enter it by hand. If you did already, say so: Re-queue would post it as well, also after Ignore</td></tr>
+      <tr><th scope="row">Pending</th><td>It is on its way</td><td>Wait</td></tr>
+      <tr><th scope="row">Differing</th><td>Amounts differ between the store and the posted document</td><td>Compare both. See Corrections</td></tr>
+      <tr><th scope="row">Voided</th><td>A cancelled invoice, voided in QuickBooks</td><td>Nothing, when the store shows it as cancelled</td></tr>
+      <tr><th scope="row">Orphan</th><td>The document in the store is gone, or no longer paid or refunded</td><td>Check the order. You may need a correction by hand</td></tr>
+      <tr><th scope="row">Missing in Accounting System</th><td>It was posted, but QuickBooks has none on that day: deleted, or the date was changed</td><td>Correct the date, or the store owner uses Re-post</td></tr>
+      <tr><th scope="row">Voided in Accounting System</th><td>Voided in QuickBooks, active in the store</td><td>Find out who voided it and why. Correct the order in the store, or decide the issue there</td></tr>
+      <tr><th scope="row">Differing in Accounting System</th><td>Total, tax or date in QuickBooks differ from what was sent</td><td>Set the values back, or accept the change in the store</td></tr>
+      <tr><th scope="row">Only in Accounting System</th><td>A document with a Ref line that the store does not know</td><td>Usually a copy. Check it and remove it if it is double</td></tr>
+      <tr><th scope="row">Open Balance Differs</th><td>The open amount of an invoice is not what the store expects</td><td>Look at its payments and credits</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li>A day is <strong>Matched</strong> when nothing is open, <strong>Pending</strong> when documents are on their way, or it has <strong>Differences</strong>.</li>
+  <li><strong>Export CSV</strong> gives you the list of days, or the documents of one day.</li>
+  <li>A write-off in QuickBooks is not known to the store. The check still shows the invoice as “Open Balance Differs”. This is expected.</li>
+  <li><strong>After a lost login, a pause or a disconnect</strong>, sales, refunds and payments made during that time are not posted by themselves. Only documents that were already waiting go on. The reconciliation lists the others as Missing. The store owner loads the sales and refunds with a backfill, and payments that are still Missing with Re-queue.</li>
+</ul>
+
+<h2 id="closed-periods">Closed periods</h2>
+
+<p>You close the books in QuickBooks with a closing date. The store reads this date and remembers it for 60 minutes (default). It does not post a document dated on or before it. The document waits as the issue “Closed period”, and the store owner asks you.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-30">
+  <table>
+    <caption id="cap-30">Choices for a document in a closed period</caption>
+    <thead><tr><th scope="col">Choice</th><th scope="col">What happens</th><th scope="col">Use it for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Post with today’s date</th><td>The document goes into the open period. The store cannot change this later</td><td>A sale, a refund, a payment or a payout</td></tr>
+      <tr><th scope="row">Open the period for a short time</th><td>You change the closing date, the store owner presses Retry, you set the date again</td><td>Everything. For a void it is the only way to post it</td></tr>
+      <tr><th scope="row">Leave it out</th><td>You enter the correction yourself. The store owner presses Ignore</td><td>Everything, for example a late payout</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li>Late sales for daily summaries go into the first open day by themselves.</li>
+  <li>Older sales can be loaded with a backfill. Load them before you close the period, and make sure that they are not in the books already. The store does not know what you entered by hand. Only a document that failed, and whose issue was ignored, is left out.</li>
+  <li>After you change the closing date, wait up to an hour, or ask the store owner to run the company check.</li>
+</ul>
+
+<div class="warn"><p><strong>Not tested with a real closing date</strong> — the test companies had none. Watch the first documents after you close a period.</p></div>
+
+<h2 id="changes-made-in-quickbooks">Changes made in QuickBooks</h2>
+
+<p>By default, the store does <strong>not</strong> look for changes in QuickBooks. A change then shows only in the check of the reconciliation. The store owner can switch on “Accept Changes from the Accounting System”. Then the store checks once a day, or more often. A connection for instant notices also exists, but it was not tested with real notices from Intuit.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-31">
+  <table>
+    <caption id="cap-31">What comes back to the store when changes are switched on</caption>
+    <thead><tr><th scope="col">You do in QuickBooks</th><th scope="col">The store</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Receive a payment for an invoice of the store</th><td>Marks its invoice as paid when the full amount is there. No money is charged</td></tr>
+      <tr><th scope="row">Edit, void or delete a payment afterwards</th><td>Opens the issue “Payment changed”. The store invoice stays paid</td></tr>
+      <tr><th scope="row">Edit, void or delete a posted document</th><td>Opens the issue “Changed in the accounting system”. It changes nothing by itself and does not post it again by itself. It compares total, tax, date, number and customer</td></tr>
+      <tr><th scope="row">Merge two customers, or two products that are not stock items</th><td>Moves its link to the record that stays. QuickBooks cannot undo a merge</td></tr>
+      <tr><th scope="row">Make a customer or product inactive</th><td>Removes its link. The next sale creates a new record</td></tr>
+      <tr><th scope="row">Rename a customer, item or account</th><td>Nothing. This is safe</td></tr>
+      <tr><th scope="row">Change stock quantities or prices</th><td>Nothing, unless the store owner switched these on. See below</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure>
+  <img src="images/accountant-guide-changed-document.png" alt="The part Both Versions of an issue: total 100.00 posted by Magento, 110.00 in QuickBooks Online. Below are the buttons Accept the accounting system’s version, Resolve and Ignore.">
+  <figcaption>The store owner sees both versions of a changed document and decides. The issue closes by itself when you set the old value back.</figcaption>
+</figure>
+
+<h3 id="stock-counts">Stock counts</h3>
+
+<p>If the store takes its stock from QuickBooks, remember that the two numbers mean different things. QuickBooks takes a unit off when the sale is posted. The store takes it off when the order ships.</p>
+
+<pre><code class="lang-text">Store quantity = quantity in QuickBooks
+               + units posted but not shipped
+               − units shipped but not posted</code></pre>
+
+<p>Example: QuickBooks has 50. Three units are sold and posted, but not shipped. Two units are shipped, but not posted. The store has 50 + 3 − 2 = 51, and 51 are on the shelf. So do not type your shelf count into QuickBooks as it is. Enter shelf count − 3 + 2 = 50.</p>
+
+<h2 id="corrections">Corrections: what to edit, and where</h2>
+
+<p>The rule is simple: correct the <strong>order in the store</strong>, and let the store post the correction. Correct in QuickBooks only what the store cannot know.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-32">
+  <table>
+    <caption id="cap-32">Where to correct a mistake</caption>
+    <thead><tr><th scope="col">Mistake</th><th scope="col">Correct it here</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A customer gets money back</th><td>In the store: credit memo. A refund receipt is posted</td></tr>
+      <tr><th scope="row">An unpaid order is cancelled</th><td>In the store: cancel the order. The invoice is voided</td></tr>
+      <tr><th scope="row">A document is missing in QuickBooks</th><td>In the store: solve the issue and press Retry, or use Re-queue. Do not enter it by hand</td></tr>
+      <tr><th scope="row">Wrong account on new documents</th><td>In the store: change the mapping. For existing items, also check the account of the item in QuickBooks. Posted documents do not change</td></tr>
+      <tr><th scope="row">Wrong account on posted documents</th><td>In QuickBooks: a journal entry</td></tr>
+      <tr><th scope="row">Wrong tax code for a rate</th><td>In the store: change the Tax Mapping for new documents. Decide how to correct the posted ones</td></tr>
+      <tr><th scope="row">One sale inside a daily summary</th><td>In QuickBooks: a separate document for the difference</td></tr>
+      <tr><th scope="row">A credit memo in QuickBooks is wrong</th><td>In QuickBooks, by hand. QuickBooks has no void for credit memos</td></tr>
+      <tr><th scope="row">Write-off, exchange difference, old clearing balance</th><td>In QuickBooks</td></tr>
+      <tr><th scope="row">A deposit for a payout that failed at the provider</th><td>In QuickBooks: void or delete the deposit. This is the only normal reason to delete one</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="scroll" tabindex="0" role="region" aria-labelledby="cap-33">
+  <table>
+    <caption id="cap-33">What not to edit or delete, and why</caption>
+    <thead><tr><th scope="col">If you …</th><th scope="col">… this happens</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">change the amount, tax, date or customer of a posted document</th><td>The books and the store differ. The store does not correct it</td></tr>
+      <tr><th scope="row">void or delete a sale</th><td>The sale is missing. The store does not post it again by itself. A later refund is refused or stands alone</td></tr>
+      <tr><th scope="row">void or delete a payment</th><td>The invoice is open again in QuickBooks, but paid in the store</td></tr>
+      <tr><th scope="row">delete a deposit of a good payout</th><td>The clearing account and the bank are both wrong</td></tr>
+      <tr><th scope="row">remove the Ref line</th><td>The store cannot find the document. A second one can appear</td></tr>
+      <tr><th scope="row">void a daily summary</th><td>All sales of that day and payment method are gone</td></tr>
+      <tr><th scope="row">make an account, tax code, class or location inactive that the store uses</th><td>New documents are refused</td></tr>
+      <tr><th scope="row">add a payment or a payout by hand that the store also posts</th><td>The money is there twice, or the store reports a conflict</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>These are safe:</strong> a note above the Ref line, matching with the bank feed, and renaming a customer, item or account.</p>
+
+<h3 id="you-changed-something-by-mistake">You changed something by mistake</h3>
+
+<ol class="steps">
+  <li>Set the old values back, if you still can. An open issue about it then closes by itself, when changes are switched on.</li>
+  <li>Tell the store owner the number, the date and what you changed.</li>
+  <li>If you deleted a document, do not enter it again by hand. The store can post it again: with <strong>Post again</strong> on the issue, or with <strong>Re-post</strong> in the reconciliation.</li>
+  <li>After a document was posted again, apply the old payments to the new document in QuickBooks.</li>
+</ol>
+
+<h2 id="month-end-checklist">Month-end checklist</h2>
+
+<ol class="steps">
+  <li>Ask the store owner for the Dashboard: connected, no open issues, and nothing waiting. If the connection was interrupted during the month, a backfill must have run for that time. An empty queue does not show these sales.</li>
+  <li>With daily summaries: wait until the last day of the month is posted and Open Days shows no day of the month.</li>
+  <li>Ask for the reconciliation of the month. Each day should say Matched. Ask for the reason of every other day.</li>
+  <li>For important days, ask for Check Accounting System.</li>
+  <li>Compare sales, refunds and tax of the month in the store with QuickBooks. Use the same dates and the same time zone.</li>
+  <li>Match all bank lines of providers with deposits. A line without a deposit is a held, failed or missing payout.</li>
+  <li>Check each clearing account. Its balance should be the sales that are not paid out yet.</li>
+  <li>Move the amounts on the unmatched account to the right accounts. Look at the adjustment and rounding accounts.</li>
+  <li>Look at the open invoices. Is each one really unpaid?</li>
+  <li>Check the liability accounts of gift cards and store credit against the list of the store.</li>
+  <li>Book exchange differences, provider fees on separate invoices and foreign payouts.</li>
+  <li>Look at the tax report. Are there amounts without a rate, or on a code you do not expect?</li>
+  <li>Set the closing date in QuickBooks and tell the store owner.</li>
+</ol>
+
+<h2 id="questions-for-the-store-owner">Questions for the store owner</h2>
+
+<h3 id="before-the-start">Before the start</h3>
+
+<ul>
+  <li>From which day on does the store post sales? Which sales did we enter by hand?</li>
+  <li>Which payment methods exist, and which account receives each one?</li>
+  <li>Which methods are paid later, and who records these payments?</li>
+  <li>Which tax rates does the store use? In which countries and states does it collect tax?</li>
+  <li>Which sales have no tax, and why?</li>
+  <li>Which providers send payouts, and how do they reach the store?</li>
+  <li>Are gift cards, store credit or reward points used?</li>
+  <li>Do we want single documents or daily summaries? Do we need classes, locations or foreign currencies?</li>
+  <li>Does each website have its own QuickBooks company? If so, check each one on its own.</li>
+</ul>
+
+<h3 id="every-month">Every month</h3>
+
+<ul>
+  <li>Are there open issues or held payouts that need my decision?</li>
+  <li>Was the connection down, paused or disconnected? Was a backfill run for that time, and were the missing payments posted?</li>
+  <li>Did you change a tax rate, a payment method, a provider or a setting?</li>
+  <li>Did somebody press Ignore or Leave out on an issue? What did I have to enter by hand for it?</li>
+  <li>Can you send me the orders behind this deposit or daily summary?</li>
+</ul>
+
+<p>More: <a href="index.html">start page</a> · <a href="store-owner-guide.html">store owner guide</a> · <a href="daily-operations-guide.html">daily operations guide</a> · <a href="screencasts.html">screencasts</a></p>
+
+</main>
+
+<footer class="meta">
+  <p>Generated 2026-12-23 · Muon Accounting Sync 1.0.0</p>
+</footer>
+
+<script type="module">
+/* MUON-DOC-MERMAID:BEGIN v1 */
+/* Mermaid for .docs guides — the one canonical loader.
+   `bin/docs-style.sh --apply` inlines this verbatim (between MUON-DOC-MERMAID
+   markers, as <script type="module"> before </body>) into every .docs page
+   that has a .mermaid block. Edit here, never in a guide.
+
+   - Mermaid 11.17.2 + ELK layout: cleaner routing than the default dagre.
+   - A diagram's own frontmatter (---\nconfig: …\n---) wins over these defaults.
+     Markdown diagrams carry the same ELK config, so PhpStorm/GitHub previews and
+     the HTML guides are laid out alike (bin/docs-style.sh checks that).
+   - theme "base", coloured from the page's own CSS tokens. Works with both the
+     house style (--ink/--accent/--rule…) and older guides (--text/--primary/
+     --border…), so diagrams match the page in light and dark.
+   - Re-renders when the theme changes: the doc-behavior.js switcher
+     (:root[data-theme]) or the OS colour scheme. */
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+import elkLayouts from "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@0.2.3/dist/mermaid-layout-elk.esm.min.mjs";
+
+mermaid.registerLayoutLoaders(elkLayouts);
+
+// Source blocks only: a .mermaid that already holds a pre-rendered <img>/<svg> is left alone.
+const nodes = [...document.querySelectorAll(".mermaid")].filter((el) => !el.querySelector("img, svg"));
+// innerHTML, not textContent: labels may hold <br/>, which the parser turns into elements.
+nodes.forEach((el) => { el.dataset.mermaidSrc = el.innerHTML; });
+
+const root = document.documentElement;
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+function token(...names) {
+  const css = getComputedStyle(root);
+  for (const name of names) {
+    const value = css.getPropertyValue(name).trim();
+    if (value) { return value; }
+  }
+  return "";
+}
+
+function isDark() {
+  const forced = root.getAttribute("data-theme");
+  return forced ? forced === "dark" : media.matches;
+}
+
+function config() {
+  const ink = token("--ink", "--text") || "#1a1a1a";
+  const accent = token("--accent", "--primary") || "#0b3d91";
+  const rule = token("--rule", "--border") || "#c9ced6";
+  const surface = token("--surface") || "#f3f4f6";
+  const ground = token("--ground", "--bg") || "#ffffff";
+  const codeBg = token("--code-bg", "--surface-2") || surface;
+  const second = token("--info", "--secondary") || accent;
+  const font = token("--display") || getComputedStyle(document.body).fontFamily;
+  return {
+    startOnLoad: false,
+    theme: "base",
+    layout: "elk",
+    elk: { mergeEdges: false, nodePlacementStrategy: "BRANDES_KOEPF" },
+    flowchart: { curve: "basis", padding: 12, nodeSpacing: 40, rankSpacing: 55 },
+    themeVariables: {
+      darkMode: isDark(),
+      fontFamily: font,
+      fontSize: "14px",
+      background: surface,
+      primaryColor: ground,
+      primaryTextColor: ink,
+      primaryBorderColor: accent,
+      secondaryColor: codeBg,
+      secondaryBorderColor: second,
+      tertiaryColor: surface,
+      tertiaryBorderColor: rule,
+      lineColor: accent,
+      textColor: ink,
+      edgeLabelBackground: surface,
+      clusterBkg: codeBg,
+      clusterBorder: rule,
+      noteBkgColor: codeBg,
+      noteTextColor: ink,
+      noteBorderColor: rule,
+      actorBkg: ground,
+      actorBorder: accent,
+      actorTextColor: ink,
+      signalColor: ink,
+      signalTextColor: ink,
+    },
+    themeCSS: ".node rect { rx: 6px; ry: 6px; } .node rect, .node polygon, .node path { stroke-width: 1.5px; } .flowchart-link { stroke-width: 1.5px; }",
+  };
+}
+
+let pending = Promise.resolve();
+function render() {
+  pending = pending.then(async () => {
+    nodes.forEach((el) => {
+      el.removeAttribute("data-processed");
+      el.innerHTML = el.dataset.mermaidSrc;
+    });
+    mermaid.initialize(config());
+    try { await mermaid.run({ nodes }); } catch (e) { console.error(e); }
+  });
+}
+
+if (nodes.length) {
+  render();
+  media.addEventListener("change", render);
+  new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+}
+/* MUON-DOC-MERMAID:END */
+</script>
+</body>
+</html>
